@@ -1029,6 +1029,12 @@ export function createApp() {
     res.set("Cache-Control", "public, max-age=86400");
     res.type("image/jpeg").sendFile(path.join(__dirname, "marketing", "images", "email", req.params.file));
   });
+  // Country flag cards in the corporate@ email signature (2026-12-02). Mail clients
+  // fetch them every time an email is opened, so the file names must not change.
+  app.get("/images/email-signature/:file([a-z0-9-]+\\.png)", (req, res) => {
+    res.set("Cache-Control", "public, max-age=86400");
+    res.type("image/png").sendFile(path.join(__dirname, "marketing", "images", "email-signature", req.params.file));
+  });
   // Ambassador video pack on /refer/me (2026-10-05): the 10 Paleon promo videos (720p,
   // ~2-3MB each) plus their poster frames. sendFile handles Range requests, which the
   // <video> player needs for seeking. ?download=1 makes the browser save the file instead
