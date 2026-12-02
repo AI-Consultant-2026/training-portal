@@ -130,6 +130,13 @@ export function createApp() {
       referrerPolicy: { policy: "strict-origin-when-cross-origin" },
     }),
   );
+  // Our public /images/ files appear in emails (campaigns, signatures). helmet's
+  // Cross-Origin-Resource-Policy: same-origin makes browser-based webmail such as
+  // Roundcube refuse to display them, so this folder alone allows cross-origin use.
+  app.use("/images", (_req, res, next) => {
+    res.set("Cross-Origin-Resource-Policy", "cross-origin");
+    next();
+  });
   // gzip/brotli for the text-heavy marketing HTML/CSS/JS below (fonts are already
   // compressed woff2 and get skipped automatically based on content-type).
   app.use(compression());
@@ -1031,11 +1038,8 @@ export function createApp() {
   });
   // Country flag cards in the corporate@ email signature (2026-12-02). Mail clients
   // fetch them every time an email is opened, so the file names must not change.
-  // Cross-origin is allowed here (helmet defaults to same-origin), otherwise browser-based
-  // webmail such as Roundcube refuses to display them.
   app.get("/images/email-signature/:file([a-z0-9-]+\\.png)", (req, res) => {
     res.set("Cache-Control", "public, max-age=86400");
-    res.set("Cross-Origin-Resource-Policy", "cross-origin");
     res.type("image/png").sendFile(path.join(__dirname, "marketing", "images", "email-signature", req.params.file));
   });
   // Ambassador video pack on /refer/me (2026-10-05): the 10 Paleon promo videos (720p,
