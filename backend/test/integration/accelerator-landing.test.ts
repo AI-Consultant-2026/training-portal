@@ -9,7 +9,7 @@ const app = createApp();
 describe("AI + Cybersecurity Accelerator landing pages", () => {
   for (const code of MARKET_ORDER) {
     const path = `${COUNTRIES[code].site.path}/ai-cybersecurity-accelerator`;
-    it(`${path} sells seats with the buy form, video slot, incentives, contact and enquiry form`, async () => {
+    it(`${path} sells seats with the buy form (video hidden until ready), incentives, contact and enquiry form`, async () => {
       const res = await request(app).get(path);
       expect(res.status).toBe(200);
       const html = res.text;
@@ -18,7 +18,8 @@ describe("AI + Cybersecurity Accelerator landing pages", () => {
       expect(html).toContain('id="buy"');
       expect(html).toContain('id="caForm"');
       expect(html).toContain('data-programme="ai-cyber-accelerator"');
-      expect(html).toContain("data-video-placeholder");
+      expect(html).not.toContain("data-video-placeholder");
+      expect(html).not.toContain("The Accelerator in 90 seconds");
       expect(html).toContain("Who should we enrol?");
       expect(html).not.toMatch(/facilitator-led|classroom sessions|live sessions/i);
       expect(html).toContain("14-day money-back guarantee");

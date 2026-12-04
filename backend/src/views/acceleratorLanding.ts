@@ -17,7 +17,7 @@ import { Faq, LandingVideo, MAX_DISCOUNT, cards, commonFaqs, contactSection, faq
 // Online, self-paced, private company portal only. Programme length is never promised (it is
 // agreed in the proposal); the capstone uses a fictional organisation; the certificate is a
 // certificate of completion, not an accredited qualification.
-// The promotional video slot shows a placeholder until ACC_LANDING_VIDEO is set.
+// The "in 90 seconds" video section is hidden until ACC_LANDING_VIDEO is set.
 
 export { accLandingPath };
 
@@ -132,13 +132,13 @@ ${header(ctx, home, "/", true)}
     </div>
   </section>
 
-  <section class="section section-dark ca-section" id="video" aria-labelledby="video-title">
+  ${ACC_LANDING_VIDEO ? `<section class="section section-dark ca-section" id="video" aria-labelledby="video-title">
     <div class="wrap">
       <span class="section-eyebrow">Watch</span>
       <h2 class="section-title" id="video-title">The Accelerator in 90 seconds</h2>
       ${videoSlot(ACC_LANDING_VIDEO)}
     </div>
-  </section>
+  </section>` : ""}
 
   <section class="section section-paper ca-section" id="problem" aria-labelledby="problem-title">
     <div class="wrap">
