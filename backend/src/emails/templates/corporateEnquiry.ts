@@ -26,7 +26,7 @@ export function buildCorporateEnquiryEmail(lead: {
     d.intent === "proposal"
       ? "a corporate training proposal"
       : d.intent === "reserve"
-        ? "to reserve a December 2026 company onboarding slot"
+        ? "to reserve a January 2027 company onboarding slot"
         : d.intent === "taster"
           ? "a free self-paced leadership preview"
           : "a consultation";

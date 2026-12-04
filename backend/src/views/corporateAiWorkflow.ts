@@ -135,8 +135,8 @@ function field(c: CorporatePageContent, section: string, label: string): string 
 }
 
 export function ctaButton(label: string, dark: boolean, buyHref = "#buy", programme: PricedProgramme = "ai-workflow"): string {
-  // Any "Reserve ..." label in the page content (e.g. "Reserve a December 2026 cohort") is the
-  // onboarding-slot button, which disappears once December is full.
+  // Any "Reserve ..." label in the page content (e.g. "Reserve a January 2027 cohort") is the
+  // onboarding-slot button, which disappears once January is full.
   if (label === RESERVE_CTA || /^reserve\b/i.test(label)) return reserveButton(programme);
   if (label === WORKFORCE_CTA) {
     return `<a class="btn btn-signal btn-lg" href="${buyHref}" data-buy-cta>${escapeHtml(label)}</a>`;
@@ -317,7 +317,7 @@ function faq(code: CountryCode, c: CorporatePageContent): string {
 function enquiryIntentOptions(): string {
   const opts: [string, string][] = [
     ["proposal", "A company portal proposal"],
-    ...(hasOnboardingSlots() ? ([["reserve", "A December onboarding slot"]] as [string, string][]) : []),
+    ...(hasOnboardingSlots() ? ([["reserve", "A January onboarding slot"]] as [string, string][]) : []),
     ["consultation", "A call with a training specialist"],
   ];
   return opts.map(([v, l]) => `<option value="${v}">${escapeHtml(l)}</option>`).join("");
@@ -366,7 +366,7 @@ export const AI_FORM: EnquiryForm = {
 // The enquiry form (shortened 2026-11-13, owner request): name, business email,
 // organisation, country and headcount only; the rest is collected on the call. `code`
 // presets the country (a country page); null is the hub, where the visitor picks it.
-// The buttons that open it set the intent: proposal, reserve (a December 2026 onboarding slot)
+// The buttons that open it set the intent: proposal, reserve (a January 2027 onboarding slot)
 // or taster (the free self-paced leadership preview); corporate-ai.js changes the heading and button.
 export function enquiry(code: CountryCode | null, copy: EnquiryCopy, form: EnquiryForm = AI_FORM): string {
   const { title, lede, note } = copy;

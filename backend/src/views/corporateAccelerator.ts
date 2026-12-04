@@ -201,7 +201,7 @@ function hero(code: CountryCode, c: AccPageContent): string {
 
 // Local SEO (2026-11-08): extra FAQs per country (cities, start date, cost, starting with
 // CyberSecure Workforce), placed before the proposal question and in the FAQPage JSON-LD.
-// December 2026 company onboarding slots (corporateOffers.ts), as on the corporate hub.
+// January 2027 company onboarding slots (corporateOffers.ts), as on the corporate hub.
 function extraFaqs(code: CountryCode): { q: string; a: string }[] {
   const country = COUNTRIES[code].name;
   return [

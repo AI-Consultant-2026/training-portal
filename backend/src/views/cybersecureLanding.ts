@@ -14,7 +14,7 @@ import { ORIGIN, PageContext, SEARCH_OVERLAY, escapeHtml, corporateUtilBar, foot
 // staff. Ads, emails and the promo videos point here; the full programme page stays at
 // /<cc>/corporate-training/cybersecure-workforce. Every incentive here already exists on the
 // corporate pages (volume discounts, the all-three bundle, the pilot guarantee, the 14-day
-// refund, the free leadership preview, December onboarding slots, ITF/SETA support): nothing new
+// refund, the free leadership preview, January onboarding slots, ITF/SETA support): nothing new
 // is promised. Online, self-paced, private company portal only; never live or facilitator-led.
 // The promotional video slot plays LANDING_VIDEO (CyberSecureWorkforce.mp4, 2026-11-23, 720p);
 // set it to null to show the placeholder again.

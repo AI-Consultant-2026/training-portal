@@ -155,7 +155,7 @@ export const CORPORATE_AI_CONTENT: Record<CountryCode, CorporatePageContent> = {
             "p": "The programme answers one question: how can our employees use AI to do better work, faster, while keeping quality, security and human oversight?"
           },
           {
-            "p": "**CTA after course structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after course structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -478,7 +478,7 @@ export const CORPORATE_AI_CONTENT: Record<CountryCode, CorporatePageContent> = {
             ]
           },
           {
-            "p": "**CTA after course structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after course structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -794,7 +794,7 @@ export const CORPORATE_AI_CONTENT: Record<CountryCode, CorporatePageContent> = {
             ]
           },
           {
-            "p": "**CTA after course structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after course structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1107,7 +1107,7 @@ export const CORPORATE_AI_CONTENT: Record<CountryCode, CorporatePageContent> = {
             ]
           },
           {
-            "p": "**CTA after course structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after course structure:** Reserve a January 2027 cohort"
           }
         ]
       },

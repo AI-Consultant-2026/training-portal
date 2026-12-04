@@ -22,34 +22,34 @@ const CORPORATE_PAGES = [
 ];
 
 describe("Corporate conversion review (2026-11-13)", () => {
-  it("never says fully booked, and offers December 2026 company onboarding slots on every programme", async () => {
+  it("never says fully booked, and offers January 2027 company onboarding slots on every programme", async () => {
     for (const path of CORPORATE_PAGES) {
       const html = (await request(app).get(path)).text;
-      expect(html).not.toMatch(/fully booked|January 2027/i);
+      expect(html).not.toMatch(/fully booked|December 2026/i);
     }
-    // December 2026 company onboarding slots per programme; individual places start today (online and in-house only, 2026-11-13).
+    // January 2027 company onboarding slots per programme; individual places start today (online and in-house only, 2026-11-13).
     for (const [path, places] of [
-      ["/ke/corporate-training/ai-workflow-productivity", 10],
-      ["/za/corporate-training/cybersecure-workforce", 10],
-      ["/gh/corporate-training/ai-cybersecurity-professional-accelerator", 10],
+      ["/ke/corporate-training/ai-workflow-productivity", 15],
+      ["/za/corporate-training/cybersecure-workforce", 15],
+      ["/gh/corporate-training/ai-cybersecurity-professional-accelerator", 15],
     ] as const) {
       const html = (await request(app).get(path)).text;
       expect(html).toContain(
-        `<strong>Company onboarding: ${places} slots left for December 2026 start.</strong> Each slot covers portal setup, your staff sign-up link and a manager login for one organisation. Individual places bought online start today.`,
+        `<strong>Company onboarding: ${places} slots left for January 2027 start.</strong> Each slot covers portal setup, your staff sign-up link and a manager login for one organisation. Individual places bought online start today.`,
       );
-      expect(html).not.toMatch(/intake|December 2026 cohort/i);
+      expect(html).not.toMatch(/intake|January 2027 cohort/i);
       expect(html).not.toMatch(/Booked until/);
-      expect(html).toContain(`data-intent="reserve" data-places="${places}">Reserve a December onboarding slot</a>`);
+      expect(html).toContain(`data-intent="reserve" data-places="${places}">Reserve a January onboarding slot</a>`);
     }
     const hub = (await request(app).get("/")).text;
     // One count shared by the three programmes (owner, 2026-11-13); multi-programme pages say so.
-    expect(hub).toContain("Company onboarding: 10 slots left for December 2026 start, shared across our three corporate programmes.");
-    expect(hub).not.toMatch(/\b(12|8) slots left for December 2026/);
+    expect(hub).toContain("Company onboarding: 15 slots left for January 2027 start, shared across our three corporate programmes.");
+    expect(hub).not.toMatch(/\b(10|12|8) slots left for January 2027/);
     const za = (await request(app).get("/za/corporate-training")).text;
-    expect(za.match(/Company onboarding: 10 slots left for December 2026 start, shared/g)?.length).toBeGreaterThanOrEqual(1);
+    expect(za.match(/Company onboarding: 15 slots left for January 2027 start, shared/g)?.length).toBeGreaterThanOrEqual(1);
   });
 
-  it("drops the onboarding line, buttons and FAQ mentions when December is full", () => {
+  it("drops the onboarding line, buttons and FAQ mentions when January is full", () => {
     const saved = ONBOARDING.slotsLeft;
     try {
       ONBOARDING.slotsLeft = 0;
@@ -60,7 +60,7 @@ describe("Corporate conversion review (2026-11-13)", () => {
       }
       expect(onboardingSummary()).toBe("Individual places bought online start today.");
       ONBOARDING.slotsLeft = 1;
-      expect(cohortNotice("accelerator")).toContain("1 slot left for December 2026 start.");
+      expect(cohortNotice("accelerator")).toContain("1 slot left for January 2027 start.");
     } finally {
       ONBOARDING.slotsLeft = saved;
     }
@@ -131,7 +131,7 @@ describe("Corporate conversion review (2026-11-13)", () => {
     const html = (await request(app).get("/za/corporate-training/cybersecure-workforce")).text;
     for (const b of ["1–9 learners (list price)", "10–49 learners (10% off)", "50–199 learners (20% off)", "200+ learners (30% off)"]) expect(html).toContain(b);
     expect(html).toContain('<select class="form-select" id="ca-intent" name="intent">');
-    expect(html).toContain('<option value="reserve">A December onboarding slot</option>');
+    expect(html).toContain('<option value="reserve">A January onboarding slot</option>');
     expect(html).not.toContain(">Request a proposal<");
     const res = await request(app).post("/api/leads/corporate").send({
       name: "Lindiwe Dlamini", organisation: "Example Insurance Ltd", country: "ZA", email: "lindiwe@example.co.za",
@@ -246,7 +246,7 @@ describe("Corporate conversion review (2026-11-13)", () => {
     expect(lead?.phone).toBeNull();
     expect(lead?.details).toMatchObject({ intent: "reserve", organisation: "Example Mining (Pty) Ltd" });
     expect(memAdapter.sentMessages[0].subject).toContain("Onboarding slot reservation");
-    expect(memAdapter.sentMessages[0].text).toContain("to reserve a December 2026 company onboarding slot");
+    expect(memAdapter.sentMessages[0].text).toContain("to reserve a January 2027 company onboarding slot");
   });
 
   it("serves the sector pages and 404s an unknown sector", async () => {

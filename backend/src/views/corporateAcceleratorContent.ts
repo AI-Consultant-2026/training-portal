@@ -84,7 +84,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "Most organisations have people who understand AI, and people who understand security. Few have people who understand both. That gap is where mistakes happen."
           },
           {
-            "p": "**CTA after problem:** Reserve a December 2026 cohort"
+            "p": "**CTA after problem:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -217,7 +217,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "All threat content is defensive. The programme never teaches attack techniques or harmful prompts."
           },
           {
-            "p": "**CTA after programme structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after programme structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -429,7 +429,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "Many organisations combine them: CyberSecure Workforce for all staff, AI Workflow for every team, and the Accelerator for the people who will lead AI adoption."
           },
           {
-            "p": "**CTA after comparison:** Reserve a December 2026 cohort"
+            "p": "**CTA after comparison:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -587,7 +587,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "Most organisations have AI enthusiasts and security specialists. Few have professionals who connect the two."
           },
           {
-            "p": "**CTA after problem:** Reserve a December 2026 cohort"
+            "p": "**CTA after problem:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -717,7 +717,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "All threat content is defensive. The programme never teaches attack techniques or harmful prompts."
           },
           {
-            "p": "**CTA after programme structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after programme structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -914,7 +914,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             ]
           },
           {
-            "p": "**CTA after comparison:** Reserve a December 2026 cohort"
+            "p": "**CTA after comparison:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1066,7 +1066,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "Many organisations are building AI skills and security skills in separate teams. The Accelerator brings them together in the same people."
           },
           {
-            "p": "**CTA after problem:** Reserve a December 2026 cohort"
+            "p": "**CTA after problem:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1193,7 +1193,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "All threat content is defensive. The programme never teaches attack techniques or harmful prompts."
           },
           {
-            "p": "**CTA after programme structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after programme structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1389,7 +1389,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             ]
           },
           {
-            "p": "**CTA after comparison:** Reserve a December 2026 cohort"
+            "p": "**CTA after comparison:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1538,7 +1538,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "Fast teams need professionals who build security into AI work from the start, not after launch."
           },
           {
-            "p": "**CTA after problem:** Reserve a December 2026 cohort"
+            "p": "**CTA after problem:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1665,7 +1665,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             "p": "All threat content is defensive. The programme never teaches attack techniques or harmful prompts."
           },
           {
-            "p": "**CTA after programme structure:** Reserve a December 2026 cohort"
+            "p": "**CTA after programme structure:** Reserve a January 2027 cohort"
           }
         ]
       },
@@ -1861,7 +1861,7 @@ export const ACCELERATOR_CONTENT: Record<"NG" | "ZA" | "GH" | "KE", AccPageConte
             ]
           },
           {
-            "p": "**CTA after comparison:** Reserve a December 2026 cohort"
+            "p": "**CTA after comparison:** Reserve a January 2027 cohort"
           }
         ]
       },

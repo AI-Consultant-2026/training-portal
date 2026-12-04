@@ -5,7 +5,7 @@ import { DATA_PROTECTION_LAW } from "./corporateLocal";
 // The buying aids shared by every corporate page (2026-11-13, owner's 12-point conversion
 // review): business outcomes before the module list, the two ways to buy (self-paced per
 // learner, or a private company portal for the whole organisation, with a worked example for 25
-// staff), December 2026 company onboarding slots, a paid 10-learner pilot and a free leadership preview,
+// staff), January 2027 company onboarding slots, a paid 10-learner pilot and a free leadership preview,
 // a "Book a 20-minute call" link, and the PDFs a buyer can forward for sign-off.
 // Delivery (owner, 2026-11-13): corporate training is ONLINE and IN-HOUSE only, meaning
 // self-paced online courses private to the client's own staff. It is NOT live, NOT
@@ -18,14 +18,14 @@ function escapeHtml(value: string): string {
 
 const money = (code: CountryCode, amount: number) => formatMoney(code, amount);
 
-// ---- Company onboarding slots left for December 2026 (owner, 2026-11-13): ONE count shared
+// ---- Company onboarding slots left for January 2027 (owner, 2026-11-13; moved from December 2026 on 2026-12-04): ONE count shared
 // by all three programmes. A slot is one organisation's onboarding: portal setup, the staff
 // sign-up link and a manager login. It is not an intake or a cohort: individual places bought
 // online start today. Keep ONBOARDING.slotsLeft true and current. At 0 the onboarding line,
-// the reserve buttons and the FAQ mentions disappear everywhere (December full).
-export const COHORT_NAME = "December 2026";
-export const ONBOARDING = { slotsLeft: 10 };
-export const RESERVE_CTA = "Reserve a December onboarding slot";
+// the reserve buttons and the FAQ mentions disappear everywhere (January full).
+export const COHORT_NAME = "January 2027";
+export const ONBOARDING = { slotsLeft: 15 };
+export const RESERVE_CTA = "Reserve a January onboarding slot";
 export const ONBOARDING_COVERS =
   "Each slot covers portal setup, your staff sign-up link and a manager login for one organisation.";
 export const PLACES_START_TODAY = "Individual places bought online start today.";
@@ -41,7 +41,7 @@ export function slotsLeft(_programme?: PricedProgramme): string {
   return `${n} slot${n === 1 ? "" : "s"} left for ${COHORT_NAME} start`;
 }
 
-/** The onboarding line as plain text (FAQs, JSON-LD); just "places start today" once December is full. */
+/** The onboarding line as plain text (FAQs, JSON-LD); just "places start today" once January is full. */
 export function cohortSentence(_programme?: PricedProgramme): string {
   if (!hasOnboardingSlots()) return PLACES_START_TODAY;
   return `Company onboarding: ${slotsLeft()}. ${ONBOARDING_COVERS} ${PLACES_START_TODAY}`;
