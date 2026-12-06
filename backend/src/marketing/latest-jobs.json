@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
   {
@@ -16,6 +16,18 @@
   },
   {
    "sector": "Oil, Gas & Energy",
+   "role": "HR/Admin Officer",
+   "company": "A4&T Power",
+   "location": "Adamawa",
+   "state": "Adamawa",
+   "posted": "2026-12-05",
+   "deadline": "2027-01-04",
+   "requirements": "Job Brief We are seeking a proactive, organized, and detailoriented HR/Admin Officer to support the daytoday human resource and administrative operations of the organization. The ideal…",
+   "link": "https://www.myjobmag.com/job/hr-admin-officer-a4-t-power",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
    "role": "After-Sales Technical Support Engineer (Lagos)",
    "company": "Alpsolarr",
    "location": "Ikeja",
@@ -25,6 +37,18 @@
    "requirements": "Key Responsibilities Learn the principles, installation, commissioning, and repair of our energy storage products under the mentorship of senior Chinese engineers; Assist with on-site…",
    "link": "https://www.myjobmag.com/job/after-sales-technical-support-engineer-lagos-alpsolarr",
    "course": "Digital Marketing"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Frontend Engineer",
+   "company": "Payzeep",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-05",
+   "deadline": "2027-01-04",
+   "requirements": "ROLE SUMMARY The Frontend Engineer is responsible for designing, developing, and maintaining user-facing web and mobile-responsive applications that deliver exceptional customer experiences…",
+   "link": "https://www.myjobmag.com/job/frontend-engineer-payzeep-2",
+   "course": null
   },
   {
    "sector": "Banking & Finance",
@@ -2175,18 +2199,6 @@
    "course": null
   },
   {
-   "sector": "Banking & Finance",
-   "role": "ARM Securities (Stockbroking / Securities Dealing Firm)",
-   "company": "ARM Hold Co.",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-02",
-   "deadline": "2027-01-01",
-   "requirements": "Job Summary ARM Securities Limited is seeking a Compliance Officer to join its compliance team for the Stockbroking / Securities business, regulated by the Securities and Exchange Commission…",
-   "link": "https://www.myjobmag.com/job/arm-securities-stockbroking-securities-dealing-firm-arm-life-plc",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Content Creator",
    "company": "PC Planet",
@@ -2442,10 +2454,10 @@
    "sector": "Oil, Gas & Energy",
    "role": "Junior Finance Officer",
    "company": "Lumos",
-   "location": "Lagos",
-   "state": "Lagos",
+   "location": "Nigeria (various)",
+   "state": "Various",
    "posted": "2026-11-27",
-   "deadline": "2026-12-05",
+   "deadline": null,
    "requirements": "Job Summary The Junior Finance Officer will support the finance team in managing accounting records, financial transactions, and reporting activities. This role is ideal for fresh graduates with…",
    "link": "https://www.myjobmag.com/job/junior-finance-officer-lumos-3",
    "course": null
@@ -2581,18 +2593,6 @@
    "requirements": "Key Responsibilities Promote company products and generate new sales, Follow up with customers regarding orders. Identify and pursue new sales opportunities and potential customers.…",
    "link": "https://www.myjobmag.com/job/sales-executive-alpsolarr",
    "course": "Digital Marketing"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Product Designer (7-Day Intensive Sprint)",
-   "company": "Camel",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-11-23",
-   "deadline": "2026-12-23",
-   "requirements": "About the Role We are looking for a sharp, fast-executing Product Designer for an immediate 7-day intensive sprint (weekend inclusive) to close key mobile user flow gaps and translate two working…",
-   "link": "https://www.myjobmag.com/job/product-designer-7-day-intensive-sprint-camel",
-   "course": null
   }
  ]
 }
