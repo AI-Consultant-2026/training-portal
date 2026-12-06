@@ -1,4 +1,5 @@
 import { HUB_SEO, courseInstance, courseOffer, programmeSeo } from "./corporateSeo";
+import { CORPORATE_VIDEO_IDS, YOUTUBE_HEAD, YOUTUBE_SCRIPT, corporateVideosSection, videoLdScript } from "./youtube";
 import { compareCourses, courseSwitcher, hubCourseLine } from "./corporateCourseNav";
 import { DATA_PROTECTION_LAW, WHO_WE_SERVE, WHO_WE_SERVE_INTRO, areaServed, cityList, servingLine, countryCorporatePath, deliveryPhrase, ORGANIZATION_LD } from "./corporateLocal";
 import { COUNTRIES, CountryCode, MARKET_ORDER } from "../constants/countries";
@@ -796,7 +797,7 @@ export function renderCorporateHub(
     jsonLd: hubJsonLd(url),
   })
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${ORIGIN}/images/og/corporate-ai-workflow-ng.jpg"`)
-    .replace("</head>", '<link rel="stylesheet" href="/corporate-ai.css">\n</head>');
+    .replace("</head>", `<link rel="stylesheet" href="/corporate-ai.css">\n${YOUTUBE_HEAD}\n${videoLdScript(CORPORATE_VIDEO_IDS)}\n</head>`);
 
   // Homepage country selector (2026-11-09): the same card format as the learner homepages'
   // "Choose your country" (flag, name, currency, status pill), linking to each country's
@@ -909,6 +910,8 @@ ${header(ctx, home, "/", true)}
     </div>
   </section>
 
+  ${corporateVideosSection("#pricing")}
+
   ${howItWorksSection(ctx.chosen ?? null, null, "#pricing")}
 
   <section class="section section-dark ca-section" id="pricing" aria-labelledby="pricing-title">
@@ -1013,6 +1016,7 @@ ${footer(ctx, home, false, "/", true)}
 ${scripts(ctx)}
 <script src="/human-check.js" defer></script><script src="/corporate-ai.js" defer></script>
 <script src="/corporate-buy.js" defer></script>
+${YOUTUBE_SCRIPT}
 </body>
 </html>
 `;

@@ -1,4 +1,5 @@
 import { COUNTRIES, CountryCode } from "../constants/countries";
+import { YOUTUBE_CHANNEL_URL } from "./youtube";
 
 // Local SEO for the corporate country pages (2026-11-08): the cities each page names, the
 // delivery wording, and a ContactPoint shared by the AI Workflow and CyberSecure pages.
@@ -104,6 +105,7 @@ export const ORGANIZATION_LD = {
     "https://www.linkedin.com/company/146121029/",
     "https://www.facebook.com/profile.php?id=61593708334223",
     "https://www.instagram.com/paleontraining/",
+    YOUTUBE_CHANNEL_URL,
   ],
 };
 

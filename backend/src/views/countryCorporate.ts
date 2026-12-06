@@ -17,6 +17,7 @@ import { CITIES, DATA_PROTECTION_LAW, WHO_WE_SERVE, ZA_FUNDING_GUIDE_PATH, ZA_FU
 import { ORIGIN, PageContext, SEARCH_OVERLAY, escapeHtml, corporateUtilBar, footer, head, header, scripts, whatsappAttr } from "./countryHome";
 import { INVOICE_FAQ, pricingFaqAnswer, pricingSummaryTable } from "./corporatePricing";
 import { trainerStandards } from "./trainerStandards";
+import { CORPORATE_VIDEO_IDS, YOUTUBE_HEAD, YOUTUBE_SCRIPT, corporateVideosSection, videoLdScript } from "./youtube";
 import {
   onboardingSummary,
   cohortNotice,
@@ -177,7 +178,7 @@ export function renderCountryCorporate(code: CountryCode): string {
     jsonLd: jsonLd(code, url, title, description),
   })
     .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"/g, `$1${ogImage}"`)
-    .replace("</head>", '<link rel="stylesheet" href="/corporate-ai.css">\n</head>');
+    .replace("</head>", `<link rel="stylesheet" href="/corporate-ai.css">\n${YOUTUBE_HEAD}\n${videoLdScript(CORPORATE_VIDEO_IDS)}\n</head>`);
 
   const faqHtml = faqs(code)
     .map((f) => `<details class="ca-faq"><summary>${escapeHtml(f.q)}</summary><p>${escapeHtml(f.a)}</p></details>`)
@@ -240,6 +241,8 @@ ${header(ctx, home, "/", true)}
     </div>
   </section>
 
+  ${corporateVideosSection("#prices")}
+
   ${howItWorksSection(code, null, "#pricing")}
 
   <section class="section section-paper ca-section" id="prices" aria-label="Prices in ${escapeHtml(country)}">
@@ -301,6 +304,7 @@ ${header(ctx, home, "/", true)}
 ${footer(ctx, home, false, "/", true)}
 ${scripts(ctx)}
 <script src="/human-check.js" defer></script><script src="/corporate-ai.js" defer></script>
+${YOUTUBE_SCRIPT}
 </body>
 </html>
 `;

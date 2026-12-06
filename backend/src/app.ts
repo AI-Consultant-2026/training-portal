@@ -489,6 +489,18 @@ export function createApp() {
   app.get("/corporate-buy.js", (req, res) => {
     res.type("application/javascript").sendFile(path.join(__dirname, "marketing", "corporate-buy.js"));
   });
+  // Paleon Training YouTube videos (2026-12-06): click-to-play facade and the channel's own
+  // thumbnails (named by video ID, so the pattern allows capitals and underscores).
+  app.get("/youtube.css", (req, res) => {
+    res.type("text/css").sendFile(path.join(__dirname, "marketing", "youtube.css"));
+  });
+  app.get("/youtube.js", (req, res) => {
+    res.type("application/javascript").sendFile(path.join(__dirname, "marketing", "youtube.js"));
+  });
+  app.get("/images/youtube/:file([A-Za-z0-9_-]+\\.jpg)", (req, res) => {
+    res.set("Cache-Control", "public, max-age=86400");
+    res.type("image/jpeg").sendFile(path.join(__dirname, "marketing", "images", "youtube", req.params.file));
+  });
   // University places (2026-11-15).
   app.get("/university-buy.js", (req, res) => {
     res.type("application/javascript").sendFile(path.join(__dirname, "marketing", "university-buy.js"));

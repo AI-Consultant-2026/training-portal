@@ -13,6 +13,7 @@ import {
 import { LEAD_INTERESTS, REGISTRATION_STATUSES, leadSourcesFor } from "../validators/leads.validators";
 import { countryCorporatePath, PROGRAMME_LINKS } from "./corporateLocal";
 import { flagSvg } from "./flags";
+import { FOOTER_YOUTUBE_LINK, LEARNER_VIDEO_IDS, YOUTUBE_CHANNEL_URL, YOUTUBE_HEAD, YOUTUBE_SCRIPT, learnerVideosSection, videoLdScript } from "./youtube";
 import { corporateNavItem } from "./corporateCourseNav";
 
 // Country homepages (2026-10-30): /ng, /za, /ke, /gh, and the hub at / (the same page with
@@ -725,7 +726,7 @@ export function footer(ctx: PageContext, home: string, nigeriaHome = false, logo
   </div>
   <div class="wrap footer-bottom">
     <span>&copy; 2026 Paleon Training Limited. All rights reserved.</span>
-    <span class="footer-legal"><a href="/terms">Terms of Service</a> &middot; <a href="/privacy">Privacy Policy</a></span>
+    <span class="footer-legal"><a href="/terms">Terms of Service</a> &middot; <a href="/privacy">Privacy Policy</a> &middot; ${FOOTER_YOUTUBE_LINK}</span>
   </div>
 </footer>`;
 }
@@ -841,6 +842,7 @@ function homeJsonLd(ctx: PageContext, url: string): object {
       "https://www.facebook.com/profile.php?id=61593708334223",
       "https://www.linkedin.com/company/146121029/",
       "https://www.instagram.com/paleontraining/",
+      YOUTUBE_CHANNEL_URL,
     ],
     hasCourse: HOMEPAGE_COURSES.map((slug) => ({
       "@type": "Course",
@@ -879,7 +881,7 @@ export function renderCountryHome(ctx: PageContext): string {
     // "/" is the corporate homepage since 2026-11-08, so it is no longer these pages' x-default.
     xDefault: COUNTRIES.NG.site.path,
     jsonLd: homeJsonLd(ctx, `${ORIGIN}${canonicalPath}`),
-  })}
+  }).replace("</head>", `${YOUTUBE_HEAD}\n${videoLdScript(LEARNER_VIDEO_IDS)}\n</head>`)}
 <body data-country="${ctx.country}"${ctx.hub ? " data-hub" : ""}${whatsappAttr(ctx.country)}>
 ${SEARCH_OVERLAY}
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -900,6 +902,7 @@ ${header(ctx, home)}
   ${careerMatch(ctx, home)}
   ${steps(ctx, home)}
   ${why(ctx)}
+  ${learnerVideosSection("#courses")}
   ${employers(ctx)}
   <section class="section learner-voices" data-learner-voices hidden>
     <div class="wrap">
@@ -914,6 +917,7 @@ ${header(ctx, home)}
 ${footer(ctx, home, ctx.country === "NG" && !ctx.hub)}
 ${pageData(ctx, home)}
 ${scripts(ctx)}
+${YOUTUBE_SCRIPT}
 </body>
 </html>
 `;

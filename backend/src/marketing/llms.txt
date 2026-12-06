@@ -59,6 +59,10 @@ Contact for organisations: corporate@paleontraining.com, WhatsApp +44 7508 82349
 - [Digital skills training in Nigeria](https://paleontraining.com/digital-skills-training-nigeria)
 - [Cyber Security Fundamentals](https://paleontraining.com/cyber-security-fundamentals-course) · [GIS and Drone Mapping](https://paleontraining.com/gis-and-drone-mapping-course) · [Digital Marketing](https://paleontraining.com/digital-marketing-course) · [HSE Fundamentals](https://paleontraining.com/hse-fundamentals-course) · [AI & Machine Learning Fundamentals](https://paleontraining.com/ai-machine-learning-fundamentals-course) · [Data Analytics & Business Intelligence](https://paleontraining.com/data-analytics-business-intelligence-course)
 
+## Videos
+
+- [Paleon Training on YouTube](https://www.youtube.com/@PaleonTraining): short videos on corporate AI and cybersecurity training (phishing awareness, shadow AI and data leaks, how generative AI works at work) and on digital skills courses for graduates
+
 ## Optional
 
 - [Privacy policy](https://paleontraining.com/privacy)
