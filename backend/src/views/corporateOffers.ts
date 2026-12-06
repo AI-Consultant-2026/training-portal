@@ -1,5 +1,5 @@
 import { COUNTRIES, CountryCode, MARKET_ORDER, formatMoney } from "../constants/countries";
-import { CORPORATE_PRICES, PAYMENT_METHODS, PRICED_PROGRAMMES, PROGRAMME_NAMES, PricedProgramme, invoiceSentence, seatPrice } from "../constants/corporatePricing";
+import { CORPORATE_PRICES, PAYMENT_METHODS, PRICED_PROGRAMMES, PROGRAMME_NAMES, PricedProgramme, invoiceSentence, seatPrice, volumeDiscount } from "../constants/corporatePricing";
 import { DATA_PROTECTION_LAW } from "./corporateLocal";
 
 // The buying aids shared by every corporate page (2026-11-13, owner's 12-point conversion
@@ -241,7 +241,7 @@ export function exampleTotal(programme: PricedProgramme, code: CountryCode, staf
 
 export function workedExample(programme: PricedProgramme, code: CountryCode): string {
   const each = seatPrice(programme, code, EXAMPLE_STAFF);
-  return `${EXAMPLE_STAFF} staff × ${money(code, each)} (10% volume discount) = ${money(code, exampleTotal(programme, code))}, plus VAT where applicable`;
+  return `${EXAMPLE_STAFF} staff × ${money(code, each)} (${Math.round(volumeDiscount(EXAMPLE_STAFF) * 100)}% volume discount) = ${money(code, exampleTotal(programme, code))}, plus VAT where applicable`;
 }
 
 const ITF_LINE =
@@ -262,7 +262,7 @@ export function waysToBuySection(programme: PricedProgramme, code: CountryCode, 
           <ul class="ca-list">
             <li>Each learner works through ${escapeHtml(name)} in the Paleon portal, at their own pace</li>
             <li>12 months&rsquo; access, quizzes, a final assessment and completion records</li>
-            <li>Volume discounts from 10 learners; buy online and start today</li>
+            <li>5% off for 21 or more learners; buy online and start today</li>
           </ul>
           <p class="co-way-example"><strong>Worked example:</strong> ${escapeHtml(workedExample(programme, code))}.</p>
           <div class="ca-ctas"><a class="btn btn-signal btn-lg" href="#buy" data-buy-cta>Buy learner places</a></div>
@@ -331,7 +331,7 @@ function pilotTable(code: CountryCode | null, list: PricedProgramme[]): string {
           .join("")}</tr>`,
     )
     .join("");
-  return `<div class="cp-table-wrap co-pilot-table"><table class="cp-table"><caption>${PILOT_STAFF}-learner pilot, self-paced, including the 10% volume discount</caption><thead><tr><th scope="col">Programme</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="cp-table-wrap co-pilot-table"><table class="cp-table"><caption>${PILOT_STAFF}-learner pilot, self-paced, at list price</caption><thead><tr><th scope="col">Programme</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 /** `code` null = the homepage with no country chosen: the buttons go to each country's own
@@ -469,7 +469,7 @@ export function portalStages(code: CountryCode | null): PortalStage[] {
     {
       title: "Buy",
       steps: [
-        { h: "Choose your seats", p: "Pick a programme and enter the number of learners and your organisation's details. The price, including any volume discount, is worked out for you automatically." },
+        { h: "Choose your seats", p: "Pick a programme and enter the number of learners and your organisation's details. The price, including any volume discount (21 or more learners), is worked out for you automatically." },
         { h: "Pay online or by invoice", p: `${paymentLine(code)} If your finance team prefers, tick “Send us an invoice” and we'll email one within one working day.` },
       ],
     },

@@ -36,6 +36,7 @@ describe("Corporate homepage links every corporate training page", () => {
       "/ai-cyber-readiness-check",
       "/ai-use-policy-template",
       "/board-cyber-risk-briefing",
+      "/corporate-referral-programme",
       "/corporate-training/samples/certificate.pdf",
       "/corporate-training/samples/attendance-record.pdf",
     ];

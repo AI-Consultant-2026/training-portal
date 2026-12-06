@@ -85,6 +85,7 @@ const ADMIN_SECTIONS = [
   { to: "/admin/course-progress", label: "Course progress" },
   { to: "/admin/corporate-clients", label: "Corporate & university clients" },
   { to: "/admin/corporate-orders", label: "Corporate & university orders" },
+  { to: "/admin/corporate-referrals", label: "Corporate referral partners" },
   { to: "/admin/university-discounts", label: "University discounts" },
   { to: "/admin/referrals", label: "Referrals" },
   { to: "/admin/zoom-attendees", label: "Zoom attendees" },

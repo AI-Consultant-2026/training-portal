@@ -17,6 +17,7 @@ export const createOrder = asyncHandler(async (req: Request, res: Response) => {
     programme: b.programme as OrderProgramme,
     seats: b.seats,
     payByInvoice: b.payByInvoice === true,
+    referralCode: b.referralCode ?? null,
   });
   res.status(201).json(result);
 });

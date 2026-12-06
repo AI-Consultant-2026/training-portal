@@ -1,6 +1,7 @@
 import * as emails from "../emails";
 import { Lead } from "../models";
 import { logger } from "../utils/logger";
+import { attributeCompany } from "./corporateReferral.service";
 import { CORPORATE_CONSENT_TEXT, CorporateLeadInput, CorporateProgramme } from "../validators/corporateLeads.validators";
 
 // The programme name and source each corporate enquiry is filed under in the admin Leads
@@ -56,6 +57,26 @@ export async function createCorporateLead(input: CorporateLeadInput): Promise<Le
     followUp2SentAt: now,
     followUp3SentAt: now,
   });
+  // Corporate Training Referral Programme (2026-12-06): an enquiry that came through a
+  // partner's link is credited to that partner. Best-effort.
+  if (input.referralCode) {
+    try {
+      const claim = await attributeCompany({
+        code: input.referralCode,
+        companyName: input.organisation,
+        contactName: input.name,
+        contactEmail: input.email,
+        contactPhone: input.phone ?? null,
+        country: input.country,
+        trainingInterests: [programme.course.replace(" (Corporate)", "")],
+        leadId: lead.id,
+        source: "enquiry form",
+      });
+      if (claim) await lead.update({ details: { ...details, referralId: claim.id, referralCode: input.referralCode } });
+    } catch (err) {
+      logger.error(`Corporate referral attribution failed (leadId=${lead.id})`, err);
+    }
+  }
   // Best-effort, like the course-lead notification: the enquiry is already saved.
   try {
     await emails.sendCorporateEnquiryEmail(lead);

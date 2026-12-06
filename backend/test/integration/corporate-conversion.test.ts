@@ -95,7 +95,7 @@ describe("Corporate conversion review (2026-11-13)", () => {
       expect(html).not.toMatch(/invoiced for 200|\(invoiced\)|200 or more learners are invoiced/);
     }
     const ng = (await request(app).get("/ng/corporate-training")).text;
-    expect(ng).toContain("Volume discounts: 10% for 10&ndash;49 learners, 20% for 50&ndash;199, 30% for 200+.");
+    expect(ng).toContain("Volume discount: 5% off for 21 or more learners on one order.");
   });
 
   it("sends homepage pilot buttons to each country's own page, not Nigeria's (owner, 2026-11-13)", async () => {
@@ -127,9 +127,9 @@ describe("Corporate conversion review (2026-11-13)", () => {
     expect((await request(app).get("/ke/corporate-training")).text).not.toContain("Skills Development Levy.");
   });
 
-  it("matches the headcount bands to the discount tiers and pre-selects the enquiry type", async () => {
+  it("matches the headcount bands to the discount (5% for 21+ learners, 2026-12-06) and pre-selects the enquiry type", async () => {
     const html = (await request(app).get("/za/corporate-training/cybersecure-workforce")).text;
-    for (const b of ["1–9 learners (list price)", "10–49 learners (10% off)", "50–199 learners (20% off)", "200+ learners (30% off)"]) expect(html).toContain(b);
+    for (const b of ["1–20 learners (list price)", "21–49 learners (5% off)", "50–199 learners (5% off)", "200+ learners (5% off)"]) expect(html).toContain(b);
     expect(html).toContain('<select class="form-select" id="ca-intent" name="intent">');
     expect(html).toContain('<option value="reserve">A January onboarding slot</option>');
     expect(html).not.toContain(">Request a proposal<");
@@ -138,7 +138,7 @@ describe("Corporate conversion review (2026-11-13)", () => {
       employees: "50–199", intent: "consultation", programme: "cybersecure-workforce", consent: true,
     });
     expect(res.status).toBe(201);
-    expect(memAdapter.sentMessages.at(-1)?.text).toContain("Staff to train: 50–199 (20% volume discount)");
+    expect(memAdapter.sentMessages.at(-1)?.text).toContain("Staff to train: 50–199 (5% volume discount)");
   });
 
   it("gives a one-step free preview that opens the sample modules straight away", async () => {
@@ -181,9 +181,9 @@ describe("Corporate conversion review (2026-11-13)", () => {
   it("labels the two ways to buy with a worked example for 25 staff", async () => {
     const html = (await request(app).get("/za/corporate-training/cybersecure-workforce")).text;
     expect(html).toContain("Online: per learner, or in a private company portal");
-    expect(html).toContain("25 staff × R900 (10% volume discount) = R22,500");
+    expect(html).toContain("25 staff × R950 (5% volume discount) = R23,750");
     expect(html).toContain("Pilot with 10 learners");
-    expect(html).toContain('<td class="co-here">R9,000</td>');
+    expect(html).toContain('<td class="co-here">R10,000</td>');
     expect(html).toContain('href="/corporate-training/free-preview?country=za&amp;programme=cybersecure" data-preview-cta'.replace("&amp;", "&"));
     // Outcomes come before the module list.
     expect(html.indexOf('id="outcomes"')).toBeLessThan(html.indexOf('id="modules"'));
@@ -366,7 +366,7 @@ describe("Second corporate review (2026-11-13)", () => {
     const html = (await request(app).get("/ai-cyber-readiness-check?country=za")).text;
     expect(html).toContain("How to read your score.");
     expect(html).toContain('id="rcCost"');
-    expect(html).toMatch(/"example":"R22,500"/);
+    expect(html).toMatch(/"example":"R23,750"/);
   });
 
   it("accepts an enquiry from another country with a message", async () => {

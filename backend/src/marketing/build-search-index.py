@@ -19,7 +19,7 @@ URLS = [
     "cyber-security-fundamentals-course", "gis-and-drone-mapping-course", "digital-marketing-course", "hse-fundamentals-course", "ghana", "kenya", "south-africa", "refer", "ambassadors", "ambassador-walkthrough",
     "oil-and-gas-careers-nigeria",
     "banking-telecom-training-nigeria", "digital-skills-jobs-nigeria",
-    "hse-training-nigeria", "university-partners", "consultancy",
+    "hse-training-nigeria", "university-partners", "consultancy", "corporate-referral-programme",
     "digital-skills-training-nigeria", "degree-but-no-job-nigeria",
     "nysc-digital-skills", "best-courses-after-nysc",
     "courses-for-nysc-corps-members", "nysc-portfolio-building",

@@ -82,6 +82,9 @@
       var v = fd.get(k);
       if (typeof v === "string" && v.trim() !== "") body[k] = v.trim();
     });
+    // Referral partner code saved by corporate-ai.js (2026-12-06).
+    var ref = window.ptCorporateRef && window.ptCorporateRef();
+    if (ref) body.referralCode = ref;
     if (hc) hc.addTo(body);
     submit.disabled = true;
     fetch("/api/corporate/orders", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })

@@ -78,16 +78,16 @@ function webhook(txRef: string, id = 777, hash = HASH) {
 }
 
 describe("Corporate pricing", () => {
-  it("applies the volume tiers and the all-three discount, whichever is larger", () => {
-    expect(quoteCorporateOrder("NG", "cybersecure", 9)).toMatchObject({ unitPrice: 55000, total: 495000, discountPercent: 0 });
-    expect(quoteCorporateOrder("NG", "cybersecure", 10)).toMatchObject({ unitPrice: 49500, total: 495000, discountPercent: 10 });
-    expect(quoteCorporateOrder("KE", "ai-workflow", 50)).toMatchObject({ currency: "KES", unitPrice: 12400 });
+  it("applies the volume discount (5% for 21+ learners, 2026-12-06) and the all-three discount, whichever is larger", () => {
+    expect(quoteCorporateOrder("NG", "cybersecure", 20)).toMatchObject({ unitPrice: 55000, total: 1100000, discountPercent: 0 });
+    expect(quoteCorporateOrder("NG", "cybersecure", 21)).toMatchObject({ unitPrice: 52250, total: 1097250, discountPercent: 5 });
+    expect(quoteCorporateOrder("KE", "ai-workflow", 50)).toMatchObject({ currency: "KES", unitPrice: 14725 });
     expect(quoteCorporateOrder("INTL", "accelerator", 1)).toMatchObject({ currency: "GBP", unitPrice: 195 });
-    // All three: 15% beats 10%, 20% beats 15%.
+    // All three: 15% always beats the 5% volume discount (no stacking).
     expect(quoteCorporateOrder("NG", "all-three", 10)).toMatchObject({ listUnitPrice: 425000, unitPrice: 361250 });
-    expect(quoteCorporateOrder("NG", "all-three", 50)).toMatchObject({ unitPrice: 340000 });
+    expect(quoteCorporateOrder("NG", "all-three", 50)).toMatchObject({ unitPrice: 361250 });
     expect(quoteCorporateOrder("INTL", "all-three", 1)).toMatchObject({ unitPrice: 284 });
-    expect(quoteCorporateOrder("ZA", "cybersecure", 200)).toMatchObject({ unitPrice: 700 });
+    expect(quoteCorporateOrder("ZA", "cybersecure", 200)).toMatchObject({ unitPrice: 950 });
     expect(quoteCorporateOrder("ZA", "cybersecure", 200)).not.toHaveProperty("invoiceOnly");
   });
 });
@@ -111,10 +111,10 @@ describe("Corporate online orders", () => {
     const res = await order({ region: "NG", programme: "cybersecure", seats: 12, unitPrice: 1 });
     expect(res.status).toBe(201);
     expect(res.body).toMatchObject({ kind: "checkout", paymentLink: "https://checkout.flutterwave.com/v3/hosted/pay/corp" });
-    // 12 learners at 10% off, whatever the browser sends.
-    expect(fw.opened()).toMatchObject({ amount: 594000, currency: "NGN", payment_options: "card,banktransfer,ussd" });
+    // 12 learners at list price (no volume discount under 21), whatever the browser sends.
+    expect(fw.opened()).toMatchObject({ amount: 660000, currency: "NGN", payment_options: "card,banktransfer,ussd" });
     const pending = await CorporateOrder.findOne({ where: { txRef: res.body.txRef } });
-    expect(pending).toMatchObject({ status: "pending", seats: 12, total: 594000, unitPrice: 49500 });
+    expect(pending).toMatchObject({ status: "pending", seats: 12, total: 660000, unitPrice: 55000 });
 
     const hook = await webhook(res.body.txRef);
     expect(hook.body).toEqual({ received: true, outcome: "paid" });
@@ -131,7 +131,7 @@ describe("Corporate online orders", () => {
     const sent = memAdapter.sentMessages;
     const receipt = sent.find((m) => m.to === "ngozi@acmebank.example");
     expect(receipt?.text).toContain(`/company/join/${client!.joinCode}`);
-    expect(receipt?.text).toContain("₦594,000");
+    expect(receipt?.text).toContain("₦660,000");
     expect(sent.some((m) => m.to === config.corporateEnquiriesEmail && /PAID/.test(m.subject))).toBe(true);
 
     // Flutterwave retries: nothing is set up twice.
@@ -209,7 +209,7 @@ describe("Corporate online orders", () => {
     expect(res.body.kind).toBe("invoice");
     expect(fw.mock).not.toHaveBeenCalled();
     const saved = await CorporateOrder.findOne({ where: { txRef: res.body.txRef } });
-    expect(saved).toMatchObject({ status: "invoice_requested", total: 175000, currency: "ZAR" });
+    expect(saved).toMatchObject({ status: "invoice_requested", total: 237500, currency: "ZAR" });
     expect(memAdapter.sentMessages.some((m) => m.to === config.corporateEnquiriesEmail && /invoice request/i.test(m.subject))).toBe(true);
     expect(memAdapter.sentMessages.some((m) => m.to === "ngozi@acmebank.example")).toBe(true);
   });
@@ -281,8 +281,8 @@ describe("Admin: corporate orders", () => {
       status: "invoice_requested",
       organisation: "Acme Bank Ltd",
       seats: 250,
-      total: 175000,
-      totalLabel: "R175,000",
+      total: 237500,
+      totalLabel: "R237,500",
       programmeName: "CyberSecure Workforce",
       client: null,
     });

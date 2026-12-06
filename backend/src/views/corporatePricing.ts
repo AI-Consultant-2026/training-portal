@@ -6,6 +6,7 @@ import {
   PricedProgramme,
   PROGRAMME_NAMES,
   VOLUME_TIERS,
+  VOLUME_DISCOUNT_TEXT,
   bundlePrice,
   seatPrice,
   BUNDLE_DISCOUNT,
@@ -30,6 +31,7 @@ export {
   CORPORATE_PRICES,
   PROGRAMME_NAMES,
   VOLUME_TIERS,
+  VOLUME_DISCOUNT_TEXT,
   bundlePrice,
   seatPrice,
 } from "../constants/corporatePricing";
@@ -45,7 +47,7 @@ const money = (code: CountryCode, amount: number) => formatMoney(code, amount);
 
 const TERMS =
   "Prices are per learner for the online self-paced programme in the Paleon portal, with 12 months’ access, plus VAT where applicable. " +
-  "Volume discounts apply to the number of learners on one programme. The all-three discount and volume discounts do not combine; you get whichever saves you more.";
+  "The volume discount applies to the number of learners on one order. The all-three discount and the volume discount do not combine; you get whichever saves you more.";
 
 export { INVOICE_FAQ };
 
@@ -57,7 +59,7 @@ export function pricingFaqAnswer(code: CountryCode, programme: PricedProgramme |
       : `${money(code, CORPORATE_PRICES[programme][code])}`;
   const what = programme === null ? `Online self-paced, per learner: ${list}.` : `Online self-paced, it is ${list} per learner.`;
   return (
-    `${what} There are volume discounts of 10% for 10–49 learners, 20% for 50–199 and 30% for 200 or more, ` +
+    `${what} There is a volume discount of ${VOLUME_DISCOUNT_TEXT}, ` +
     `and 15% off when the same person takes all three programmes. Each place includes 12 months’ access; VAT is added where applicable. ` +
     `${invoiceSentence(code)} ` +
     "All training is online, per learner or in a private company portal, never live or facilitator-led. For an organisation-wide rollout, request a proposal with your team size and we will reply within one working day."
@@ -68,7 +70,7 @@ export function pricingFaqAnswer(code: CountryCode, programme: PricedProgramme |
 export function hubPricingFaqAnswer(): string {
   const from = MARKET_ORDER.map((k) => `${money(k, CORPORATE_PRICES.cybersecure[k])} in ${COUNTRIES[k].name}`).join(", ");
   return (
-    `Online self-paced programmes start from ${from} per learner (CyberSecure Workforce), with volume discounts of up to 30% and 15% off all three programmes. ` +
+    `Online self-paced programmes start from ${from} per learner (CyberSecure Workforce), with ${VOLUME_DISCOUNT_TEXT} and 15% off all three programmes. ` +
     "All training is online, per learner or in a private company portal, never live or facilitator-led. Choose your country page for full prices in your currency."
   );
 }
@@ -161,7 +163,7 @@ export function pricingSection(code: CountryCode, programme: PricedProgramme, da
       <p class="cp-price"><span class="cp-amount">${escapeHtml(money(code, CORPORATE_PRICES[programme][code]))}</span> per learner, online self-paced, 12 months&rsquo; access</p>
       <div class="cp-table-wrap">
         <table class="cp-table">
-          <caption>Volume discounts for your organisation</caption>
+          <caption>Volume discount for your organisation</caption>
           <thead><tr><th scope="col">Learners</th><th scope="col">Discount</th><th scope="col">Price per learner</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -195,5 +197,5 @@ export function pricingSummaryTable(codes: CountryCode[], withGbp = false): stri
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="ca-p ca-hint">Volume discounts: 10% for 10&ndash;49 learners, 20% for 50&ndash;199, 30% for 200+. All three programmes for the same person: 15% off. Plus VAT where applicable. All training is online, per learner or in a private company portal, self-paced.</p>`;
+      <p class="ca-p ca-hint">Volume discount: ${escapeHtml(VOLUME_DISCOUNT_TEXT)}. All three programmes for the same person: 15% off. Plus VAT where applicable. All training is online, per learner or in a private company portal, self-paced.</p>`;
 }

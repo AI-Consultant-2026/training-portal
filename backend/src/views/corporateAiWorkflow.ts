@@ -985,6 +985,7 @@ ${header(ctx, home, "/", true)}
           <p class="ca-card-link"><a href="/corporate-guides">Browse the guides &rarr;</a></p>
         </div>
       </div>
+      <p class="ca-p">Know an organisation whose staff need this training? HR professionals, recruiters, consultants and trainers can join the <a href="/corporate-referral-programme">corporate training referral programme</a> and earn 10% commission on the training fees we receive from companies they introduce.</p>
     </div>
   </section>
 

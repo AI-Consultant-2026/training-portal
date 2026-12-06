@@ -92,6 +92,19 @@ const AdminUniversityDiscountsPage = lazyImport(
   "AdminUniversityDiscountsPage",
 );
 const ReferralPage = lazyImport(() => import("../features/referrals/ReferralPage"), "ReferralPage");
+// Corporate Training Referral Programme (2026-12-06).
+const PartnerRegisterPage = lazyImport(
+  () => import("../features/corporateReferrals/PartnerRegisterPage"),
+  "PartnerRegisterPage",
+);
+const PartnerDashboardPage = lazyImport(
+  () => import("../features/corporateReferrals/PartnerDashboardPage"),
+  "PartnerDashboardPage",
+);
+const AdminCorporateReferralsPage = lazyImport(
+  () => import("../features/admin/AdminCorporateReferralsPage"),
+  "AdminCorporateReferralsPage",
+);
 const AdminReferralsPage = lazyImport(
   () => import("../features/admin/AdminReferralsPage"),
   "AdminReferralsPage",
@@ -133,6 +146,7 @@ export function AppRouter() {
         <Route path="/company/join/:code" element={<CompanyJoinPage />} />
         {/* University places (2026-11-15): the same page, for a university's students. */}
         <Route path="/university/join/:code" element={<CompanyJoinPage />} />
+        <Route path="/partners/register" element={<PartnerRegisterPage />} />
         <Route element={<ProtectedRoute />}>
           <Route path="/courses" element={<CourseListPage />} />
           <Route path="/courses/:slug" element={<CourseDetailPage />} />
@@ -146,6 +160,7 @@ export function AppRouter() {
               served by the backend (a static marketing page); in-app links that still point at
               /refer land here instead of doing a full page load. */}
           <Route path="/refer/me" element={<ReferralPage />} />
+          <Route path="/partner" element={<PartnerDashboardPage />} />
           <Route path="/refer" element={<Navigate to="/refer/me" replace />} />
           <Route path="/assignments/:id" element={<AssignmentDetailPage />} />
           <Route path="/capstones/:id" element={<CapstoneDetailPage />} />
@@ -179,6 +194,7 @@ export function AppRouter() {
             <Route path="/admin/referrals" element={<AdminReferralsPage />} />
             <Route path="/admin/corporate-clients" element={<AdminCorporateClientsPage />} />
             <Route path="/admin/corporate-orders" element={<AdminCorporateOrdersPage />} />
+            <Route path="/admin/corporate-referrals" element={<AdminCorporateReferralsPage />} />
             <Route path="/admin/university-discounts" element={<AdminUniversityDiscountsPage />} />
           </Route>
         </Route>

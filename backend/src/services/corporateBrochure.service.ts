@@ -230,7 +230,7 @@ export function streamBrochurePdf(programme: PricedProgramme, code: CountryCode,
   labelled(
     doc,
     `Worked example, ${EXAMPLE_STAFF} staff:`,
-    `${EXAMPLE_STAFF} × ${money(code, seatPrice(programme, code, EXAMPLE_STAFF))} = ${money(code, exampleTotal(programme, code))} (10% volume discount).`,
+    `${EXAMPLE_STAFF} × ${money(code, seatPrice(programme, code, EXAMPLE_STAFF))} = ${money(code, exampleTotal(programme, code))} (5% volume discount for 21 or more learners).`,
   );
   heading(doc, "Option 2 · Private company portal (by proposal)");
   para(doc, "Your organisation gets its own private space in the Paleon portal. Staff join with one sign-up link, and your HR or L&D lead tracks progress from a manager login.");
@@ -286,7 +286,7 @@ export function streamBusinessCasePdf(programme: PricedProgramme, code: CountryC
   bullets(
     doc,
     [
-      `Recommended: ${EXAMPLE_STAFF} staff, self-paced online, ${money(code, exampleTotal(programme, code))} in total (${money(code, seatPrice(programme, code, EXAMPLE_STAFF))} per learner after the 10% volume discount, 12 months' access).`,
+      `Recommended: ${EXAMPLE_STAFF} staff, self-paced online, ${money(code, exampleTotal(programme, code))} in total (${money(code, seatPrice(programme, code, EXAMPLE_STAFF))} per learner after the 5% volume discount, 12 months' access).`,
       `Lower-risk start: a ${PILOT_STAFF}-learner pilot for ${money(code, pilotTotal(programme, code))}, then a decision on rollout.`,
       `Alternative: a private company portal for the whole organisation, priced by proposal after a 20-minute call${hasCohort(programme) ? `; company onboarding has ${slotsLeft(programme)}` : ""}.`,
     ],

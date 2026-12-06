@@ -27,6 +27,15 @@ import { buildPasswordResetEmail } from "./templates/passwordReset";
 import { buildQuizGradedEmail, QuizAnswerFeedback } from "./templates/quizGraded";
 import { buildReadinessNotificationEmail, buildReadinessScorecardEmail } from "./templates/readinessScorecard";
 import { buildWelcomeEmail } from "./templates/welcome";
+import {
+  AdminEmailKind,
+  CompanyEmailKind,
+  PartnerEmailData,
+  PartnerEmailKind,
+  buildPartnerEmail,
+  buildReferralAdminEmail,
+  buildReferralCompanyEmail,
+} from "./templates/corporateReferral";
 
 async function sendEmail(message: EmailMessage): Promise<void> {
   try {
@@ -208,4 +217,20 @@ export async function sendCorporateOrderAdminEmail(input: Parameters<typeof buil
 // Free leadership preview links (2026-11-13).
 export async function sendCorporatePreviewEmail(input: Parameters<typeof buildCorporatePreviewEmail>[0]): Promise<void> {
   await sendEmail(buildCorporatePreviewEmail(input));
+}
+
+// Corporate Training Referral Programme (2026-12-06). Best-effort like every email here.
+export async function sendPartnerEmail(kind: PartnerEmailKind, data: PartnerEmailData): Promise<void> {
+  await sendEmail(buildPartnerEmail(kind, data));
+}
+
+export async function sendReferralAdminEmail(kind: AdminEmailKind, lines: string[]): Promise<void> {
+  await sendEmail(buildReferralAdminEmail(kind, lines));
+}
+
+export async function sendReferralCompanyEmail(
+  kind: CompanyEmailKind,
+  data: Parameters<typeof buildReferralCompanyEmail>[1],
+): Promise<void> {
+  await sendEmail(buildReferralCompanyEmail(kind, data));
 }

@@ -1,5 +1,5 @@
 import { COUNTRIES, CountryCode, formatMoney } from "../constants/countries";
-import { CORPORATE_PRICES, PRICED_PROGRAMMES, PROGRAMME_NAMES, PricedProgramme, VOLUME_TIERS, seatPrice } from "../constants/corporatePricing";
+import { CORPORATE_PRICES, PRICED_PROGRAMMES, PROGRAMME_NAMES, PricedProgramme, VOLUME_DISCOUNT_MIN_SEATS, VOLUME_TIERS, seatPrice } from "../constants/corporatePricing";
 import { DATA_PROTECTION_LAW, ORGANIZATION_LD } from "./corporateLocal";
 import { hasOnboardingSlots, slotsLeft, PILOT_STAFF, previewSignupPath } from "./corporateOffers";
 import { ORIGIN, escapeHtml } from "./countryHome";
@@ -47,8 +47,8 @@ export function incentives(programme: PricedProgramme, code: CountryCode): [stri
   const others = PRICED_PROGRAMMES.filter((p) => p !== programme).map((p) => PROGRAMME_NAMES[p].replace(" & Process Transformation", ""));
   const list: [string, string][] = [
     [
-      `Up to ${MAX_DISCOUNT}% off for larger teams`,
-      `10% off from 10 learners, 20% from 50 and ${MAX_DISCOUNT}% from 200. For 200+ staff that is ${money(code, seatPrice(programme, code, 200))} per learner instead of ${money(code, CORPORATE_PRICES[programme][code])}.`,
+      `${MAX_DISCOUNT}% off for teams of ${VOLUME_DISCOUNT_MIN_SEATS} or more`,
+      `Order ${VOLUME_DISCOUNT_MIN_SEATS} or more learners and every place is ${MAX_DISCOUNT}% off: ${money(code, seatPrice(programme, code, VOLUME_DISCOUNT_MIN_SEATS))} per learner instead of ${money(code, CORPORATE_PRICES[programme][code])}.`,
     ],
     [
       "Pilot with your fee credited back",
@@ -93,7 +93,7 @@ export function howSection(): string {
       <span class="section-eyebrow">How it works</span>
       <h2 class="section-title" id="how-title">Three steps to a trained workforce</h2>
       <ol class="ca-steps">
-        <li><strong>Buy your seats.</strong> Enter the number of staff below. Your volume discount is applied automatically. Pay online or ask for an invoice.</li>
+        <li><strong>Buy your seats.</strong> Enter the number of staff below. Your volume discount (21 or more learners) is applied automatically. Pay online or ask for an invoice.</li>
         <li><strong>Share one link.</strong> We email you your staff sign-up link. Send it by email or WhatsApp; each person joins in about two minutes.</li>
         <li><strong>Track and certify.</strong> Follow progress from your manager login. Everyone who finishes gets a certificate of completion.</li>
       </ol>

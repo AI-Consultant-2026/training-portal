@@ -20,6 +20,8 @@ export const corporateOrderSchema = z.object({
       consent: z.literal(true, { errorMap: () => ({ message: "Please agree to the terms to continue" }) }),
       // Honeypot: real people never fill this hidden field.
       website: z.string().max(0).optional(),
+      // Corporate referral partner code from ?ref= (2026-12-06); bad codes are ignored, not rejected.
+      referralCode: z.string().trim().max(20).optional().nullable(),
     })
     .refine((b) => b.region !== "INTL" || Boolean(b.buyerCountry), {
       message: "Tell us which country your organisation is in",

@@ -12,6 +12,27 @@
     var res = e.target.closest('a[href^="/ai-cyber-readiness-check"], a[href="/ai-use-policy-template"], a[href="/board-cyber-risk-briefing"], a[href^="/corporate-guides"]');
     if (res) window.ptTrack("director_resource_click", { resource: res.getAttribute("href").split("?")[0].slice(1), page_path: location.pathname });
   });
+  // Corporate Training Referral Programme (2026-12-06): a partner's link is
+  // /corporate-training?ref=PCRXXXXXX (redirects here). The code is kept on this device for
+  // 90 days (first-party only) and sent with an enquiry or online order so Paleon can credit
+  // the partner who introduced the company. A newer link replaces an older one here; the
+  // server still credits the first valid introduction.
+  var REF_KEY = "pt_corp_ref", REF_DAYS = 90, REF_RE = /^PCR[2-9A-HJKMNP-Z]{6}$/;
+  try {
+    var refParam = (new URLSearchParams(location.search).get("ref") || "").trim().toUpperCase();
+    if (REF_RE.test(refParam)) {
+      localStorage.setItem(REF_KEY, JSON.stringify({ code: refParam, at: Date.now() }));
+      document.cookie = REF_KEY + "=" + refParam + "; Max-Age=" + REF_DAYS * 86400 + "; Path=/; SameSite=Lax" + (location.protocol === "https:" ? "; Secure" : "");
+    }
+  } catch (e) { /* storage blocked: attribution falls back to the introduction form */ }
+  window.ptCorporateRef = function () {
+    try {
+      var saved = JSON.parse(localStorage.getItem(REF_KEY) || "null");
+      if (saved && REF_RE.test(saved.code) && Date.now() - saved.at < REF_DAYS * 86400000) return saved.code;
+    } catch (e) { /* ignore */ }
+    var m = document.cookie.match(/(?:^|; )pt_corp_ref=([A-Z0-9]+)/);
+    return m && REF_RE.test(m[1]) ? m[1] : null;
+  };
   var form = document.getElementById("caForm");
   if (!form) return;
   var submit = document.getElementById("caSubmit");
@@ -80,6 +101,8 @@
       var v = fd.get(k);
       if (typeof v === "string" && v.trim() !== "") body[k] = v.trim();
     });
+    var ref = window.ptCorporateRef && window.ptCorporateRef();
+    if (ref) body.referralCode = ref;
     if (hc) hc.addTo(body);
     submit.disabled = true;
     fetch("/api/leads/corporate", {

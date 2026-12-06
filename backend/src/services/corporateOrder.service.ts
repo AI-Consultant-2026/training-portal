@@ -4,6 +4,7 @@ import {
   OrderProgramme,
   PriceRegion,
   PROGRAMME_COURSE_SLUGS,
+  PROGRAMME_NAMES,
   formatRegionMoney,
   orderProgrammeName,
   programmesOf,
@@ -16,6 +17,7 @@ import { CorporateClient, CorporateOrder, CorporateSeat, Course, sequelize } fro
 import { ApiError } from "../utils/ApiError";
 import { logger } from "../utils/logger";
 import { generateJoinCode } from "./corporate.service";
+import * as corporateReferral from "./corporateReferral.service";
 import { setUpUniversity, universityProgrammeName, universitySummary } from "./universityOrder.service";
 import {
   FLUTTERWAVE_API,
@@ -57,6 +59,31 @@ export interface CorporateOrderInput {
   programme: OrderProgramme;
   seats: number;
   payByInvoice?: boolean;
+  /** Corporate referral partner code from ?ref= (2026-12-06). */
+  referralCode?: string | null;
+}
+
+// Corporate Training Referral Programme (2026-12-06): which introduction an order belongs
+// to. Best-effort: a referral problem must never stop a company buying.
+async function referralFor(input: CorporateOrderInput, quote: { seats: number }): Promise<{ referralId: string | null; referralCode: string | null }> {
+  const referralCode = corporateReferral.normaliseCode(input.referralCode);
+  try {
+    const claim = await corporateReferral.attributeCompany({
+      code: referralCode,
+      companyName: input.organisation,
+      contactName: input.contactName,
+      contactEmail: input.contactEmail,
+      contactPhone: input.phone ?? null,
+      country: input.region === "INTL" ? input.buyerCountry ?? null : input.region,
+      estimatedEmployees: quote.seats,
+      trainingInterests: programmesOf(input.programme).map((p) => PROGRAMME_NAMES[p]),
+      source: "online order",
+    });
+    return { referralId: claim?.id ?? null, referralCode };
+  } catch (err) {
+    logger.error("Corporate referral attribution failed for an order", err);
+    return { referralId: null, referralCode };
+  }
 }
 
 export type CorporateOrderResult =
@@ -120,6 +147,7 @@ export async function createCorporateOrder(input: CorporateOrderInput): Promise<
     unitPrice: quote.unitPrice,
     discountPercent: quote.discountPercent,
     total: quote.total,
+    ...(await referralFor(input, quote)),
   };
 
   if (invoice) {
@@ -272,6 +300,13 @@ async function setUpCompany(
   const signUpsCloseOn = closesAt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   await emails.sendCorporateOrderPaidEmail({ ...info, joinCode: result.client.joinCode, signUpsCloseOn });
   await emails.sendCorporateOrderAdminEmail({ ...info, kind: "paid", joinCode: result.client.joinCode });
+  // Referral commission (2026-12-06): the amount received, ex-VAT (checkout prices exclude VAT).
+  try {
+    const list = quoteCorporateOrder(region, programme, order.seats);
+    await corporateReferral.onCorporateOrderPaid(result.order, payment.amount, list.listUnitPrice * order.seats);
+  } catch (err) {
+    logger.error(`Corporate referral commission failed for order ${txRef}`, err);
+  }
   return true;
 }
 

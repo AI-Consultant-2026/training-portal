@@ -38,13 +38,17 @@ export const CORPORATE_PRICES: Record<PricedProgramme, Record<PriceRegion, numbe
 
 export const REGION_CURRENCY: Record<PriceRegion, string> = { NG: "NGN", GH: "GHS", KE: "KES", ZA: "ZAR", INTL: "GBP" };
 
-/** Volume discounts, by number of learners on one order. */
+/** Volume discount, by number of learners on one order. Owner decision 2026-12-06 (with the
+ * Corporate Training Referral Programme): orders for MORE than 20 learners (21+) get 5% off;
+ * 20 or fewer pay list price. This replaced the 10% / 20% / 30% tiers at 10 / 50 / 200. */
+export const VOLUME_DISCOUNT_MIN_SEATS = 21;
+export const VOLUME_DISCOUNT_RATE = 0.05;
 export const VOLUME_TIERS: { min: number; max: number | null; discount: number }[] = [
-  { min: 1, max: 9, discount: 0 },
-  { min: 10, max: 49, discount: 0.1 },
-  { min: 50, max: 199, discount: 0.2 },
-  { min: 200, max: null, discount: 0.3 },
+  { min: 1, max: VOLUME_DISCOUNT_MIN_SEATS - 1, discount: 0 },
+  { min: VOLUME_DISCOUNT_MIN_SEATS, max: null, discount: VOLUME_DISCOUNT_RATE },
 ];
+/** "5% off for 21 or more learners" — the one sentence every page uses. */
+export const VOLUME_DISCOUNT_TEXT = `${Math.round(VOLUME_DISCOUNT_RATE * 100)}% off for ${VOLUME_DISCOUNT_MIN_SEATS} or more learners on one order`;
 
 /** All three programmes for the same person. */
 export const BUNDLE_DISCOUNT = 0.15;

@@ -9,6 +9,7 @@ import { capstoneSubmissionsRouter } from "./capstoneSubmissions.routes";
 import { countriesRouter } from "./countries.routes";
 import { coursesRouter } from "./courses.routes";
 import { corporateRouter } from "./corporate.routes";
+import { adminCorporateReferralRouter, corporateReferralRouter } from "./corporateReferral.routes";
 import { enrollmentsRouter } from "./enrollments.routes";
 import { healthRouter } from "./health.routes";
 import { instructorRouter } from "./instructor.routes";
@@ -49,6 +50,8 @@ apiRouter.use("/corporate", corporateRouter);
 apiRouter.use("/assignments", assignmentsRouter);
 apiRouter.use("/assignment-submissions", assignmentSubmissionsRouter);
 apiRouter.use("/instructor", instructorRouter);
+// Mounted before /admin so its own authenticate/authorize chain handles it.
+apiRouter.use("/admin/corporate-referrals", adminCorporateReferralRouter);
 apiRouter.use("/admin", adminRouter);
 apiRouter.use("/quizzes", quizzesRouter);
 apiRouter.use("/quiz-attempts", quizAttemptsRouter);
@@ -58,6 +61,7 @@ apiRouter.use("/leads", leadsRouter);
 apiRouter.use("/waitlist", waitlistRouter);
 apiRouter.use("/email", emailPreferencesRouter);
 apiRouter.use("/referrals", referralsRouter);
+apiRouter.use("/corporate-referrals", corporateReferralRouter);
 apiRouter.use("/support", supportRouter);
 apiRouter.use("/zoom-attendees", zoomAttendeesRouter);
 // Public: approved learner testimonials for the marketing pages (2026-09-25).

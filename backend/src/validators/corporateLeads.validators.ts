@@ -11,13 +11,16 @@ export const CORPORATE_EMPLOYEE_BANDS = ["1–49", "50–249", "250–999", "1,0
 // The enquiry form's "Staff to train" (owner, 2026-11-13): the same bands as the volume
 // discount tiers, so an enquiry shows which price applies. The old organisation-size bands are
 // still accepted from pages cached before the change.
-export const CORPORATE_HEADCOUNT_BANDS = ["1–9", "10–49", "50–199", "200+"] as const;
+// 2026-12-06: the volume discount became 5% for 21+ learners, so the bands now split at 20/21.
+export const CORPORATE_HEADCOUNT_BANDS = ["1–20", "21–49", "50–199", "200+"] as const;
 export const HEADCOUNT_BAND_LABELS: Record<(typeof CORPORATE_HEADCOUNT_BANDS)[number], string> = {
-  "1–9": "1–9 learners (list price)",
-  "10–49": "10–49 learners (10% off)",
-  "50–199": "50–199 learners (20% off)",
-  "200+": "200+ learners (30% off)",
+  "1–20": "1–20 learners (list price)",
+  "21–49": "21–49 learners (5% off)",
+  "50–199": "50–199 learners (5% off)",
+  "200+": "200+ learners (5% off)",
 };
+/** Bands sent by pages cached before 2026-12-06; still accepted. */
+export const LEGACY_HEADCOUNT_BANDS = ["1–9", "10–49"] as const;
 
 export const CORPORATE_DEPARTMENTS = [
   "Whole organisation",
@@ -109,7 +112,7 @@ export const corporateLeadSchema = z.object({
       .optional()
       .transform((v) => (v ? v : undefined))
       .refine((v) => v === undefined || PHONE_REGEX.test(v), { message: "Invalid phone number" }),
-    employees: z.enum([...CORPORATE_HEADCOUNT_BANDS, ...CORPORATE_EMPLOYEE_BANDS]),
+    employees: z.enum([...CORPORATE_HEADCOUNT_BANDS, ...LEGACY_HEADCOUNT_BANDS, ...CORPORATE_EMPLOYEE_BANDS]),
     department: z.enum(CORPORATE_DEPARTMENTS).optional(),
     requirement: z.enum(ALL_REQUIREMENTS).optional(),
     delivery: z.enum(CORPORATE_DELIVERY).optional(),
@@ -122,6 +125,8 @@ export const corporateLeadSchema = z.object({
     updates: z.boolean().optional(),
     // The page the form was sent from.
     page: optionalText(300),
+    // Corporate referral partner code from ?ref= (2026-12-06); unknown codes are ignored.
+    referralCode: optionalText(20),
     // Honeypot: hidden from people, so anything here is a bot.
     website: z.string().max(0).optional(),
   }),

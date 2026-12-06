@@ -82,7 +82,7 @@ export function renderAccLanding(code: CountryCode): string {
   const price = money(code, CORPORATE_PRICES.accelerator[code]);
   const headHtml = head(ctx, {
     title: `AI + Cybersecurity Training for Your Team in ${country} | Professional Accelerator`,
-    description: `Develop in-house leaders for secure AI adoption in ${country}: 12 professional modules on AI, cyber threats and governance. Online, self-paced, from ${price} per learner, up to ${MAX_DISCOUNT}% off for teams.`,
+    description: `Develop in-house leaders for secure AI adoption in ${country}: 12 professional modules on AI, cyber threats and governance. Online, self-paced, from ${price} per learner, ${MAX_DISCOUNT}% off for 21 or more learners.`,
     canonicalPath,
     alternatesFor: accLandingPath,
     xDefault: accLandingPath("NG"),
@@ -93,7 +93,7 @@ export function renderAccLanding(code: CountryCode): string {
 
   const enquiryCopy: EnquiryCopy = {
     title: "Start the process today",
-    lede: `Tell us how many people you want to develop and which teams they lead. We will reply within one working day with a proposal for your organisation in ${country}, including your volume discount and a suggested timetable.`,
+    lede: `Tell us how many people you want to develop and which teams they lead. We will reply within one working day with a proposal for your organisation in ${country}, including any volume discount and a suggested timetable.`,
     note: "Prefer to buy straight away? **Use the order form above** and your team can start today.",
     contact: CORPORATE_CONTACT,
   };
@@ -120,7 +120,7 @@ ${header(ctx, home, "/", true)}
           <a class="btn btn-outline-light btn-lg" href="#enquiry" data-intent="proposal" data-landing-cta="proposal">Get a proposal in 1 working day</a>
         </div>
         <ul class="ca-trust">
-          <li>Up to ${MAX_DISCOUNT}% off for teams</li>
+          <li>${MAX_DISCOUNT}% off for 21 or more learners</li>
           <li>14-day money-back guarantee</li>
           <li>Track every learner’s progress</li>
           <li>Certificate of completion</li>

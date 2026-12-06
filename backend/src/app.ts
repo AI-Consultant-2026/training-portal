@@ -863,6 +863,20 @@ export function createApp() {
     res.set("Cache-Control", "public, max-age=86400");
     res.type("image/jpeg").sendFile(path.join(__dirname, "marketing", "images", "ambassador-walkthrough", req.params.file));
   });
+  // Corporate Training Referral Programme (2026-12-06): the public page, its terms and their
+  // assets. Partner sign-up (/partners/register) and the dashboard (/partner) are React pages.
+  app.get("/corporate-referral-programme", (req, res) => {
+    res.sendFile(path.join(__dirname, "marketing", "corporate-referral-programme.html"));
+  });
+  app.get("/corporate-referral-programme/terms", (req, res) => {
+    res.sendFile(path.join(__dirname, "marketing", "corporate-referral-terms.html"));
+  });
+  app.get("/corporate-referral.css", (req, res) => {
+    res.type("text/css").sendFile(path.join(__dirname, "marketing", "corporate-referral.css"));
+  });
+  app.get("/corporate-referral.js", (req, res) => {
+    res.type("application/javascript").sendFile(path.join(__dirname, "marketing", "corporate-referral.js"));
+  });
   app.get("/consultancy", (req, res) => {
     res.sendFile(path.join(__dirname, "marketing", "consultancy.html"));
   });
@@ -1450,6 +1464,8 @@ export function createApp() {
       "lessons",
       "dashboard",
       "refer",
+      "partner",
+      "partners",
       "sponsor",
       "assignments",
       "capstones",

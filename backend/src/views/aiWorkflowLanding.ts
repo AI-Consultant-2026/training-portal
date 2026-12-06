@@ -59,7 +59,7 @@ export function renderAiLanding(code: CountryCode): string {
   const price = money(code, CORPORATE_PRICES["ai-workflow"][code]);
   const headHtml = head(ctx, {
     title: `AI Training for Your Staff in ${country} | AI Workflow Productivity`,
-    description: `Train every employee in ${country} to save hours each week with AI tools, safely. Online, self-paced, from ${price} per learner, with discounts up to ${MAX_DISCOUNT}%. Start today.`,
+    description: `Train every employee in ${country} to save hours each week with AI tools, safely. Online, self-paced, from ${price} per learner, with ${MAX_DISCOUNT}% off for 21+ learners. Start today.`,
     canonicalPath,
     alternatesFor: aiLandingPath,
     xDefault: aiLandingPath("NG"),
@@ -70,7 +70,7 @@ export function renderAiLanding(code: CountryCode): string {
 
   const enquiryCopy: EnquiryCopy = {
     title: "Start the process today",
-    lede: `Tell us how many staff you want to train and which teams matter most. We will reply within one working day with a proposal for your organisation in ${country}, including your volume discount.`,
+    lede: `Tell us how many staff you want to train and which teams matter most. We will reply within one working day with a proposal for your organisation in ${country}, including any volume discount.`,
     note: "Prefer to buy straight away? **Use the order form above** and your staff can start today.",
     contact: CORPORATE_CONTACT,
   };
@@ -97,7 +97,7 @@ ${header(ctx, home, "/", true)}
           <a class="btn btn-outline-light btn-lg" href="#enquiry" data-intent="proposal" data-landing-cta="proposal">Get a proposal in 1 working day</a>
         </div>
         <ul class="ca-trust">
-          <li>Up to ${MAX_DISCOUNT}% off for teams</li>
+          <li>${MAX_DISCOUNT}% off for 21 or more learners</li>
           <li>14-day money-back guarantee</li>
           <li>Track every learner’s progress</li>
           <li>Certificate of completion</li>

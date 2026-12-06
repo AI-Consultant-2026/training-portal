@@ -35,6 +35,14 @@ import { CorporateClient, CorporateMember, CorporateSeat, initCorporateModels } 
 import { CorporateOrder, initCorporateOrderModel } from "./corporateOrder.model";
 import { AppSetting, initAppSettingModel } from "./appSetting.model";
 import {
+  CorporateReferral,
+  CorporateReferralCommission,
+  CorporateReferralEvent,
+  CorporateReferralPartner,
+  CorporateReferralPayment,
+  initCorporateReferralModels,
+} from "./corporateReferral.model";
+import {
   SalesRep,
   SalesRepPayment,
   SalesRepStudent,
@@ -99,6 +107,18 @@ initSalesRepPaymentModel(sequelize);
 initCorporateModels(sequelize);
 initCorporateOrderModel(sequelize);
 initAppSettingModel(sequelize);
+initCorporateReferralModels(sequelize);
+
+// Corporate Training Referral Programme (2026-12-06).
+User.hasOne(CorporateReferralPartner, { foreignKey: "userId", as: "corporateReferralPartner" });
+CorporateReferralPartner.belongsTo(User, { foreignKey: "userId", as: "user" });
+CorporateReferralPartner.hasMany(CorporateReferral, { foreignKey: "partnerId", as: "referrals" });
+CorporateReferral.belongsTo(CorporateReferralPartner, { foreignKey: "partnerId", as: "partner" });
+CorporateReferral.hasMany(CorporateReferralPayment, { foreignKey: "referralId", as: "payments" });
+CorporateReferralPayment.belongsTo(CorporateReferral, { foreignKey: "referralId", as: "referral" });
+CorporateReferral.hasMany(CorporateReferralCommission, { foreignKey: "referralId", as: "commissions" });
+CorporateReferralCommission.belongsTo(CorporateReferral, { foreignKey: "referralId", as: "referral" });
+CorporateReferralCommission.belongsTo(CorporateReferralPartner, { foreignKey: "partnerId", as: "partner" });
 
 User.hasMany(Course, { foreignKey: "instructorId", as: "coursesTaught" });
 Course.belongsTo(User, { foreignKey: "instructorId", as: "instructor" });
@@ -229,6 +249,11 @@ export {
   CapstoneSubmission,
   Course,
   CourseFeedback,
+  CorporateReferral,
+  CorporateReferralCommission,
+  CorporateReferralEvent,
+  CorporateReferralPartner,
+  CorporateReferralPayment,
   CourseModule,
   EmailCampaign,
   EmailCampaignAttachment,

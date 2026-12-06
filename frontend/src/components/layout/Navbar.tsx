@@ -15,6 +15,8 @@ export function Navbar() {
   const isCorporateStaff = Boolean(user?.profileData?.corporateClient);
   // Students on university-paid places (2026-11-15) keep the learner links and get a University link.
   const isUniversityStudent = Boolean(user?.profileData?.universityClient);
+  // Corporate referral partners (2026-12-06) see their partner dashboard.
+  const isReferralPartner = Boolean(user?.profileData?.corporateReferralPartner);
 
   function closeMenu() {
     setIsMenuOpen(false);
@@ -57,6 +59,11 @@ export function Navbar() {
       {user.role === "student" && !isCorporateStaff && (
         <Link to="/refer/me" className={linkClassName} onClick={closeMenu}>
           Refer &amp; earn
+        </Link>
+      )}
+      {isReferralPartner && (
+        <Link to="/partner" className={linkClassName} onClick={closeMenu}>
+          Partner dashboard
         </Link>
       )}
       {user.role === "admin" && (

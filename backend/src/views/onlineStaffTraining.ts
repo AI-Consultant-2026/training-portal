@@ -47,7 +47,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "How much does online staff training cost?",
-    `Per learner, with 12 months' access: from ${MARKET_ORDER.map((k) => `${formatRegionMoney(k, CORPORATE_PRICES.cybersecure[k])} in ${COUNTRIES[k].name}`).join(", ")}. Volume discounts are 10% for 10 to 49 learners, 20% for 50 to 199 and 30% for 200 or more.`,
+    `Per learner, with 12 months' access: from ${MARKET_ORDER.map((k) => `${formatRegionMoney(k, CORPORATE_PRICES.cybersecure[k])} in ${COUNTRIES[k].name}`).join(", ")}. There is a volume discount of 5% for 21 or more learners on one order.`,
   ],
   [
     "Can we pay by invoice?",
@@ -136,7 +136,7 @@ export function renderOnlineStaffTraining(chosen: CountryCode | null): string {
       <span class="section-eyebrow">Prices</span>
       <h2 class="section-title" id="prices-title">Online staff training prices per learner</h2>
       ${pricingSummaryTable([...MARKET_ORDER], true)}
-      <p class="ca-p">12 months&rsquo; access per learner. Volume discounts: 10% for 10&ndash;49 learners, 20% for 50&ndash;199, 30% for 200+. Choose your country to buy seats online:</p>
+      <p class="ca-p">12 months&rsquo; access per learner. Volume discount: 5% off for 21 or more learners on one order. Choose your country to buy seats online:</p>
       <ul class="ca-links">${countries}</ul>
     </div>
   </section>

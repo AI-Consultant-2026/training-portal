@@ -35,6 +35,8 @@ export interface CorporateOrderAttributes {
   clientId: string | null;
   flutterwaveTransactionId: string | null;
   paidAt: Date | null;
+  referralId?: string | null;
+  referralCode?: string | null;
   orderType: CorporateOrderType;
   items: UniversityOrderItem[] | null;
   createdAt?: Date;
@@ -76,6 +78,8 @@ export class CorporateOrder extends Model<CorporateOrderAttributes, CreationAttr
   declare clientId: string | null;
   declare flutterwaveTransactionId: string | null;
   declare paidAt: Date | null;
+  declare referralId: string | null;
+  declare referralCode: string | null;
   declare orderType: CorporateOrderType;
   declare items: UniversityOrderItem[] | null;
   declare readonly createdAt: Date;
@@ -113,6 +117,9 @@ export function initCorporateOrderModel(sequelize: Sequelize) {
       clientId: { type: DataTypes.UUID, allowNull: true },
       flutterwaveTransactionId: { type: DataTypes.STRING, allowNull: true },
       paidAt: { type: DataTypes.DATE, allowNull: true },
+      // Corporate Training Referral Programme (2026-12-06).
+      referralId: { type: DataTypes.UUID, allowNull: true },
+      referralCode: { type: DataTypes.STRING(20), allowNull: true },
       orderType: { type: DataTypes.STRING(20), allowNull: false, defaultValue: "company" },
       items: { type: DataTypes.JSONB, allowNull: true },
     },

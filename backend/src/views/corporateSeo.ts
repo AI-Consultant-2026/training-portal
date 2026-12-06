@@ -41,7 +41,7 @@ export function programmeSeo(programme: PricedProgramme, code: CountryCode): Seo
   if (programme === "ai-workflow") {
     return {
       title: `AI Training for Employees in ${country} | ChatGPT & Copilot`,
-      description: `Practical AI training for employees in ${country}: ChatGPT, Copilot and Gemini on real work, used safely. Online, ${price(programme, code)} per learner, volume discounts.`,
+      description: `Practical AI training for employees in ${country}: ChatGPT, Copilot and Gemini on real work, used safely. Online, ${price(programme, code)} per learner, 5% off for 21+ learners.`,
     };
   }
   return {

@@ -17,7 +17,7 @@ function refreshCookieOptions() {
   };
 }
 
-function setRefreshCookie(res: Response, token: string) {
+export function setRefreshCookie(res: Response, token: string) {
   res.cookie(REFRESH_COOKIE_NAME, token, refreshCookieOptions());
 }
 

@@ -925,6 +925,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://paleontraining.com/corporate-referral-programme</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://paleontraining.com/corporate-referral-programme/terms</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://paleontraining.com/consultancy</loc>
     <lastmod>2026-10-24</lastmod>
     <changefreq>monthly</changefreq>
