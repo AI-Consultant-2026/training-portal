@@ -299,6 +299,7 @@ export function header(ctx: PageContext, home: string, logoHref = "/", corporate
         <li><a href="/ai-cyber-readiness-check">Free Readiness Check</a></li>
         <li><a href="${SECTORS_PATH}">Sectors</a></li>
         <li><a href="/#resources">Resources</a></li>
+        <li><a href="/partners/register">Become a Partner</a></li>
         <li class="nav-phone-only"><a href="${home}">For Graduates</a></li>
         <li class="nav-phone-only"><a href="/support">Support</a></li>
         <li><a href="/login">Login</a></li>`

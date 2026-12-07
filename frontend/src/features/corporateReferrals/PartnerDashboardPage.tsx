@@ -146,6 +146,8 @@ export function PartnerDashboardPage() {
         )}
       </div>
 
+      <PartnerPack />
+
       {active && (
         <div className="mt-6 rounded-lg border border-orange-200 bg-orange-50 p-4">
           <p className="text-sm font-medium text-gray-900">Your referral link</p>
@@ -446,6 +448,33 @@ function PayoutDetailsForm({ data, onSaved }: { data: PartnerDashboard; onSaved:
         <div className="md:col-span-2"><Button type="submit" isLoading={saving}>Save payout details</Button></div>
       </form>
     </Section>
+  );
+}
+
+// The partner pack (2026-12-07): the same three files new partners are emailed when they
+// register, served by the backend at /partner-pack/<file>.
+const PARTNER_PACK = [
+  { file: "paleon-referral-partner-pack.pdf", title: "Partner pack", kind: "PDF", text: "How the programme works, prices, commission examples and getting paid." },
+  { file: "paleon-corporate-training-company-sheet.pdf", title: "Company overview", kind: "PDF", text: "A one-page sheet to forward to the organisations you introduce." },
+  { file: "paleon-partner-introduction-templates.docx", title: "Introduction templates", kind: "Word", text: "Ready-to-use email, WhatsApp and LinkedIn messages." },
+];
+
+function PartnerPack() {
+  return (
+    <section aria-labelledby="partner-pack-title" className="mt-6 rounded-lg border border-gray-200 bg-white p-4">
+      <h2 id="partner-pack-title" className="text-sm font-semibold text-gray-900">Your partner pack</h2>
+      <ul className="mt-3 grid gap-3 md:grid-cols-3">
+        {PARTNER_PACK.map((p) => (
+          <li key={p.file}>
+            <a className="block h-full rounded-md border border-gray-200 p-3 hover:border-blue-400 hover:bg-blue-50" href={`/partner-pack/${p.file}`} download>
+              <span className="text-sm font-medium text-blue-700 underline">{p.title}</span>
+              <span className="ml-1 text-xs text-gray-500">({p.kind})</span>
+              <span className="mt-1 block text-xs text-gray-600">{p.text}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

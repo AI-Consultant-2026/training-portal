@@ -47,4 +47,26 @@ describe("Corporate referral programme pages", () => {
     expect(res.status).toBe(301);
     expect(res.headers.location).toBe("/?ref=PCR7K3Q9X");
   });
+
+  // Partner pack + menu link (2026-12-07).
+  it("serves only the listed partner pack files as downloads", async () => {
+    const pdf = await request(app).get("/partner-pack/paleon-referral-partner-pack.pdf");
+    expect(pdf.status).toBe(200);
+    expect(pdf.headers["content-type"]).toContain("application/pdf");
+    expect(pdf.headers["content-disposition"]).toContain("attachment");
+    expect((await request(app).get("/partner-pack/paleon-corporate-training-company-sheet.pdf")).status).toBe(200);
+    const docx = await request(app).get("/partner-pack/paleon-partner-introduction-templates.docx");
+    expect(docx.status).toBe(200);
+    expect(docx.headers["content-type"]).toContain("wordprocessingml");
+    expect((await request(app).get("/partner-pack/partner-recruitment-emails.docx")).status).toBe(404);
+    expect((await request(app).get("/partner-pack/..%2Fapp.ts")).status).toBe(404);
+  });
+
+  it("puts Become a Partner in the corporate menu on the homepage and corporate pages", async () => {
+    for (const url of ["/", "/za/corporate-training"]) {
+      const html = (await request(app).get(url)).text;
+      const nav = html.slice(html.indexOf('id="navLinks"'), html.indexOf("</nav>", html.indexOf('id="navLinks"')));
+      expect(nav).toContain('<a href="/partners/register">Become a Partner</a>');
+    }
+  });
 });

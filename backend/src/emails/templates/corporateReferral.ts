@@ -1,6 +1,7 @@
 import { config } from "../../config";
 import { EmailMessage } from "../../utils/email";
 import { wrapHtml } from "../htmlWrapper";
+import { PARTNER_PACK_FILES, PARTNER_PACK_PATH, partnerPackAttachments } from "../partnerPack";
 
 // Corporate Training Referral Programme emails (2026-12-06). Plain sentences, one per
 // paragraph, like the other transactional emails. Every partner email links to /partner.
@@ -49,13 +50,32 @@ export function buildPartnerEmail(kind: PartnerEmailKind, d: PartnerEmailData): 
   const dash = `Your partner dashboard: ${dashboardUrl()}`;
   const c = d.company ?? "the company";
   switch (kind) {
-    case "registered":
-      return message(d.to, "Your Paleon referral partner registration", [
-        hi,
-        "Thank you for registering for the Paleon Corporate Training Referral Programme.",
-        "Please confirm your email address with the link we sent separately. Our team then reviews every registration; we will email you as soon as your account is approved and your referral link is ready.",
-        dash,
-      ]);
+    case "registered": {
+      // The welcome email with the partner pack attached (2026-12-07): every new partner gets
+      // the guide, the company overview and the introduction templates straight away, with
+      // download links too in case their mail server strips attachments.
+      const site = config.corsOrigin;
+      return {
+        ...message(d.to, "Welcome to the Paleon referral programme: your partner pack", [
+          hi,
+          "Thank you for registering for the Paleon Corporate Training Referral Programme, and welcome.",
+          "You introduce organisations whose staff need practical cybersecurity and AI skills. Our corporate team does the selling, the training and the follow-up. You earn 10% of the training fees Paleon receives from the organisations you introduce, after any discount and excluding VAT.",
+          "What happens next:",
+          "1. Confirm your email address with the link we sent separately.",
+          "2. Our team reviews every registration. We'll email you as soon as your account is approved, with your personal referral ID and link.",
+          "3. Once you're approved, share your link or introduce companies from your partner dashboard, and add your bank details under Payout details.",
+          "Your partner pack is attached to this email, so you can get started now:",
+          ...PARTNER_PACK_FILES.map((f) => `• ${f.title}: ${f.description}.`),
+          "Your introduction counts for 90 days for a company's first paid order, and its further orders within 12 months of that first payment also earn you commission.",
+          "One golden rule: you introduce, and we sell. Please leave prices, quotations and promises to our corporate team.",
+          "If the attachments don't come through, you can download the pack here:",
+          ...PARTNER_PACK_FILES.map((f) => `${site}${PARTNER_PACK_PATH}/${f.file}`),
+          "Any questions? Just reply to this email.",
+          dash,
+        ]),
+        attachments: partnerPackAttachments(),
+      };
+    }
     case "approved":
       return message(d.to, "You're approved: your Paleon referral link is ready", [
         hi,
@@ -63,6 +83,7 @@ export function buildPartnerEmail(kind: PartnerEmailKind, d: PartnerEmailData): 
         `Your referral ID: ${d.code}`,
         `Your referral link: ${d.link}`,
         "Share the link with companies that need workforce training, or introduce a company directly from your dashboard. You earn 10% commission on the qualifying corporate training payments Paleon receives from companies you introduce.",
+        `Your partner pack (guide, company overview and introduction templates) is on your dashboard, and here: ${config.corsOrigin}${PARTNER_PACK_PATH}/${PARTNER_PACK_FILES[0].file}`,
         dash,
       ]);
     case "suspended":

@@ -22,6 +22,7 @@ import { renderCountryAmbassadors } from "./views/countryAmbassadors";
 import { renderCountryCourse } from "./views/countryCourse";
 import { COUNTRY_COOKIE, renderCountryHome } from "./views/countryHome";
 import { CORPORATE_HUB_PATH, corporateAiPath, renderCorporateAiWorkflow, renderCorporateHub } from "./views/corporateAiWorkflow";
+import { PARTNER_PACK_DIR, PARTNER_PACK_PATH, isPartnerPackFile } from "./emails/partnerPack";
 import { renderCorporateCheckoutComplete } from "./views/corporateCheckout";
 import * as corporateOrderService from "./services/corporateOrder.service";
 import { PROMOTION_AI_PATH, renderPromotionAiWorkflow } from "./views/promotionAiWorkflow";
@@ -1445,6 +1446,20 @@ export function createApp() {
   app.get("/course-files/data-analytics/:file([a-z0-9_-]+\\.(?:csv|db|sql|zip))", (req, res) => {
     res.set("Cache-Control", "public, max-age=86400");
     res.download(path.join(__dirname, "marketing", "course-files", "data-analytics", req.params.file), req.params.file, (err) => {
+      if (err && !res.headersSent) res.status(404).send("Not found");
+    });
+  });
+
+  // Referral partner pack (2026-12-07): the guide, company overview and introduction
+  // templates new partners are emailed, also downloadable from the email and the partner
+  // dashboard. Only the listed files are served.
+  app.get(`${PARTNER_PACK_PATH}/:file`, (req, res) => {
+    if (!isPartnerPackFile(req.params.file)) {
+      res.status(404).send("Not found");
+      return;
+    }
+    res.set("Cache-Control", "public, max-age=3600");
+    res.download(path.join(PARTNER_PACK_DIR, req.params.file), req.params.file, (err) => {
       if (err && !res.headersSent) res.status(404).send("Not found");
     });
   });

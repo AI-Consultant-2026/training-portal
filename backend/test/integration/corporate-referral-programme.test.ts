@@ -348,7 +348,19 @@ describe("Corporate Training Referral Programme", () => {
         .set("Authorization", `Bearer ${admin}`)
         .send({ status: "active" });
       expect(approve.status).toBe(409);
-      expect(mail.sentMessages.some((m) => m.subject.includes("Your Paleon referral partner registration"))).toBe(true);
+      // The welcome email carries the partner pack (2026-12-07).
+      const welcome = mail.sentMessages.find((m) => m.to === "tola@example.com" && m.subject.includes("your partner pack"));
+      expect(welcome).toBeDefined();
+      expect(welcome!.attachments?.map((a) => a.filename)).toEqual([
+        "paleon-referral-partner-pack.pdf",
+        "paleon-corporate-training-company-sheet.pdf",
+        "paleon-partner-introduction-templates.docx",
+      ]);
+      expect(welcome!.attachments!.every((a) => a.content.length > 10_000)).toBe(true);
+      expect(welcome!.attachments![0].content.subarray(0, 4).toString()).toBe("%PDF");
+      expect(welcome!.text).toContain("Confirm your email address");
+      expect(welcome!.text).toContain("/partner-pack/paleon-referral-partner-pack.pdf");
+      expect(welcome!.text).toContain("10% of the training fees");
       expect(mail.sentMessages.some((m) => m.subject.includes("[Referral programme] New referral partner registration"))).toBe(true);
     });
 
