@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { PDFDocument, PDFString, StandardFonts, rgb } from "pdf-lib";
 import { logger } from "../utils/logger";
 
 // Referral partner pack (2026-12-07): the documents every new referral partner receives,
@@ -51,12 +51,18 @@ type Attachment = { filename: string; content: Buffer; contentType: string };
 export interface Referrer {
   name: string;
   code: string;
+  /** The partner's referral link: only once approved, as it doesn't credit them before. */
+  link?: string;
 }
 
 // Where "Introduced by:" leaves room for the partner (2026-12-07), in PDF points from the
 // bottom-left of the A4 page. Measured from the sheet's source (src/02-company-introduction-
 // sheet.html, slot #refslot) with pdftotext -bbox: re-measure if that layout changes.
 const SLOT = { x: 123, baseline: 81.6, maxWidth: 420, size: 10.5, minSize: 7 };
+// The footer's "paleontraining.com/corporate-training" (navy bar, bottom left), which an
+// approved partner's own clickable referral link replaces. Ends before the email at 303pt.
+const FOOTER = { x: 36.8, baseline: 19.8, maxWidth: 258, size: 11.5, minSize: 7, cover: { x: 33, y: 12, w: 266, h: 22 } };
+const NAVY = rgb(0x0b / 255, 0x1f / 255, 0x3a / 255);
 
 // The standard PDF fonts only cover Latin-1: drop accents (Adébáyọ̀ -> Adebayo) and replace
 // anything else, so an unusual character never stops the sheet being made.
@@ -78,7 +84,24 @@ export async function personalisedCompanySheet(referrer: Referrer): Promise<Buff
   const text = `${latin1(referrer.name)}  \u00b7  Referral ID ${latin1(referrer.code)}`;
   let size = SLOT.size;
   while (size > SLOT.minSize && bold.widthOfTextAtSize(text, size) > SLOT.maxWidth) size -= 0.5;
-  page.drawText(text, { x: SLOT.x, y: SLOT.baseline, size, font: bold, color: rgb(0x0b / 255, 0x1f / 255, 0x3a / 255) });
+  page.drawText(text, { x: SLOT.x, y: SLOT.baseline, size, font: bold, color: NAVY });
+  if (referrer.link) {
+    const shown = latin1(referrer.link.replace(/^https?:\/\//, ""));
+    let fsize = FOOTER.size;
+    while (fsize > FOOTER.minSize && bold.widthOfTextAtSize(shown, fsize) > FOOTER.maxWidth) fsize -= 0.5;
+    const c = FOOTER.cover;
+    page.drawRectangle({ x: c.x, y: c.y, width: c.w, height: c.h, color: NAVY });
+    page.drawText(shown, { x: FOOTER.x, y: FOOTER.baseline, size: fsize, font: bold, color: rgb(1, 1, 1) });
+    const width = bold.widthOfTextAtSize(shown, fsize);
+    const annot = doc.context.obj({
+      Type: "Annot",
+      Subtype: "Link",
+      Rect: [FOOTER.x, FOOTER.baseline - 3, FOOTER.x + width, FOOTER.baseline + fsize],
+      Border: [0, 0, 0],
+      A: { Type: "Action", S: "URI", URI: PDFString.of(referrer.link) },
+    });
+    page.node.addAnnot(doc.context.register(annot));
+  }
   doc.setTitle(`Paleon Training corporate staff training - introduced by ${latin1(referrer.name)}`);
   return Buffer.from(await doc.save());
 }

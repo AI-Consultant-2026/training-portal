@@ -318,7 +318,7 @@ export function PartnerDashboardPage() {
 
       {active && <IntroduceForm onDone={setData} />}
       <PayoutDetailsForm data={data} onSaved={setData} />
-      <Resources link={partner.link} active={active} copy={copy} copied={copied} />
+      <Resources link={partner.link} code={partner.code} name={partner.name} active={active} copy={copy} copied={copied} />
 
       <Section id="rules" title="Programme rules in brief">
         <ul className="list-disc space-y-1 pl-5 text-sm text-gray-700">
@@ -517,26 +517,49 @@ function PartnerPack() {
   );
 }
 
-function Resources({ link, active, copy, copied }: { link: string; active: boolean; copy: (t: string, w: string) => void; copied: string | null }) {
+function Resources({ link, code, name, active, copy, copied }: { link: string; code: string; name: string; active: boolean; copy: (t: string, w: string) => void; copied: string | null }) {
+  const yourLink = active ? link : "[your referral link]";
   const templates = [
     {
       id: "intro-email",
       title: "Email introduction",
-      text: `Hello [Name],\n\nI'd like to introduce you to Paleon Training. They run practical online training for staff in cybersecurity awareness and safe, productive use of AI, and organisations training more than 20 employees get 5% off.\n\nYou can see the programmes here: ${active ? link : "[your referral link]"}\n\nIf it's useful, I can ask their corporate team to contact you directly.\n\nBest regards,\n[Your name]`,
+      text: `Hello [Name],\n\nI'd like to introduce you to Paleon Training. They run practical online training for staff in cybersecurity awareness and safe, productive use of AI, and organisations training more than 20 employees get 5% off.\n\nYou can see the programmes here: ${yourLink}\n\nIf you contact them, please mention my referral ID ${code}.\n\nIf it's useful, I can ask their corporate team to contact you directly.\n\nBest regards,\n${name}`,
     },
     {
       id: "whatsapp",
       title: "WhatsApp message",
-      text: `Hi [Name], your team might find this useful: Paleon Training's online staff training in cybersecurity and AI, with 5% off for more than 20 employees. ${active ? link : "[your referral link]"}`,
+      text: `Hi [Name], your team might find this useful: Paleon Training's online staff training in cybersecurity and AI, with 5% off for more than 20 employees. ${yourLink} (my referral ID: ${code})`,
     },
     {
       id: "linkedin",
       title: "LinkedIn post",
-      text: `Phishing and careless use of AI tools are two of the biggest risks organisations face from their own staff. Paleon Training runs practical online programmes that fix both. If your organisation is planning staff training, have a look: ${active ? link : "[your referral link]"}`,
+      text: `Phishing and careless use of AI tools are two of the biggest risks organisations face from their own staff. Paleon Training runs practical online programmes that fix both. If your organisation is planning staff training, have a look: ${yourLink}`,
     },
   ];
   return (
     <Section id="resources" title="Marketing resources" intro="Copy-and-paste messages and links. Describe the programmes only as they're described on Paleon's website; don't quote prices or promise outcomes.">
+      {/* Your link and ID to copy on their own (2026-12-07). */}
+      <div className="mb-4 grid gap-3 rounded-lg border border-orange-200 bg-orange-50 p-4 md:grid-cols-[2fr_1fr]">
+        <div>
+          <p className="text-sm font-semibold text-gray-900">Your referral link</p>
+          {active ? (
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <code className="break-all rounded bg-white px-2 py-1 text-sm text-gray-900">{link}</code>
+              <Button type="button" variant="secondary" onClick={() => copy(link, "res-link")}>{copied === "res-link" ? "Copied" : "Copy link"}</Button>
+            </div>
+          ) : (
+            <p className="mt-2 text-sm text-gray-600">Your link appears here as soon as your account is approved.</p>
+          )}
+        </div>
+        <div>
+          <p className="text-sm font-semibold text-gray-900">Your referral ID</p>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <code className="rounded bg-white px-2 py-1 font-mono text-sm font-semibold text-gray-900">{code}</code>
+            <Button type="button" variant="secondary" onClick={() => copy(code, "res-code")}>{copied === "res-code" ? "Copied" : "Copy ID"}</Button>
+          </div>
+          <p className="mt-1 text-xs text-gray-600">Companies can quote this when they contact us.</p>
+        </div>
+      </div>
       <div className="grid gap-4 md:grid-cols-3">
         {templates.map((t) => (
           <div key={t.id} className="flex flex-col rounded-lg border border-gray-200 bg-white p-4">

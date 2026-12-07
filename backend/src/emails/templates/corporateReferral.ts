@@ -86,7 +86,7 @@ export function buildPartnerEmail(kind: PartnerEmailKind, d: PartnerEmailData): 
         `Your referral ID: ${d.code}`,
         `Your referral link: ${d.link}`,
         "Share the link with companies that need workforce training, or introduce a company directly from your dashboard. You earn 10% commission on the qualifying corporate training payments Paleon receives from companies you introduce.",
-        "Attached is your company overview with your name and referral ID filled in. Forward it to the organisations you introduce, so they can quote your ID when they contact us.",
+        "Attached is your company overview with your name, referral ID and referral link on it. Forward it to the organisations you introduce, so they can quote your ID when they contact us.",
         `Your partner pack (guide, company overview and introduction templates) is on your dashboard, and here: ${config.corsOrigin}${PARTNER_PACK_PATH}/${PARTNER_PACK_FILES[0].file}`,
         dash,
         ]),
