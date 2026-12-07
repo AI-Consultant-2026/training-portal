@@ -16,6 +16,7 @@ import {
   TERMS_VERSION,
 } from "../constants/corporateReferral";
 import * as emails from "../emails";
+import { COMPANY_SHEET_FILE, partnerPackAttachments, personalisedCompanySheet } from "../emails/partnerPack";
 import type { AdminEmailKind, PartnerEmailData, PartnerEmailKind } from "../emails/templates/corporateReferral";
 import {
   AppSetting,
@@ -196,6 +197,12 @@ async function partnerUser(partner: CorporateReferralPartner): Promise<User> {
 async function emailPartner(partner: CorporateReferralPartner, kind: PartnerEmailKind, extra: Partial<PartnerEmailData> = {}) {
   try {
     const user = await partnerUser(partner);
+    // The partner pack (2026-12-07): the whole pack on registration, and the company overview
+    // again on approval, each with the partner's name and referral ID on the overview.
+    if (kind === "registered" || kind === "approved") {
+      const pack = await partnerPackAttachments({ name: `${user.firstName} ${user.lastName}`, code: partner.code });
+      extra = { ...extra, attachments: kind === "registered" ? pack : pack.filter((a) => a.filename === COMPANY_SHEET_FILE) };
+    }
     await emails.sendPartnerEmail(kind, { to: user.email, firstName: user.firstName, ...extra });
   } catch (err) {
     logger.error(`Failed to email partner ${partner.id} (${kind})`, err);
@@ -1066,6 +1073,14 @@ function sumBy<T>(rows: T[], cur: (r: T) => string, amt: (r: T) => number) {
   const out: Record<string, number> = {};
   for (const r of rows) out[cur(r)] = round2((out[cur(r)] ?? 0) + amt(r));
   return out;
+}
+
+/** The partner's own company overview, with their name and referral ID filled in (2026-12-07). */
+export async function partnerCompanySheet(userId: string): Promise<Buffer | null> {
+  const partner = await CorporateReferralPartner.findOne({ where: { userId } });
+  if (!partner) return null;
+  const user = await partnerUser(partner);
+  return personalisedCompanySheet({ name: `${user.firstName} ${user.lastName}`, code: partner.code });
 }
 
 export async function partnerDashboard(userId: string) {

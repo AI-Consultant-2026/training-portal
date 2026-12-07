@@ -361,6 +361,15 @@ describe("Corporate Training Referral Programme", () => {
       expect(welcome!.text).toContain("Confirm your email address");
       expect(welcome!.text).toContain("/partner-pack/paleon-referral-partner-pack.pdf");
       expect(welcome!.text).toContain("10% of the training fees");
+      // The company overview carries the partner's name and referral ID (2026-12-07).
+      const sheet = welcome!.attachments!.find((a) => a.filename === "paleon-corporate-training-company-sheet.pdf")!;
+      const { PDFDocument } = await import("pdf-lib");
+      expect((await PDFDocument.load(sheet.content)).getTitle()).toBe("Paleon Training corporate staff training - introduced by Tola New");
+      expect((await PDFDocument.load(sheet.content)).getPageCount()).toBe(1);
+      const own = await request(app).get("/api/corporate-referrals/me/company-sheet").set("Authorization", `Bearer ${reg.body.accessToken}`);
+      expect(own.status).toBe(200);
+      expect(own.headers["content-type"]).toContain("application/pdf");
+      expect((await request(app).get("/api/corporate-referrals/me/company-sheet")).status).toBe(401);
       expect(mail.sentMessages.some((m) => m.subject.includes("[Referral programme] New referral partner registration"))).toBe(true);
     });
 

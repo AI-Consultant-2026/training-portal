@@ -12,6 +12,7 @@ import {
   formatMoneyMap,
   introduceCompany,
   savePayoutDetails,
+  downloadCompanySheet,
 } from "../../api/corporateReferrals.api";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
@@ -484,7 +485,7 @@ function PayoutDetailsForm({ data, onSaved }: { data: PartnerDashboard; onSaved:
 // register, served by the backend at /partner-pack/<file>.
 const PARTNER_PACK = [
   { file: "paleon-referral-partner-pack.pdf", title: "Partner pack", kind: "PDF", text: "How the programme works, prices, commission examples and getting paid." },
-  { file: "paleon-corporate-training-company-sheet.pdf", title: "Company overview", kind: "PDF", text: "A one-page sheet to forward to the organisations you introduce." },
+  { file: "paleon-corporate-training-company-sheet.pdf", title: "Company overview", kind: "PDF", text: "A one-page sheet with your name and referral ID on it, to forward to the organisations you introduce." },
   { file: "paleon-partner-introduction-templates.docx", title: "Introduction templates", kind: "Word", text: "Ready-to-use email, WhatsApp and LinkedIn messages." },
 ];
 
@@ -495,11 +496,20 @@ function PartnerPack() {
       <ul className="mt-3 grid gap-3 md:grid-cols-3">
         {PARTNER_PACK.map((p) => (
           <li key={p.file}>
-            <a className="block h-full rounded-md border border-gray-200 p-3 hover:border-blue-400 hover:bg-blue-50" href={`/partner-pack/${p.file}`} download>
-              <span className="text-sm font-medium text-blue-700 underline">{p.title}</span>
-              <span className="ml-1 text-xs text-gray-500">({p.kind})</span>
-              <span className="mt-1 block text-xs text-gray-600">{p.text}</span>
-            </a>
+            {p.file === "paleon-corporate-training-company-sheet.pdf" ? (
+              // Personalised with the partner's name and referral ID, so it needs their login.
+              <button type="button" className="block h-full w-full rounded-md border border-gray-200 p-3 text-left hover:border-blue-400 hover:bg-blue-50" onClick={() => void downloadCompanySheet().catch(() => window.location.assign(`/partner-pack/${p.file}`))}>
+                <span className="text-sm font-medium text-blue-700 underline">{p.title}</span>
+                <span className="ml-1 text-xs text-gray-500">({p.kind})</span>
+                <span className="mt-1 block text-xs text-gray-600">{p.text}</span>
+              </button>
+            ) : (
+              <a className="block h-full rounded-md border border-gray-200 p-3 hover:border-blue-400 hover:bg-blue-50" href={`/partner-pack/${p.file}`} download>
+                <span className="text-sm font-medium text-blue-700 underline">{p.title}</span>
+                <span className="ml-1 text-xs text-gray-500">({p.kind})</span>
+                <span className="mt-1 block text-xs text-gray-600">{p.text}</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>

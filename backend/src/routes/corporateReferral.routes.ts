@@ -24,6 +24,7 @@ export const corporateReferralRouter = Router();
 corporateReferralRouter.post("/register", limiter, requireHumanCheck, validate(v.partnerRegisterSchema), c.register);
 corporateReferralRouter.post("/apply", authenticate, limiter, validate(v.partnerApplySchema), c.apply);
 corporateReferralRouter.get("/me", authenticate, c.dashboard);
+corporateReferralRouter.get("/me/company-sheet", authenticate, c.companySheet);
 corporateReferralRouter.post("/introductions", authenticate, limiter, validate(v.introductionSchema), c.introduce);
 corporateReferralRouter.put("/me/payout-details", authenticate, validate(v.payoutDetailsSchema), c.payoutDetails);
 

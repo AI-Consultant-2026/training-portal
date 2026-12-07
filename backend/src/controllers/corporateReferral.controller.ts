@@ -25,6 +25,18 @@ export const dashboard = asyncHandler(async (req: Request, res: Response) => {
   res.json(await svc.partnerDashboard(me(req)));
 });
 
+export const companySheet = asyncHandler(async (req: Request, res: Response) => {
+  const pdf = await svc.partnerCompanySheet(me(req));
+  if (!pdf) {
+    res.status(404).json({ message: "No partner account" });
+    return;
+  }
+  res.set("Cache-Control", "private, no-store");
+  res.type("application/pdf");
+  res.attachment("paleon-corporate-training-company-sheet.pdf");
+  res.send(pdf);
+});
+
 export const introduce = asyncHandler(async (req: Request, res: Response) => {
   const referral = await svc.introduceCompany(me(req), req.body);
   res.status(201).json({ referralId: referral.id, status: referral.status, flag: referral.flag, dashboard: await svc.partnerDashboard(me(req)) });

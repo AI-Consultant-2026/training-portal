@@ -137,6 +137,20 @@ export async function applyAsPartner(input: PartnerProfileInput): Promise<Partne
   return (await axiosClient.post<PartnerDashboard>("/corporate-referrals/apply", input)).data;
 }
 
+// The partner's company overview with their name and referral ID on it (2026-12-07). Needs
+// the bearer token, so it's fetched as a blob and saved, like downloadCertificate.
+export async function downloadCompanySheet(): Promise<void> {
+  const res = await axiosClient.get("/corporate-referrals/me/company-sheet", { responseType: "blob" });
+  const url = window.URL.createObjectURL(res.data as Blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "paleon-corporate-training-company-sheet.pdf";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+}
+
 export async function fetchPartnerDashboard(): Promise<PartnerDashboard> {
   return (await axiosClient.get<PartnerDashboard>("/corporate-referrals/me")).data;
 }
