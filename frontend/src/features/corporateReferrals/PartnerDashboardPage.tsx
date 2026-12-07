@@ -162,20 +162,15 @@ export function PartnerDashboardPage() {
         </div>
       )}
 
+      {/* Simplified 2026-12-07: what partners care about, in plain words. The sales
+          pipeline detail stays in the companies table below. */}
       <Section id="overview" title="Overview">
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
           <Stat label="Companies introduced" value={o.companiesIntroduced} />
-          <Stat label="New / under review" value={o.newLeads} />
-          <Stat label="In conversation" value={o.contacted} />
-          <Stat label="Quotations" value={o.quotations} />
-          <Stat label="Sales completed" value={o.salesCompleted} />
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-5">
-          <Stat label="Revenue received" value={formatMoneyMap(o.revenue)} hint="From your companies, ex-VAT, after refunds" />
-          <Stat label="Pending commission" value={formatMoneyMap(o.pending)} hint="Waiting for the payment to clear" />
-          <Stat label="Approved commission" value={formatMoneyMap(o.approved)} hint="Due to be paid to you" />
-          <Stat label="Paid commission" value={formatMoneyMap(o.paid)} />
-          <Stat label="Lifetime commission" value={formatMoneyMap(o.lifetime)} />
+          <Stat label="Companies that paid" value={o.salesCompleted} />
+          <Stat label="Commission on hold" value={formatMoneyMap(o.pending)} hint={`Held for ${settings.clearanceDays} days after the company pays`} />
+          <Stat label="Commission due to you" value={formatMoneyMap(o.approved)} hint="We'll pay this to you soon" />
+          <Stat label="Commission paid to you" value={formatMoneyMap(o.paid)} />
         </div>
       </Section>
 
