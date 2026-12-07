@@ -519,16 +519,19 @@ function PartnerPack() {
 
 function Resources({ link, code, name, active, copy, copied }: { link: string; code: string; name: string; active: boolean; copy: (t: string, w: string) => void; copied: string | null }) {
   const yourLink = active ? link : "[your referral link]";
+  // Who the message is for (2026-12-07): typed once, filled into every template.
+  const [recipient, setRecipient] = useState("");
+  const them = recipient.trim() || "[Name]";
   const templates = [
     {
       id: "intro-email",
       title: "Email introduction",
-      text: `Hello [Name],\n\nI'd like to introduce you to Paleon Training. They run practical online training for staff in cybersecurity awareness and safe, productive use of AI, and organisations training more than 20 employees get 5% off.\n\nYou can see the programmes here: ${yourLink}\n\nIf you contact them, please mention my referral ID ${code}.\n\nIf it's useful, I can ask their corporate team to contact you directly.\n\nBest regards,\n${name}`,
+      text: `Hello ${them},\n\nI'd like to introduce you to Paleon Training. They run practical online training for staff in cybersecurity awareness and safe, productive use of AI, and organisations training more than 20 employees get 5% off.\n\nYou can see the programmes here: ${yourLink}\n\nIf you contact them, please mention my referral ID ${code}.\n\nIf it's useful, I can ask their corporate team to contact you directly.\n\nBest regards,\n${name}`,
     },
     {
       id: "whatsapp",
       title: "WhatsApp message",
-      text: `Hi [Name], your team might find this useful: Paleon Training's online staff training in cybersecurity and AI, with 5% off for more than 20 employees. ${yourLink} (my referral ID: ${code})`,
+      text: `Hi ${them}, your team might find this useful: Paleon Training's online staff training in cybersecurity and AI, with 5% off for more than 20 employees. ${yourLink} (my referral ID: ${code})`,
     },
     {
       id: "linkedin",
@@ -559,6 +562,10 @@ function Resources({ link, code, name, active, copy, copied }: { link: string; c
           </div>
           <p className="mt-1 text-xs text-gray-600">Companies can quote this when they contact us.</p>
         </div>
+      </div>
+      <div className="mb-4 max-w-md">
+        <Input id="res-recipient" label="Who are you sending it to?" value={recipient} onChange={(e) => setRecipient(e.target.value)} placeholder="Their first name, e.g. Ngozi" maxLength={60} autoComplete="off" />
+        <p className="mt-1 text-xs text-gray-600">Their name goes into the messages below. Your own name and referral ID are already filled in.</p>
       </div>
       <div className="grid gap-4 md:grid-cols-3">
         {templates.map((t) => (
