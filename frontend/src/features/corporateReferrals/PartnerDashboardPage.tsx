@@ -48,16 +48,6 @@ function Badge({ status, children }: { status: string; children: ReactNode }) {
   return <span className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[status] ?? "bg-gray-100 text-gray-700"}`}>{children}</span>;
 }
 
-function Stat({ label, value, hint }: { label: string; value: ReactNode; hint?: string }) {
-  return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
-      <p className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</p>
-      <p className="mt-1 text-xl font-semibold text-gray-900">{value}</p>
-      {hint && <p className="mt-1 text-xs text-gray-500">{hint}</p>}
-    </div>
-  );
-}
-
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="mt-10" aria-labelledby={`${id}-title`}>
@@ -165,12 +155,31 @@ export function PartnerDashboardPage() {
       {/* Simplified 2026-12-07: what partners care about, in plain words. The sales
           pipeline detail stays in the companies table below. */}
       <Section id="overview" title="Overview">
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-          <Stat label="Companies introduced" value={o.companiesIntroduced} />
-          <Stat label="Companies that paid" value={o.salesCompleted} />
-          <Stat label="Commission on hold" value={formatMoneyMap(o.pending)} hint={`Held for ${settings.clearanceDays} days after the company pays`} />
-          <Stat label="Commission due to you" value={formatMoneyMap(o.approved)} hint="We'll pay this to you soon" />
-          <Stat label="Commission paid to you" value={formatMoneyMap(o.paid)} />
+        <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
+          <table className="min-w-full divide-y divide-gray-200 text-sm">
+            <thead className="bg-gray-50 text-left text-xs font-medium uppercase tracking-wide text-gray-500">
+              <tr>
+                <th scope="col" className="px-3 py-2">Item</th>
+                <th scope="col" className="px-3 py-2 text-right">Amount</th>
+                <th scope="col" className="px-3 py-2">What it means</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              {[
+                ["Companies introduced", o.companiesIntroduced, "Companies linked to your referral ID"],
+                ["Companies that paid", o.salesCompleted, "Companies that have bought training"],
+                ["Commission on hold", formatMoneyMap(o.pending), `Held for ${settings.clearanceDays} days after the company pays`],
+                ["Commission due to you", formatMoneyMap(o.approved), "We'll pay this to you soon"],
+                ["Commission paid to you", formatMoneyMap(o.paid), "Already sent to you"],
+              ].map(([label, value, meaning]) => (
+                <tr key={String(label)}>
+                  <th scope="row" className="px-3 py-2 text-left font-medium text-gray-900">{label}</th>
+                  <td className="px-3 py-2 text-right font-semibold tabular-nums text-gray-900">{value}</td>
+                  <td className="px-3 py-2 text-gray-600">{meaning}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </Section>
 
