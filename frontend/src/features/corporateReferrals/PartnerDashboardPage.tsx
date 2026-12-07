@@ -48,10 +48,35 @@ function Badge({ status, children }: { status: string; children: ReactNode }) {
   return <span className={`inline-block whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${STATUS_STYLE[status] ?? "bg-gray-100 text-gray-700"}`}>{children}</span>;
 }
 
+// Small outline icon before each section title (2026-12-07), keyed by section id.
+const SECTION_ICONS: Record<string, string> = {
+  overview: "M3 21h18M6 17v-6M12 17V5M18 17v-9",
+  referrals: "M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M3 21h18M8 8h3M8 12h3M8 16h3",
+  commissions: "M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7v5l3 3",
+  introduce: "M15 19c0-3-2.7-5-6-5s-6 2-6 5M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 8v6M16 11h6",
+  payout: "M3 6h18v13H3zM3 10h18M7 15h4",
+  resources: "M3 10v4h4l7 4V6l-7 4H3zM18 9a4 4 0 0 1 0 6",
+  rules: "M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h8M8 19h5",
+  pack: "M14 3H6v18h12V7zM14 3v4h4M12 10v7M9 14l3 3 3-3",
+};
+
+function SectionIcon({ id, small = false }: { id: string; small?: boolean }) {
+  const d = SECTION_ICONS[id];
+  if (!d) return null;
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-md bg-orange-50 text-orange-600 ${small ? "h-6 w-6" : "h-8 w-8"}`} aria-hidden="true">
+      <svg viewBox="0 0 24 24" className={small ? "h-4 w-4" : "h-5 w-5"} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={d} />
+      </svg>
+    </span>
+  );
+}
+
 function Section({ id, title, children, intro }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} className="mt-10" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="text-lg font-semibold text-gray-900">
+      <h2 id={`${id}-title`} className="flex items-center gap-2 text-lg font-semibold text-gray-900">
+        <SectionIcon id={id} />
         {title}
       </h2>
       {intro && <div className="mt-1 text-sm text-gray-600">{intro}</div>}
@@ -466,7 +491,7 @@ const PARTNER_PACK = [
 function PartnerPack() {
   return (
     <section aria-labelledby="partner-pack-title" className="mt-6 rounded-lg border border-gray-200 bg-white p-4">
-      <h2 id="partner-pack-title" className="text-sm font-semibold text-gray-900">Your partner pack</h2>
+      <h2 id="partner-pack-title" className="flex items-center gap-2 text-sm font-semibold text-gray-900"><SectionIcon id="pack" small />Your partner pack</h2>
       <ul className="mt-3 grid gap-3 md:grid-cols-3">
         {PARTNER_PACK.map((p) => (
           <li key={p.file}>
