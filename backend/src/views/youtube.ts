@@ -119,7 +119,7 @@ export function videoFacade(id: YouTubeVideoId, opts: { caption?: boolean; eager
       : `<figcaption class="yt-caption"><span class="yt-caption-title">${escapeHtml(v.title)}</span> <span class="yt-caption-meta">${v.short ? "Short" : "Video"} &middot; ${duration(v.seconds)} &middot; <a href="${watchUrl(id)}" target="_blank" rel="noopener">Watch on YouTube<span class="yt-sr"> (opens in a new tab)</span></a></span></figcaption>`;
   return `<figure class="yt-video ${v.short ? "yt-short" : "yt-wide"}">
     <a class="yt-facade" href="${watchUrl(id)}" target="_blank" rel="noopener" data-yt-id="${id}" data-yt-title="${escapeHtml(v.title)}" aria-label="Play video: ${escapeHtml(v.title)} (${duration(v.seconds)})">
-      <img src="/images/youtube/${id}.jpg" alt="${escapeHtml(v.alt)}" width="${w}" height="${h}"${opts.eager ? "" : ' loading="lazy"'} decoding="async">
+      <img src="/images/youtube/${id}.jpg?v=20261207" alt="${escapeHtml(v.alt)}" width="${w}" height="${h}"${opts.eager ? "" : ' loading="lazy"'} decoding="async">
       <span class="yt-play">${PLAY_ICON}</span>
     </a>
     ${caption}
