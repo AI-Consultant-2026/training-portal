@@ -1,7 +1,43 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Payroll, Tax & Compliance Accountant",
+   "company": "Blue Phoenix Deepwater Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-12",
+   "deadline": "2026-12-18",
+   "requirements": "Blue Phoenix Deepwater Limited, a leading indigenous provider of subsea diving, underwater inspection, repair and maintenance services for offshore and nearshore floating assets in oil, gas and…",
+   "link": "https://www.myjobmag.com/job/payroll-tax-and-compliance-accountant-blue-phoenix-deepwater-limited",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Lead, Paid Social User Acquisition",
+   "company": "Moniepoint Inc.",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-12",
+   "deadline": "2027-01-11",
+   "requirements": "About the role We are hiring for a dedicated Paid Social Acquisition function to drive scalable customer growth across both our personal and business banking products. This role will…",
+   "link": "https://www.myjobmag.com/job/lead-paid-social-user-acquisition-moniepoint",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "AML/CFT Reporting Officer",
+   "company": "First Bank",
+   "location": "Nigeria (various)",
+   "state": "Various",
+   "posted": "2026-12-12",
+   "deadline": "2026-12-28",
+   "requirements": "Job Description Support the Bank’s regulatory compliance framework through monitoring, reporting, AML compliance, regulatory liaison, and effective management of high-risk and PEP…",
+   "link": "https://www.myjobmag.com/job/aml-cft-reporting-officer-first-bank-1",
+   "course": "Cyber Security Fundamentals"
+  },
   {
    "sector": "Oil, Gas & Energy",
    "role": "Admin Officer / Front Desk Officer",
@@ -1072,18 +1108,6 @@
   },
   {
    "sector": "Oil, Gas & Energy",
-   "role": "Safety Officer 1",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-10",
-   "deadline": "2026-12-25",
-   "requirements": "Requirements NEBOSH Diploma or equivalent. Previous experience as a Safety Officer offshore. 5 Years relative experience. Previous experience on similar vessel. Excellent Presentation…",
-   "link": "https://www.myjobmag.com/job/safety-officer-1-blue-phoenix-deepwater-limited-1",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
    "role": "Solar Panel Maintenance Supervisor",
    "company": "Daystar Power Energy Solution",
    "location": "Kano",
@@ -1815,30 +1839,6 @@
    "course": "Cyber Security Fundamentals"
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Deputy Operations Manager",
-   "company": "CapitalSage Technology Limited",
-   "location": "Ibadan",
-   "state": "Oyo",
-   "posted": "2026-12-09",
-   "deadline": "2027-01-08",
-   "requirements": "About the job The Deputy Operations Manager is responsible for supporting the Operations Director in driving operational efficiency, sales execution discipline, customer satisfaction, and…",
-   "link": "https://www.myjobmag.com/job/deputy-operations-manager-capitalsage-technology-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Group Executive Director, Technology and Digital Transformation",
-   "company": "CapitalSage Technology Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-09",
-   "deadline": "2027-01-08",
-   "requirements": "ROLE PURPOSE Hold overall accountability for the Group's technology performance, strategic direction and digital transformation. The role provides senior executive leadership across the…",
-   "link": "https://www.myjobmag.com/job/group-executive-director-technology-and-digital-transformation-capitalsage-technology-limited",
-   "course": "Digital Marketing"
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Dietitian",
    "company": "mDoc Healthcare",
@@ -2238,10 +2238,10 @@
    "sector": "Oil, Gas & Energy",
    "role": "HR Officer",
    "company": "Benin Electricity Distribution Plc. (BEDC)",
-   "location": "Edo",
-   "state": "Edo",
+   "location": "Nigeria (various)",
+   "state": "Various",
    "posted": "2026-12-02",
-   "deadline": "2026-12-11",
+   "deadline": null,
    "requirements": "ROLE OVERVIEW The HR Business Partner in a BEDC plays a strategic and operational role in aligning the company's workforce with its business goals. The HRBP serves as the primary liaison…",
    "link": "https://www.myjobmag.com/job/hr-officer-benin-electricity-distribution-plc-bedc",
    "course": null
