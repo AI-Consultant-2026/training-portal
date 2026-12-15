@@ -8,6 +8,8 @@ export interface CountryInfo {
   regions: string[];
   phonePlaceholder: string;
   currencyName: string;
+  /** "markets" (Nigeria, Ghana, Kenya, South Africa), "africa" or "world" (2026-12-15). */
+  group?: string;
 }
 
 export interface CountriesResponse {
@@ -34,6 +36,8 @@ const CURRENCY_FORMAT: Record<string, { symbol: string; spaced: boolean }> = {
   GHS: { symbol: "GH\u20B5", spaced: false },
   KES: { symbol: "KSh", spaced: true },
   ZAR: { symbol: "R", spaced: false },
+  // Students worldwide pay in US dollars (2026-12-15).
+  USD: { symbol: "$", spaced: false },
 };
 
 /** "₦5,000", "GH₵45", "KSh 480", "R60". Naira when no currency is given. */
@@ -55,14 +59,28 @@ export function formatMoneyTotals(totals: Record<string, number>): string {
 
 export function countryName(code: string | null | undefined): string {
   if (!code) return "Nigeria";
-  return COUNTRY_NAMES[code] ?? code;
+  if (COUNTRY_NAMES[code]) return COUNTRY_NAMES[code];
+  // The other register countries (2026-12-15) by their ISO code, e.g. "ZM" -> "Zambia".
+  try {
+    return new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
+  } catch {
+    return code;
+  }
 }
 
 // Nigerian numbers are usually written in local form (0801...); WhatsApp's click-to-chat
 // links need the full international digits with no leading 0. Falls back to stripping
 // symbols only for anything that doesn't look like that shape, rather than guessing.
 // A number written locally (leading 0) gets the lead's own country's dialling code.
-const DIAL_CODES: Record<string, string> = { NG: "234", GH: "233", KE: "254", ZA: "27" };
+const DIAL_CODES: Record<string, string> = {
+  NG: "234", GH: "233", KE: "254", ZA: "27",
+  // Students worldwide (2026-12-15).
+  BW: "267", CM: "237", SZ: "268", GM: "220", LS: "266", LR: "231", MW: "265", MU: "230", NA: "264",
+  RW: "250", SC: "248", SL: "232", SS: "211", SD: "249", TZ: "255", UG: "256", ZM: "260", ZW: "263",
+  GB: "44", US: "1", CA: "1", AU: "61", NZ: "64", IE: "353", IN: "91", PK: "92", PH: "63", SG: "65",
+  MY: "60", LK: "94", JM: "1", TT: "1", BB: "1", BS: "1", GY: "592", BZ: "501", MT: "356", FJ: "679",
+  AE: "971", DE: "49",
+};
 
 export function toWhatsAppLink(phone: string, country: string): string {
   const digits = phone.replace(/\D/g, "");

@@ -189,7 +189,7 @@ export function PreviewLessonPage() {
       <PaymentTrustStrip courseSlug={course.slug} checkout={checkout} className="mt-4" />
 
       <p className="mt-6 text-sm">
-        <a href={local ? `/${local.checkout.country.toLowerCase()}/${course.slug}-course` : `/${course.slug}-course`} className="text-blue-600 hover:underline">
+        <a href={local && local.checkout.country !== "INTL" ? `/${local.checkout.country.toLowerCase()}/${course.slug}-course` : `/${course.slug}-course`} className="text-blue-600 hover:underline">
           Visit the {course.title} course page
         </a>
       </p>

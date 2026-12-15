@@ -355,6 +355,8 @@ describe("A live Kenya outside the checkout", () => {
     expect(res.body.localPrices).toMatchObject({
       KE: { checkout: expect.objectContaining({ country: "KE" }), price: PRICE, deposit: DEPOSIT },
     });
-    expect(Object.keys(res.body.localPrices).sort()).toEqual(["GH", "KE", "ZA"]);
+    // GH, KE and ZA, plus the register-only countries in US dollars (worldwide-students.test.ts).
+    expect(Object.keys(res.body.localPrices)).toEqual(expect.arrayContaining(["GH", "KE", "ZA"]));
+    expect(res.body.localPrices.NG).toBeUndefined();
   });
 });

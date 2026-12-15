@@ -10,6 +10,21 @@ import {
   isLive,
 } from "../constants/countries";
 import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../constants/coursePricing";
+import { INTL_COURSE_PRICES_USD, INTL_DEPOSIT_USD, worldCountry } from "../constants/worldCountries";
+
+// Students worldwide (2026-12-15): a student from one of the register-only countries in
+// worldCountries.ts checks out through "INTL" -- US dollars, card, through Flutterwave.
+// INTL is a checkout account, not a market: it has no homepage and isn't in COUNTRY_CODES.
+export const INTL = "INTL" as const;
+export type CheckoutCountry = CountryCode | typeof INTL;
+
+const INTL_CURRENCY = { code: "USD", symbol: "$", spaced: false };
+// Payment questions from abroad go to the UK WhatsApp line.
+const INTL_WHATSAPP_LINK = "https://wa.me/447508823495";
+
+export function isCheckoutCountry(value: unknown): value is CheckoutCountry {
+  return value === INTL || isCountryCode(value);
+}
 
 // Paystack per country (2026-10-30). Each country is its own Paystack account with its own
 // secret key and currency (constants/countries.ts: site.currency, site.paystackSecretKeyEnv).
@@ -17,18 +32,20 @@ import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../con
 // Students from a country that isn't live yet keep paying in Naira through Nigeria's
 // account, as they could before the country homepages existed.
 
-export function paystackSecretKey(country: CountryCode): string {
+export function paystackSecretKey(country: CheckoutCountry): string {
+  if (country === INTL) return ""; // US dollars go through Flutterwave only.
   // Nigeria reads config.paystackSecretKey so the existing tests (and Render's existing
   // PAYSTACK_SECRET_KEY) keep working.
   return country === "NG" ? config.paystackSecretKey : (config.paystackSecretKeys[country] ?? "");
 }
 
-export function paystackCurrency(country: CountryCode): string {
-  return COUNTRIES[country].site.currency.code;
+export function paystackCurrency(country: CheckoutCountry): string {
+  return country === INTL ? INTL_CURRENCY.code : COUNTRIES[country].site.currency.code;
 }
 
 /** The account a student from `studentCountry` pays through. */
-export function checkoutCountryFor(studentCountry: string | null | undefined): CountryCode {
+export function checkoutCountryFor(studentCountry: string | null | undefined): CheckoutCountry {
+  if (worldCountry(studentCountry)) return INTL;
   return isCountryCode(studentCountry) && isLive(studentCountry) ? studentCountry : "NG";
 }
 
@@ -42,18 +59,20 @@ function isHomepageCourse(slug: string): slug is HomepageCourse {
 }
 
 /** Full course price in the account's currency, or undefined if not set. */
-export function coursePriceIn(country: CountryCode, courseSlug: string): number | undefined {
+export function coursePriceIn(country: CheckoutCountry, courseSlug: string): number | undefined {
   if (country === "NG") return COURSE_PRICES_NGN[courseSlug];
+  if (country === INTL) return INTL_COURSE_PRICES_USD[courseSlug];
   const prices = COUNTRIES[country].site.coursePrices;
   return prices && isHomepageCourse(courseSlug) ? prices[courseSlug] : undefined;
 }
 
-export function depositIn(country: CountryCode): number | null {
+export function depositIn(country: CheckoutCountry): number | null {
+  if (country === INTL) return INTL_DEPOSIT_USD;
   return country === "NG" ? INSTALMENT_DEPOSIT_NGN : COUNTRIES[country].site.deposit;
 }
 
 /** Price minus deposit, or null when the course can't be paid in instalments there. */
-export function balanceIn(country: CountryCode, courseSlug: string): number | null {
+export function balanceIn(country: CheckoutCountry, courseSlug: string): number | null {
   if (country === "NG") return getBalanceNgn(courseSlug);
   const price = coursePriceIn(country, courseSlug);
   const deposit = depositIn(country);
@@ -61,7 +80,8 @@ export function balanceIn(country: CountryCode, courseSlug: string): number | nu
   return price - deposit;
 }
 
-export function moneyIn(country: CountryCode, amount: number): string {
+export function moneyIn(country: CheckoutCountry, amount: number): string {
+  if (country === INTL) return `$${amount.toLocaleString("en-GB")}`;
   return formatMoney(country, amount);
 }
 
@@ -71,12 +91,12 @@ export function moneyIn(country: CountryCode, amount: number): string {
 
 export type CheckoutGateway = "paystack" | "flutterwave";
 
-export function checkoutGateway(country: CountryCode): CheckoutGateway {
-  return COUNTRIES[country].site.gateway;
+export function checkoutGateway(country: CheckoutCountry): CheckoutGateway {
+  return country === INTL ? "flutterwave" : COUNTRIES[country].site.gateway;
 }
 
 /** True when the gateway that `country` pays through has its key set. */
-export function paymentsEnabledIn(country: CountryCode): boolean {
+export function paymentsEnabledIn(country: CheckoutCountry): boolean {
   return checkoutGateway(country) === "flutterwave"
     ? config.flutterwave.secretKey !== ""
     : paystackSecretKey(country) !== "";
@@ -84,7 +104,7 @@ export function paymentsEnabledIn(country: CountryCode): boolean {
 
 /** What the payment pages need to show prices in the checkout's own currency. */
 export interface CheckoutInfo {
-  country: CountryCode;
+  country: CheckoutCountry;
   gateway: CheckoutGateway;
   currency: { code: string; symbol: string; spaced: boolean };
   /** "Naira", "cedis", "shillings", "rand". */
@@ -93,7 +113,10 @@ export interface CheckoutInfo {
   whatsappLink: string;
 }
 
-export function checkoutInfo(country: CountryCode): CheckoutInfo {
+export function checkoutInfo(country: CheckoutCountry): CheckoutInfo {
+  if (country === INTL) {
+    return { country, gateway: "flutterwave", currency: INTL_CURRENCY, currencyName: "US dollars", whatsappLink: INTL_WHATSAPP_LINK };
+  }
   const { site, currencyName } = COUNTRIES[country];
   return {
     country,
@@ -102,4 +125,9 @@ export function checkoutInfo(country: CountryCode): CheckoutInfo {
     currencyName,
     whatsappLink: site.whatsapp.link,
   };
+}
+
+/** Flutterwave's payment_options for the checkout: card only for US dollars. */
+export function flutterwavePaymentOptions(country: CheckoutCountry): string {
+  return country === INTL ? "card" : (COUNTRIES[country].site.flutterwavePaymentOptions ?? "card");
 }

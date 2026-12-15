@@ -1,5 +1,6 @@
 import { COUNTRY_CODES } from "../constants/countries";
-import { balanceIn, CheckoutInfo, checkoutInfo, coursePriceIn, depositIn } from "./paystackAccounts";
+import { WORLD_COUNTRY_CODES } from "../constants/worldCountries";
+import { balanceIn, CheckoutInfo, checkoutInfo, coursePriceIn, depositIn, INTL } from "./paystackAccounts";
 import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../constants/coursePricing";
 import { Course, CourseModule, Lesson } from "../models";
 import { CourseLevel } from "../models/course.model";
@@ -144,6 +145,13 @@ function localPricesFor(slug: string): PublicCoursePreview["localPrices"] {
       price,
       deposit: balanceIn(code, slug) === null ? null : depositIn(code),
     };
+  }
+  // Students worldwide (2026-12-15): every register-only country sees the US dollar price,
+  // keyed by its own code so the page can look it up by the student's country.
+  const intlPrice = coursePriceIn(INTL, slug);
+  if (intlPrice !== undefined) {
+    const intl = { checkout: checkoutInfo(INTL), price: intlPrice, deposit: balanceIn(INTL, slug) === null ? null : depositIn(INTL) };
+    for (const code of WORLD_COUNTRY_CODES) prices[code] = intl;
   }
   return prices;
 }

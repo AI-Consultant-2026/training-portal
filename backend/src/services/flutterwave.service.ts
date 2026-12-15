@@ -1,6 +1,5 @@
 import crypto from "crypto";
 import { config } from "../config";
-import { CountryCode, COUNTRIES, isCountryCode } from "../constants/countries";
 import * as emails from "../emails";
 import { Course, Enrollment, Payment } from "../models";
 import { ApiError } from "../utils/ApiError";
@@ -8,7 +7,7 @@ import { logger } from "../utils/logger";
 import type { ApiChargeKind, VerifiedCharge } from "./payment.service";
 import { CARD_PAYMENTS_UNAVAILABLE_MESSAGE, chargeNotes, INSTALMENT_NOTES } from "./payment.service";
 import { applyApiCharge, WebhookOutcome } from "./paystackWebhook.service";
-import { moneyIn, paystackCurrency } from "./paystackAccounts";
+import { CheckoutCountry, flutterwavePaymentOptions, isCheckoutCountry, moneyIn, paystackCurrency } from "./paystackAccounts";
 import * as userService from "./user.service";
 
 // Flutterwave checkout for Ghana, Kenya and South Africa (2026-10-30), in cedis, shillings
@@ -51,7 +50,7 @@ export async function initializeFlutterwaveCharge(input: {
   courseSlug: string;
   kind: ApiChargeKind;
   amount: number;
-  country: CountryCode;
+  country: CheckoutCountry;
   callbackUrl: string;
   discountCode?: string | null;
 }): Promise<{ paymentLink: string; payment: Payment; enrollment: Enrollment }> {
@@ -77,7 +76,7 @@ export async function initializeFlutterwaveCharge(input: {
       // Always the enrolled student's email, even when a sponsor pays, so the receipt and
       // the record match the student's account.
       customer: { email: student.email, name: `${student.firstName} ${student.lastName}`.trim() },
-      payment_options: COUNTRIES[country].site.flutterwavePaymentOptions ?? "card",
+      payment_options: flutterwavePaymentOptions(country),
       meta: { enrollmentId: enrollment.id, instalment: input.kind, courseSlug: input.courseSlug },
       customizations: {
         title: "Paleon Training",
@@ -142,7 +141,7 @@ export async function fetchTransaction(transactionId: string): Promise<Flutterwa
 interface ResolvedCharge {
   txRef: string;
   kind: ApiChargeKind;
-  country: CountryCode;
+  country: CheckoutCountry;
   enrollment: Enrollment;
 }
 
@@ -155,7 +154,7 @@ async function resolveCharge(tx: FlutterwaveTransaction): Promise<ResolvedCharge
   const payment = await Payment.findOne({
     where: { gatewayReference: [FLUTTERWAVE_INIT_REFERENCE_PREFIX + txRef, FLUTTERWAVE_REFERENCE_PREFIX + txRef] },
   });
-  if (!payment || !isCountryCode(payment.billingCountry)) return null;
+  if (!payment || !isCheckoutCountry(payment.billingCountry)) return null;
   const enrollment = await Enrollment.findByPk(payment.enrollmentId);
   if (!enrollment) return null;
   return { txRef, kind, country: payment.billingCountry, enrollment };

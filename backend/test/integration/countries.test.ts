@@ -17,10 +17,11 @@ describe("Countries (Ghana, Kenya, South Africa)", () => {
     const res = await request(app).get("/api/countries").set("CF-IPCountry", "gh");
     expect(res.status).toBe(200);
     expect(res.body.detected).toBe("GH");
-    expect(res.body.countries.map((c: { code: string }) => c.code)).toEqual(["NG", "GH", "KE", "ZA"]);
+    // The four markets first; the register-only countries follow (worldwide-students.test.ts).
+    expect(res.body.countries.map((c: { code: string }) => c.code).slice(0, 4)).toEqual(["NG", "GH", "KE", "ZA"]);
     expect(res.body.countries[1].regions).toContain("Greater Accra");
 
-    const elsewhere = await request(app).get("/api/countries").set("CF-IPCountry", "US");
+    const elsewhere = await request(app).get("/api/countries").set("CF-IPCountry", "FR");
     expect(elsewhere.body.detected).toBeNull();
     const noHeader = await request(app).get("/api/countries");
     expect(noHeader.body.detected).toBeNull();

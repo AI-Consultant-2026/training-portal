@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { VTPASS_NETWORKS, toLocalNigerianMobile } from "../constants/vtpass";
-import { ALL_LOCATIONS, COUNTRY_CODES, NIGERIA_STATES, isRegionOf } from "../constants/countries";
+import { ALL_LOCATIONS, NIGERIA_STATES, STUDENT_COUNTRY_CODES, isRegionOf } from "../constants/countries";
 
 // Exact matches only (case-insensitive) -- catches the passwords people actually type
 // when a form merely demands "8+ characters", not a general strength estimator. Includes
@@ -69,7 +69,7 @@ export const registerSchema = z.object({
       firstName: z.string().min(1),
       lastName: z.string().min(1),
       // Defaults to Nigeria so older callers (and the existing Nigeria-only form) keep working.
-      country: z.enum(COUNTRY_CODES).default("NG"),
+      country: z.enum(STUDENT_COUNTRY_CODES).default("NG"),
       // Optional at the API level (existing/other callers shouldn't break over a new
       // marketing-context field) -- the register form itself enforces a real choice via
       // required <select> elements, so every genuine signup still provides both.

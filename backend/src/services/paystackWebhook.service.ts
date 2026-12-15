@@ -9,6 +9,7 @@ import { setDepositPaid, setPaymentConfirmed } from "./admin.service";
 import { ApiChargeKind, INSTALMENT_NOTES, PAYSTACK_INIT_REFERENCE_PREFIX } from "./payment.service";
 import {
   balanceIn,
+  CheckoutCountry,
   configuredPaystackCountries,
   coursePriceIn,
   depositIn,
@@ -192,7 +193,7 @@ async function recordSucceededPayment(enrollment: Enrollment, amountNgn: number,
 // up by our own tx_ref, which already ties it to the pending payment).
 export async function applyApiCharge(
   meta: InstalmentMetadata,
-  charge: { email: string | null; amount: number; gatewayReference: string; pendingReference: string; country: CountryCode },
+  charge: { email: string | null; amount: number; gatewayReference: string; pendingReference: string; country: CheckoutCountry },
   unmatched: (reason: string) => Promise<WebhookOutcome>,
 ): Promise<WebhookOutcome> {
   const enrollment = await Enrollment.findByPk(meta.enrollmentId, { include: [{ model: Course, as: "course" }] });

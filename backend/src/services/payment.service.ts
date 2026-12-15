@@ -9,6 +9,7 @@ import { enrollStudent, getEnrollmentForCourseAndStudent } from "./enrollment.se
 import * as userService from "./user.service";
 import {
   balanceIn,
+  CheckoutCountry,
   CheckoutInfo,
   checkoutCountryFor,
   checkoutGateway,
@@ -131,7 +132,7 @@ async function getBaseQuote(courseIdOrSlug: string, studentId: string): Promise<
 }
 
 // A live Ghana, Kenya or South Africa: the country's own prices, paid through Flutterwave.
-function getLocalQuote(courseSlug: string, country: CountryCode): Quote {
+function getLocalQuote(courseSlug: string, country: CheckoutCountry): Quote {
   const price = coursePriceIn(country, courseSlug);
   if (price === undefined) throw ApiError.badRequest("This course does not have a price set yet");
   const deposit = depositIn(country);
@@ -211,7 +212,7 @@ export async function startCardPayment(input: {
 async function startLocalFullPayment(
   course: Course,
   studentId: string,
-  country: CountryCode,
+  country: CheckoutCountry,
   discount: DiscountCode | null = null,
 ): Promise<{ paymentLink: string; payment: Payment; enrollment: Enrollment }> {
   if (!paymentsEnabledIn(country)) {

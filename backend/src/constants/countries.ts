@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN } from "./coursePricing";
+import { WORLD_COUNTRIES, worldCountry } from "./worldCountries";
 
 // Countries Paleon sells into (2026-10-29: Ghana, Kenya and South Africa added beside
 // Nigeria). Stored on users and leads as the ISO code. The register page gets this list
@@ -439,14 +440,31 @@ export const COUNTRIES: Record<CountryCode, CountryInfo> = {
 
 // Every location the register form can send, across all countries -- the z.enum for
 // location, with isRegionOf then checking it belongs to the chosen country.
-export const ALL_LOCATIONS = Object.values(COUNTRIES).flatMap((c) => c.regions) as [string, ...string[]];
+export const ALL_LOCATIONS = [
+  ...new Set([...Object.values(COUNTRIES), ...WORLD_COUNTRIES].flatMap((c) => c.regions)),
+] as [string, ...string[]];
+
+// Every country a student can register from (2026-12-15): the four markets, then the
+// register-only countries in worldCountries.ts. Stored on users as the ISO code.
+export const STUDENT_COUNTRY_CODES = [...COUNTRY_CODES, ...WORLD_COUNTRIES.map((c) => c.code)] as [string, ...string[]];
+
+export function isStudentCountryCode(value: unknown): value is string {
+  return typeof value === "string" && STUDENT_COUNTRY_CODES.includes(value);
+}
+
+/** "Zambia" for ZM; the code itself when unknown. */
+export function countryNameOf(code: string | null | undefined): string {
+  if (!code) return "Nigeria";
+  return isCountryCode(code) ? COUNTRIES[code].name : (worldCountry(code)?.name ?? code);
+}
 
 export function isCountryCode(value: unknown): value is CountryCode {
   return typeof value === "string" && (COUNTRY_CODES as readonly string[]).includes(value);
 }
 
-export function isRegionOf(country: CountryCode, location: string): boolean {
-  return COUNTRIES[country].regions.includes(location);
+export function isRegionOf(country: string, location: string): boolean {
+  const regions = isCountryCode(country) ? COUNTRIES[country].regions : worldCountry(country)?.regions;
+  return regions?.includes(location) ?? false;
 }
 
 export function isLive(country: CountryCode): boolean {

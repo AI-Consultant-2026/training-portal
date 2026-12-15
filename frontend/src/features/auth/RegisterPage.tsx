@@ -133,6 +133,20 @@ const COUNTRY_HERO: Record<string, { badge: string; intro: string }> = {
   },
 };
 
+// The Country list's headings (2026-12-15): the four markets then the other English-speaking
+// African countries under "Africa", then the rest of the world. Groups come from /api/countries.
+const COUNTRY_GROUPS = [
+  { label: "Africa", groups: ["markets", "africa"] },
+  { label: "Rest of the world", groups: ["world"] },
+];
+
+// Every other country on the list (students worldwide, 2026-12-15, owner-approved copy).
+const WORLD_HERO = {
+  badge: "Open to students worldwide",
+  intro:
+    "Practical, job-ready digital skills for graduates and final year students. Learn online from anywhere in the world.",
+};
+
 // Hero photo per country (AI-generated campus scenes under each national flag). Full
 // class strings, not built from parts, so Tailwind can see them. A country without
 // a photo gets the plain green hero.
@@ -159,6 +173,14 @@ const COUNTRY_HERO_IMAGE: Record<string, { desktop: string; mobile: string; alt:
     mobile: "bg-[url('/images/zoom-attendees/south-african-students-flag.jpg')]",
     alt: "South African students and graduates on campus under the South African flag",
   },
+};
+
+// The countries without their own photo (2026-12-15): students from around the world on a
+// campus, no national flag (AI-generated, owner-approved).
+const WORLD_HERO_IMAGE = {
+  desktop: "lg:bg-[url('/images/zoom-attendees/worldwide-students.jpg')] lg:bg-cover lg:bg-[center_30%]",
+  mobile: "bg-[url('/images/zoom-attendees/worldwide-students.jpg')]",
+  alt: "Smiling students and graduates from around the world on a university campus",
 };
 
 // The data protection law named beside the Privacy Policy link (see /privacy section 8).
@@ -240,8 +262,8 @@ export function RegisterPage() {
 
   const countryInfo = countries.find((c) => c.code === country) ?? NIGERIA_FALLBACK;
   const isNigeria = country === "NG";
-  const hero = COUNTRY_HERO[country];
-  const heroImage = COUNTRY_HERO_IMAGE[country];
+  const hero = COUNTRY_HERO[country] ?? (isNigeria ? undefined : WORLD_HERO);
+  const heroImage = COUNTRY_HERO_IMAGE[country] ?? WORLD_HERO_IMAGE;
 
   function changeCountry(code: string) {
     setCountry(code);
@@ -500,11 +522,18 @@ export function RegisterPage() {
               <p className="-mt-2 text-xs text-gray-500">At least 10 characters, including letters and numbers.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Select id="country" label="Country" value={country} onChange={(e) => changeCountry(e.target.value)} required>
-                  {countries.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.name}
-                    </option>
-                  ))}
+                  {COUNTRY_GROUPS.map((group) => {
+                    const inGroup = countries.filter((c) => group.groups.includes(c.group ?? "markets"));
+                    return inGroup.length === 0 ? null : (
+                      <optgroup key={group.label} label={group.label}>
+                        {inGroup.map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </optgroup>
+                    );
+                  })}
                 </Select>
                 <Select
                   id="location"
@@ -606,7 +635,7 @@ export function RegisterPage() {
                 <a href="/privacy" className="text-[#006B40] underline">
                   Privacy Policy
                 </a>{" "}
-                ({PRIVACY_LAW[country] ?? PRIVACY_LAW.NG}).
+                ({PRIVACY_LAW[country] ?? "applicable data protection laws"}).
               </p>
               <p className="text-sm text-gray-600">
                 Already have an account?{" "}

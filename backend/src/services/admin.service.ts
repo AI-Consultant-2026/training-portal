@@ -24,8 +24,7 @@ import * as referralService from "./referral.service";
 import { ApiError } from "../utils/ApiError";
 import { logger } from "../utils/logger";
 import { DEPOSIT_UNLOCKED_DAYS } from "../constants/coursePricing";
-import { isCountryCode } from "../constants/countries";
-import { balanceIn, checkoutCountryFor, depositIn, moneyIn } from "./paystackAccounts";
+import { balanceIn, checkoutCountryFor, depositIn, isCheckoutCountry, moneyIn } from "./paystackAccounts";
 import { getRefundStatus } from "./refund.service";
 
 // A candidate counts as "online" if their last heartbeat was within this window. The
@@ -490,7 +489,7 @@ async function sendDepositConfirmedEmailIfPossible(enrollment: Enrollment): Prom
       order: [["createdAt", "DESC"]],
     });
     const country =
-      paid && isCountryCode(paid.billingCountry) ? paid.billingCountry : checkoutCountryFor(student.country);
+      paid && isCheckoutCountry(paid.billingCountry) ? paid.billingCountry : checkoutCountryFor(student.country);
     const deposit = depositIn(country);
     const balance = balanceIn(country, course.slug);
     if (deposit !== null && balance !== null) {

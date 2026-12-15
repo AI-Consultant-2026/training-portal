@@ -1,7 +1,7 @@
 import { config } from "../../config";
 import { EmailMessage } from "../../utils/email";
 import { wrapHtml } from "../htmlWrapper";
-import { COUNTRIES, CountryCode } from "../../constants/countries";
+import { countryNameOf } from "../../constants/countries";
 
 export function buildLeadNotificationEmail(lead: {
   name: string;
@@ -27,7 +27,7 @@ export function buildLeadNotificationEmail(lead: {
   if (lead.sector) lines.push(`Aiming for: ${lead.sector}`);
   if (lead.interest) lines.push(`Interested in: ${lead.interest}`);
   if (lead.source) lines.push(`Heard about us via: ${lead.source}`);
-  if (lead.country && lead.country !== "NG") lines.push(`Country: ${COUNTRIES[lead.country as CountryCode]?.name ?? lead.country}`);
+  if (lead.country && lead.country !== "NG") lines.push(`Country: ${countryNameOf(lead.country)}`);
 
   return {
     to: config.leadsNotifyEmail,
