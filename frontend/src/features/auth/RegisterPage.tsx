@@ -225,9 +225,10 @@ export function RegisterPage() {
   const [university, setUniversity] = useState(REGISTRATION_STATUSES[0]);
   const [searchParams] = useSearchParams();
   const [countries, setCountries] = useState<CountryInfo[]>([NIGERIA_FALLBACK]);
-  // An explicit choice (?country=GH or a country landing page) wins over the IP guess.
+  // The country starts unselected ("Select country", owner decision 2026-12-15). Only an
+  // explicit choice (?country=GH or a country landing page) pre-selects one; the IP guess no longer does.
   const [chosenCountry] = useState(() => (searchParams.get("country") ?? storedCountry() ?? "").toUpperCase());
-  const [country, setCountry] = useState("NG");
+  const [country, setCountry] = useState("");
   // Pre-selected when arriving from a course's free preview (/register?course=<slug>).
   const [courseInterest, setCourseInterest] = useState(() => {
     const fromLink = searchParams.get("course") ?? "";
@@ -246,11 +247,10 @@ export function RegisterPage() {
   useEffect(() => {
     let cancelled = false;
     fetchCountries()
-      .then(({ detected, countries: list }) => {
+      .then(({ countries: list }) => {
         if (cancelled || list.length === 0) return;
         setCountries(list);
-        const pick = [chosenCountry, detected].find((c) => c && list.some((x) => x.code === c));
-        if (pick) setCountry(pick);
+        if (chosenCountry && list.some((x) => x.code === chosenCountry)) setCountry(chosenCountry);
       })
       .catch(() => {
         // Keep the Nigeria-only form.
@@ -260,7 +260,8 @@ export function RegisterPage() {
     };
   }, [chosenCountry]);
 
-  const countryInfo = countries.find((c) => c.code === country) ?? NIGERIA_FALLBACK;
+  // Undefined until a country is chosen: the hero then shows the worldwide photo and copy.
+  const countryInfo = countries.find((c) => c.code === country);
   const isNigeria = country === "NG";
   const hero = COUNTRY_HERO[country] ?? (isNigeria ? undefined : WORLD_HERO);
   const heroImage = COUNTRY_HERO_IMAGE[country] ?? WORLD_HERO_IMAGE;
@@ -465,7 +466,7 @@ export function RegisterPage() {
                   autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder={countryInfo.phonePlaceholder}
+                  placeholder={countryInfo?.phonePlaceholder ?? "Your phone number"}
                   required
                 />
                 {isNigeria && (
@@ -522,6 +523,9 @@ export function RegisterPage() {
               <p className="-mt-2 text-xs text-gray-500">At least 10 characters, including letters and numbers.</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <Select id="country" label="Country" value={country} onChange={(e) => changeCountry(e.target.value)} required>
+                  <option value="" disabled>
+                    Select Country
+                  </option>
                   {COUNTRY_GROUPS.map((group) => {
                     const inGroup = countries.filter((c) => group.groups.includes(c.group ?? "markets"));
                     return inGroup.length === 0 ? null : (
@@ -537,15 +541,16 @@ export function RegisterPage() {
                 </Select>
                 <Select
                   id="location"
-                  label={isNigeria ? "Select your location" : countryInfo.regionLabel}
+                  label={isNigeria || !countryInfo ? "Select your location" : countryInfo.regionLabel}
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
+                  disabled={!countryInfo}
                   required
                 >
                   <option value="" disabled>
-                    Select {countryInfo.regionLabel}
+                    {countryInfo ? `Select ${countryInfo.regionLabel}` : "Select your country first"}
                   </option>
-                  {countryInfo.regions.map((option) => (
+                  {(countryInfo?.regions ?? []).map((option) => (
                     <option key={option} value={option}>
                       {option}
                     </option>
