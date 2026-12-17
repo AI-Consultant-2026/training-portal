@@ -1,7 +1,103 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "source": "MyJobMag Kenya (myjobmag.co.ke)",
  "jobs": [
+  {
+   "sector": "Banking & Finance",
+   "role": "Platform / DevSecops Engineer (Asst. Senior Manager)",
+   "company": "Diamond Trust Bank (DTB)",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2026-12-30",
+   "requirements": "About the Role: This role plays a key part in the operation and continuous improvement of the Bank's hybrid cloud platform, spanning both private and public cloud environments. The incumbent…",
+   "link": "https://www.myjobmag.co.ke/job/platform-devsecops-engineer-asst-senior-manager-diamond-trust-bank-dtb",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Tupande Soko Avocado Oil Maintenance Senior Supervisor (Fixed-Term)",
+   "company": "One Acre Fund",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2027-03-16",
+   "requirements": "About the Role This role manages the maintenance activities in the Avocado Oil factory, with some manager support, keeping equipment, facilities and assets in good working condition…",
+   "link": "https://www.myjobmag.co.ke/job/tupande-soko-avocado-oil-maintenance-senior-supervisor-fixed-term-one-acre-fund",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Team Leader (Check off Product)",
+   "company": "Platinum Credit Limited",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2026-12-23",
+   "requirements": "Qualifications: Excellent people and performance management skills Excellent communication skills Results-oriented and self-driven 12 months or more experience in field sales or managing…",
+   "link": "https://www.myjobmag.co.ke/job/team-leader-check-off-product-platinum-credit-limited",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Team Leader (Telesales)",
+   "company": "Platinum Credit Limited",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2026-12-23",
+   "requirements": "Qualifications: Results-oriented and self-driven Excellent communication skills Excellent people and performance management skills Report writing and analysis skills 12 months or…",
+   "link": "https://www.myjobmag.co.ke/job/team-leader-telesales-platinum-credit-limited",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Investor Services Operations Team Leader",
+   "company": "Standard Bank Group",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2027-01-16",
+   "requirements": "Job Description To lead and oversee securities settlement operations, ensuring accurate, timely and efficient execution of investment transactions while maintaining robust operational controls…",
+   "link": "https://www.myjobmag.co.ke/job/investor-services-operations-team-leader-standard-bank-group",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Project Officer",
+   "company": "Sote Hub",
+   "location": "Mombasa",
+   "county": "Mombasa",
+   "posted": "2026-12-17",
+   "deadline": "2027-01-05",
+   "requirements": "Minimum qualifications and experience: The candidate must be an Ethiopian national, with the following qualifications and experience: Bachelor's degree in Project Management…",
+   "link": "https://www.myjobmag.co.ke/job/project-officer-sote-hub",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Buying Agents",
+   "company": "Sote Hub",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2027-01-05",
+   "requirements": "Minimum qualifications and experience: Diploma or Bachelor's degree in Agriculture, Agribusiness, Procurement, Supply Chain Management or a related field. At least 2 years'…",
+   "link": "https://www.myjobmag.co.ke/job/buying-agents-sote-hub",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Technical Support Agent (Tier 2)",
+   "company": "Influx",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-17",
+   "deadline": "2027-01-16",
+   "requirements": "About the role: We are seeking a dedicated and experienced Technical Support Agent to join our team. In this role, you will play a vital part in providing advanced technical support…",
+   "link": "https://www.myjobmag.co.ke/job/technical-support-agent-tier-2-influx-2",
+   "course": null
+  },
   {
    "sector": "Energy, Oil & Gas",
    "role": "Auto Electrical Technician-Turkana",
@@ -48,6 +144,42 @@
    "deadline": "2027-01-15",
    "requirements": "ELIGIBILITY CRITERIA: Applicants should: Have sat the Kenya Junior School Education Assessment (KJSEA) in 2026. Have attained at least 55 points in their 2026 KJSEA. Come from a needy…",
    "link": "https://www.myjobmag.co.ke/job/2027-scholarship-programme-galana-energies",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Tupande Zone Supervisor - Kabenes Zone",
+   "company": "One Acre Fund",
+   "location": "Uasin Gishu",
+   "county": "Uasin Gishu",
+   "posted": "2026-12-16",
+   "deadline": "2027-03-15",
+   "requirements": "About the Role As a Zone Supervisor, you will be responsible for the overall performance of your assigned zone across all Tupande products, services and operational locations. You will lead…",
+   "link": "https://www.myjobmag.co.ke/job/tupande-zone-supervisor-kabenes-zone-one-acre-fund",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Business Risk and Control Manager - Commercial & Credit",
+   "company": "Equity Bank Kenya",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-16",
+   "deadline": "2026-12-30",
+   "requirements": "The Role Purpose The Group Business and Functions Risk and Controls Management Specialist is responsible for developing and implementing a risk management strategy that aligns with business…",
+   "link": "https://www.myjobmag.co.ke/job/business-risk-and-control-manager-commercial-and-credit-equity-bank-kenya",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "General Manager, Business CFCC Risk Assessments & Governance",
+   "company": "Equity Bank Kenya",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2026-12-16",
+   "deadline": "2026-12-30",
+   "requirements": "THE ROLE PURPOSE The role shall support the Group Director, Business CFCC, to manage the execution of key CFCC risk assessments and governance to ensure all subsidiaries operate in accordance…",
+   "link": "https://www.myjobmag.co.ke/job/general-manager-business-cfcc-risk-assessments-and-governance-equity-bank-kenya",
    "course": null
   },
   {
@@ -471,18 +603,6 @@
    "course": null
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Corporate Pensions Operations Assistant (Fixed-Term Contract)",
-   "company": "Britam",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-15",
-   "deadline": "2027-01-14",
-   "requirements": "Job Purpose: To support the efficient administration of pension operations by updating, reconciling and posting pension contributions, managing suspense items and refunds, onboarding SME…",
-   "link": "https://www.myjobmag.co.ke/job/corporate-pensions-operations-assistant-fixed-term-contract-britam",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Remote Customer Support Agent– Voice",
    "company": "Influx",
@@ -639,90 +759,6 @@
    "course": "Cyber Security Fundamentals"
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Assistant Project Manager – Quantity Surveying",
-   "company": "Sidian Bank",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-24",
-   "requirements": "JOB PURPOSE To provide independent quantity surveying, cost and commercial assessment across the Bank’s contractor and project portfolio. The role tests the reasonableness of project costs…",
-   "link": "https://www.myjobmag.co.ke/job/assistant-project-manager-quantity-surveying-sidian-bank",
-   "course": "GIS & Drone Mapping"
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Senior Relationship Manager – Oil & Gas Sector",
-   "company": "Sidian Bank",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-24",
-   "requirements": "THE ROLE We are seeking a seasoned corporate banker to lead our oil and gas sector coverage, owning sensitive anchor relationships across the value chain and driving sector-based growth with…",
-   "link": "https://www.myjobmag.co.ke/job/senior-relationship-manager-oil-and-gas-sector-sidian-bank",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Assistant Project Manager – Civil Engineering",
-   "company": "Sidian Bank",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-24",
-   "requirements": "JOB PURPOSE To undertake regional technical monitoring and assessment of construction, civil engineering and infrastructure projects linked to the Bank’s contractor and project-related…",
-   "link": "https://www.myjobmag.co.ke/job/assistant-project-manager-civil-engineering-sidian-bank",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Relationship Manager – Asset Finance",
-   "company": "Sidian Bank",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-24",
-   "requirements": "THE ROLE We are seeking a dynamic asset finance professional to own and grow our asset finance proposition, combining product ownership with hands-on business development through dealers, OEMs…",
-   "link": "https://www.myjobmag.co.ke/job/relationship-manager-asset-finance-sidian-bank",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Team Leader (Asset Finance)-Kisii",
-   "company": "Platinum Credit Limited",
-   "location": "Kisii",
-   "county": "Kisii",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-20",
-   "requirements": "Requirements Diploma in sales, marketing or related field from a recognized institution. Three (3) years of working experience in sales in the micro lending sector. New opportunities…",
-   "link": "https://www.myjobmag.co.ke/job/team-leader-asset-finance-kisii-platinum-credit-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Team Leader (Asset Finance)-Machakos",
-   "company": "Platinum Credit Limited",
-   "location": "Machakos",
-   "county": "Machakos",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-20",
-   "requirements": "Requirements Diploma in sales, marketing or related field from a recognized institution. Three (3) years of working experience in sales in the micro lending sector. New opportunities…",
-   "link": "https://www.myjobmag.co.ke/job/team-leader-asset-finance-machakos-platinum-credit-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Team Leader (Asset Finance)-Meru",
-   "company": "Platinum Credit Limited",
-   "location": "Meru",
-   "county": "Meru",
-   "posted": "2026-12-14",
-   "deadline": "2026-12-20",
-   "requirements": "Requirements Diploma in sales, marketing or related field from a recognized institution. Three (3) years of working experience in sales in the micro lending sector. New opportunities…",
-   "link": "https://www.myjobmag.co.ke/job/team-leader-asset-finance-meru-platinum-credit-limited",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Systems Engineer (Channel) - Kenya",
    "company": "Fortinet",
@@ -825,7 +861,7 @@
    "location": "Kenya (various)",
    "county": "Various",
    "posted": "2026-12-10",
-   "deadline": "2026-12-16",
+   "deadline": null,
    "requirements": "Responsibilities Health and Safety Uphold the company code of conduct, policies and procedures, ensuring integrity and accountability in every aspect of your work. All employees have a…",
    "link": "https://www.myjobmag.co.ke/job/manager-category-and-business-partnering-safaricom-kenya",
    "course": null
@@ -912,42 +948,6 @@
    "deadline": "2027-01-09",
    "requirements": "Role Overview You will transcribe 2-speaker, channel-separated audio recordings in Kamba. Each file has two clearly separated speakers. Your job is to produce a clean, accurate, sequentially…",
    "link": "https://www.myjobmag.co.ke/job/freelance-transcriptionist-kamba-kenya-perle",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Freelance Transcriptionist - Kalenjin (Kenya)",
-   "company": "Perle",
-   "location": "Kenya (various)",
-   "county": "Various",
-   "posted": "2026-12-10",
-   "deadline": "2027-01-09",
-   "requirements": "Role Overview You will transcribe 2-speaker, channel-separated audio recordings in Kalenjin. Each file has two clearly separated speakers. Your job is to produce a clean, accurate…",
-   "link": "https://www.myjobmag.co.ke/job/freelance-transcriptionist-kalenjin-kenya-perle",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Freelance Transcriptionist - Dholuo (Kenya)",
-   "company": "Perle",
-   "location": "Kenya (various)",
-   "county": "Various",
-   "posted": "2026-12-10",
-   "deadline": "2027-01-09",
-   "requirements": "Role Overview You will transcribe 2-speaker, channel-separated audio recordings in Dholuo. Each file has two clearly separated speakers. Your job is to produce a clean, accurate, sequentially…",
-   "link": "https://www.myjobmag.co.ke/job/freelance-transcriptionist-dholuo-kenya-perle",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Expert Audio Transcriber, Swahili",
-   "company": "Perle",
-   "location": "Kenya (various)",
-   "county": "Various",
-   "posted": "2026-12-10",
-   "deadline": "2027-01-09",
-   "requirements": "THE ROLE We are hiring expert Swahili transcribers to convert audio recordings of native speakers into precise, conventionally formatted written transcripts. The work powers speech…",
-   "link": "https://www.myjobmag.co.ke/job/expert-audio-transcriber-swahili-perle",
    "course": null
   },
   {
