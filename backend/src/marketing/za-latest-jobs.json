@@ -1,7 +1,31 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "source": "MyJobMag South Africa (myjobmag.co.za)",
  "jobs": [
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Finance Clerk - Fixed - Term Contract",
+   "company": "Impact",
+   "location": "Johannesburg",
+   "province": "Gauteng",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Monthly salary R10 000 per Month ACTION: Manage Expenses / Financial Governance / Manage Financial Records and Transactions / Increase Profitability DELIVERABLES Ensure…",
+   "link": "https://www.myjobmag.co.za/job/finance-clerk-fixed-term-contract-impact",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Talent Administration Support",
+   "company": "Huntswood",
+   "location": "Durban",
+   "province": "KwaZulu-Natal",
+   "posted": "2026-12-18",
+   "deadline": "2027-01-17",
+   "requirements": "Role Overview We are looking for an organised, energetic and detail-oriented individual to join our Talent team in an administrative support capacity. This is an entry-level opportunity for…",
+   "link": "https://www.myjobmag.co.za/job/talent-administration-support-huntswood",
+   "course": null
+  },
   {
    "sector": "Banking & Finance",
    "role": "Independent Financial Services Sales Agent: Pietermaritzburg",
@@ -699,18 +723,6 @@
    "course": null
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Senior Manager: Special and MI Reporting",
-   "company": "Auditor-General of South Africa",
-   "location": "Pretoria",
-   "province": "Gauteng",
-   "posted": "2026-12-17",
-   "deadline": "2027-01-09",
-   "requirements": "Strategic Function Contribute to the development of the BU BSC initiatives and manage the output of the centre to ensure implementation of the BU balance scorecard (BSC) initiatives…",
-   "link": "https://www.myjobmag.co.za/job/senior-manager-special-and-mi-reporting-auditor-general-of-south-africa",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Senior Cloud Infrastructure Engineer- CPT",
    "company": "Optimal Growth Technologies",
@@ -918,10 +930,10 @@
    "sector": "ICT & Telecoms",
    "role": "Cashier",
    "company": "Incredible Connection",
-   "location": "Vanderbijlpark",
-   "province": "Gauteng",
+   "location": "South Africa (various)",
+   "province": "Various",
    "posted": "2026-12-17",
-   "deadline": "2026-12-18",
+   "deadline": null,
    "requirements": "About the Role We are seeking an attentive, customer-centric, and detail-oriented Cashier to join our retail team. As the primary point of contact at our till points, you will be responsible…",
    "link": "https://www.myjobmag.co.za/job/cashier-incredible-connection-1",
    "course": null
@@ -930,24 +942,12 @@
    "sector": "ICT & Telecoms",
    "role": "Salesperson- Randburg",
    "company": "Incredible Connection",
-   "location": "Randburg",
-   "province": "Gauteng",
+   "location": "South Africa (various)",
+   "province": "Various",
    "posted": "2026-12-17",
-   "deadline": "2026-12-18",
+   "deadline": null,
    "requirements": "Job Description Introduction We are looking for a dynamic and result driven Salesperson to join our team. The ideal candidate will be responsible for selling products to customers and…",
    "link": "https://www.myjobmag.co.za/job/salesperson-randburg-incredible-connection-2",
-   "course": "Digital Marketing"
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Salesperson- Brits",
-   "company": "Incredible Connection",
-   "location": "North West",
-   "province": "North West",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-18",
-   "requirements": "Job Description Introduction We are looking for a dynamic and result driven Salesperson to join our team. The ideal candidate will be responsible for selling products to customers and…",
-   "link": "https://www.myjobmag.co.za/job/salesperson-brits-incredible-connection-1",
    "course": "Digital Marketing"
   },
   {
