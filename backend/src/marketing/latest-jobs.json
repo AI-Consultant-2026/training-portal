@@ -1,7 +1,55 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "HR & Asset Services Manager",
+   "company": "Amaranta Oil & Gas",
+   "location": "Warri",
+   "state": "Delta",
+   "posted": "2026-12-19",
+   "deadline": "2026-12-24",
+   "requirements": "What we're looking for: We are seeking an experienced HR and administration professional to lead workforce management and operational support services for our upstream oil and gas…",
+   "link": "https://www.myjobmag.com/job/hr-and-asset-services-manager-amaranta-oil-gas",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Cost Engineer",
+   "company": "Newcross Petroleum Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Job Purpose The Cost Engineer is responsible for providing comprehensive costing, cost engineering and control support across all phases of capital and operational projects from concept to…",
+   "link": "https://www.myjobmag.com/job/cost-engineer-newcross-petroleum-limited",
+   "course": "HSE Fundamentals"
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Planning Officer",
+   "company": "Newcross Petroleum Limited",
+   "location": "Benin, Port Harcourt",
+   "state": "Edo",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Job Purpose: The Planning Officer functions at the asset/operational level. Working with the Group Technical Planning lead, the role coordinates the Asset-Level Integrated Activity Plan (IAP)…",
+   "link": "https://www.myjobmag.com/job/planning-officer-newcross-petroleum-limited",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Lead Geologist",
+   "company": "Newcross Petroleum Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Job Purpose Lead Operations Geologist / Exploration Geologist responsible for providing geological leadership for exploration, appraisal, and development activities. The role ensures accurate…",
+   "link": "https://www.myjobmag.com/job/lead-geologist-newcross-petroleum-limited",
+   "course": "GIS & Drone Mapping"
+  },
   {
    "sector": "Oil, Gas & Energy",
    "role": "Oracle Report Developer",
@@ -24,6 +72,30 @@
    "deadline": "2027-01-18",
    "requirements": "Job Summary To provide effective Human Resources and administrative support for the smooth running of the company's gold mining operations. The HR & Admin Officer will be…",
    "link": "https://www.myjobmag.com/job/hr-admin-officer-japaul-gold-and-ventures-plc",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "RBNE 2027 Solar Engineer Training Programme",
+   "company": "RBNE Solar Energy Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-10",
+   "requirements": "Applications are now open for the RBNE 2027 Solar Engineer Training Programme in Lagos. If you are an engineering graduate ready to move from theory to real-world renewable energy…",
+   "link": "https://www.myjobmag.com/job/rbne-2027-solar-engineer-training-programme-rbne-solar-energy-limited",
+   "course": "HSE Fundamentals"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Lead Board Admin & Company Secretary",
+   "company": "Wema Bank Plc",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-19",
+   "deadline": "2026-12-25",
+   "requirements": "The Company Secretariat Department is responsible for the oversight of corporate governance framework, regulatory compliance obligations, and the administration of Board affairs within the Bank. The…",
+   "link": "https://www.myjobmag.com/job/lead-board-admin-and-company-secretary-wema-bank-plc",
    "course": null
   },
   {
@@ -61,6 +133,30 @@
    "requirements": "Job Summary As the Head of Engineering, you will lead the technical vision and execution for our SplitXchange platform, overseeing a lean team of two developers (web and mobile) to deliver…",
    "link": "https://www.myjobmag.com/job/engineering-lead-vfd-group",
    "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Account Executive - Portfolio",
+   "company": "CISCO",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Your Impact Orchestrate cross-functional account strategies alongside systems engineers and architecture specialists to drive sustainable cross-portfolio revenue growth across Major and…",
+   "link": "https://www.myjobmag.com/job/account-executive-portfolio-cisco",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Product Marketing Specialist",
+   "company": "SeamlessHR Limited",
+   "location": "Nigeria (various)",
+   "state": "Various",
+   "posted": "2026-12-19",
+   "deadline": "2027-01-18",
+   "requirements": "Seamless Technologies provides HR and payroll software to businesses across Africa. Our products include HRMS, payroll, time and attendance, performance management, Seamless Frontline for…",
+   "link": "https://www.myjobmag.com/job/product-marketing-specialist-seamlesshr-limited",
+   "course": "Digital Marketing"
   },
   {
    "sector": "ICT & Telecoms",
@@ -1312,54 +1408,6 @@
   },
   {
    "sector": "Oil, Gas & Energy",
-   "role": "Mechanic",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-16",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/mechanic-blue-phoenix-deepwater-limited-2",
-   "course": null
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Hydraulic Engineer I",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-16",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/hydraulic-engineer-i-blue-phoenix-deepwater-limited",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Hydraulic Engineer II",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-16",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/hydraulic-engineer-ii-blue-phoenix-deepwater-limited",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Welder",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-16",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/welder-blue-phoenix-deepwater-limited-2",
-   "course": null
-  },
-  {
-   "sector": "Oil, Gas & Energy",
    "role": "Sales Representative",
    "company": "PowerChina JEPCC",
    "location": "Lagos, Anambra, Abuja, Abia, Adamawa, Akwa Ibom, Bauchi, Bay",
@@ -1971,18 +2019,6 @@
    "course": null
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Kitchen Assistant",
-   "company": "TeamAce Limited",
-   "location": "Surulere",
-   "state": "Lagos",
-   "posted": "2026-12-15",
-   "deadline": "2027-01-15",
-   "requirements": "Job Summary The Kitchen Assistant will support the kitchen team in food preparation, maintaining cleanliness, organising kitchen supplies, and ensuring smooth daily kitchen operations.…",
-   "link": "https://www.myjobmag.com/job/kitchen-assistant-teamace-limited-2",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Digital Growth and Creative Marketing Specialist",
    "company": "Hoppr Technologies Ltd",
@@ -2113,30 +2149,6 @@
    "requirements": "Key Responsibilities Manage card issuance, activation, blocking, replacement, renewal, and closure. Monitor ATM, POS, and e-commerce transactions, including declines, reversals, and failed…",
    "link": "https://www.myjobmag.com/job/junior-executive-card-services-irecharge-tech-innovations-1",
    "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Project Engineer - Electrical",
-   "company": "M-P Infrastructure Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-15",
-   "deadline": "2026-12-21",
-   "requirements": "MP Infrastructure Limited is seeking a qualified Electrical Engineer to oversee electrical installations, subcontractor coordination, testing and commissioning. Requirements…",
-   "link": "https://www.myjobmag.com/job/project-engineer-electrical-m-p-infrastructure-limited",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "QA/QC Engineer",
-   "company": "M-P Infrastructure Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-15",
-   "deadline": "2026-12-21",
-   "requirements": "M-P Infrastructure Limited is seeking a detail-oriented QA/QC Engineer to oversee quality assurance and control processes across construction activities. Requirements: Bachelor\\'s…",
-   "link": "https://www.myjobmag.com/job/qa-qc-engineer-m-p-infrastructure-limited",
-   "course": "HSE Fundamentals"
   },
   {
    "sector": "Oil, Gas & Energy",
@@ -2581,18 +2593,6 @@
    "requirements": "Description As the Operations and Maintenance Engineer, you will oversee the operations and maintenance of the company’s projects including Mini-Grids, Commercial & Industrial etc.…",
    "link": "https://www.myjobmag.com/job/operations-and-maintenance-engineer-havenhill-synergy-limited",
    "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Manager, Government Relations",
-   "company": "Havenhill Synergy Limited",
-   "location": "Abuja",
-   "state": "Abuja",
-   "posted": "2026-12-01",
-   "deadline": "2026-12-31",
-   "requirements": "Role Summary This will serve as Havenhill’s primary interface with local, state and federal government authorities, regulatory bodies, and relevant parastatals. The role holder will…",
-   "link": "https://www.myjobmag.com/job/manager-government-relations-havenhill-synergy-limited",
-   "course": null
   }
  ]
 }
