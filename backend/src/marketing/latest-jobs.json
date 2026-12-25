@@ -1,7 +1,127 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Corporate Finance Digitalization Analyst",
+   "company": "Tetra Maritime",
+   "location": "Apapa",
+   "state": "Lagos",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "About the role We are seeking a highly analytical, tech-savvy, and proactive Corporate Finance Digitalisation Analyst to join our Corporate Finance team. The successful candidate will play a…",
+   "link": "https://www.myjobmag.com/job/corporate-finance-digitalization-analyst-tetra-maritime",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Junior Legal & Compliance Officer",
+   "company": "Tetra Maritime",
+   "location": "Apapa",
+   "state": "Lagos",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "We are seeking a highly organised and detail oriented Junior Compliance professionals with experience in some or all of the following…",
+   "link": "https://www.myjobmag.com/job/junior-legal-and-compliance-officer-tetra-maritime",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Client Relations Associate",
+   "company": "Tetra Maritime",
+   "location": "Abuja",
+   "state": "Abuja",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "Purpose of the Role The Client Relations Associate is an early-career role supporting Nivaro's client and stakeholder engagement. The role holder will act as a day-to-day point of…",
+   "link": "https://www.myjobmag.com/job/client-relations-associate-tetra-maritime",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Compliance Analyst",
+   "company": "Tetra Maritime",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "Purpose of the Role The Compliance Analyst is an early-career role supporting Nivaro's regulatory and compliance operations. The role holder will maintain close day-to-day…",
+   "link": "https://www.myjobmag.com/job/compliance-analyst-tetra-maritime",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Business Development Manager - Higher Education (Maritime)",
+   "company": "Tetra Maritime",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "Job Purpose The Business Development Manager is responsible for growing SeaLearn’s education and training business by securing new customers, increasing fee-paying enrolments, developing…",
+   "link": "https://www.myjobmag.com/job/business-development-manager-higher-education-maritime-tetra-maritime",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "Renaissance Africa Energy Company Limited 2027 Internship Programme",
+   "company": "Renaissance Africa Energy Company Limited",
+   "location": "Port Harcourt",
+   "state": "Rivers",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-17",
+   "requirements": "Renaissance Africa Energy Company Limited, (“Renaissance”) is a leading integrated energy company committed to advancing energy security and industrialisation across Nigeria and the…",
+   "link": "https://www.myjobmag.com/job/renaissance-africa-energy-company-limited-2027-internship-programme-renaissance-africa-energy-company-limited",
+   "course": null
+  },
+  {
+   "sector": "Oil, Gas & Energy",
+   "role": "People & Culture Officer",
+   "company": "RBNE Solar Energy Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "We are hiring for a People & Culture Officer at RBNE Solar to build our team, support our people, and keep HR practices fair, structured, and compliant as we scale. This is a full-time…",
+   "link": "https://www.myjobmag.com/job/people-and-culture-officer-rbne-solar-energy-limited",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Completions Field Specialist",
+   "company": "SLB",
+   "location": "Rivers",
+   "state": "Rivers",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "The Completions Field Specialist is responsible for the preparation and optimization of Completion designs. Responsibilities: Drive and follow up on Completion equipment preparations…",
+   "link": "https://www.myjobmag.com/job/completions-field-specialist-slb",
+   "course": "HSE Fundamentals"
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Completions Job Delivery Lead",
+   "company": "SLB",
+   "location": "Port Harcourt",
+   "state": "Rivers",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "Is responsible for directing the field employee in safe, reliable, and efficient product and service delivery. The Job Delivery Lead is also responsible for driving customer satisfaction and…",
+   "link": "https://www.myjobmag.com/job/completions-job-delivery-lead-slb",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Cloud Infrastructure Engineer (Technical Support Engineer) Assistant",
+   "company": "FocusPlate Studios",
+   "location": "Nigeria (various)",
+   "state": "Various",
+   "posted": "2026-12-25",
+   "deadline": "2027-01-24",
+   "requirements": "We are looking for a highly skilled, proactive, and resourceful Cloud Infrastructure Engineer Assistant with a strong background in Linux systems administration, networking, Kubernetes, cloud…",
+   "link": "https://www.myjobmag.com/job/cloud-infrastructure-engineer-technical-support-engineer-assistant-focusplate-studios",
+   "course": "Cyber Security Fundamentals"
+  },
   {
    "sector": "Oil, Gas & Energy",
    "role": "Mechanical Engineer (Rotating)",
@@ -1662,10 +1782,10 @@
    "sector": "Oil, Gas & Energy",
    "role": "HR & Asset Services Manager",
    "company": "Amaranta Oil & Gas",
-   "location": "Warri",
-   "state": "Delta",
+   "location": "Nigeria (various)",
+   "state": "Various",
    "posted": "2026-12-19",
-   "deadline": "2026-12-24",
+   "deadline": null,
    "requirements": "What we're looking for: We are seeking an experienced HR and administration professional to lead workforce management and operational support services for our upstream oil and gas…",
    "link": "https://www.myjobmag.com/job/hr-and-asset-services-manager-amaranta-oil-gas",
    "course": null
@@ -1779,30 +1899,6 @@
    "course": "HSE Fundamentals"
   },
   {
-   "sector": "ICT & Telecoms",
-   "role": "Coordinator - Scrum Master",
-   "company": "MTN Nigeria",
-   "location": "Ikoyi",
-   "state": "Lagos",
-   "posted": "2026-12-19",
-   "deadline": "2026-12-30",
-   "requirements": "Reports To: Manager - Agile Delivery Division: Information Technology Mission: To provide comprehensive assistance in business change requests initiation, planning, execution, control…",
-   "link": "https://www.myjobmag.com/job/coordinator-scrum-master-mtn-2",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Sales Operations Assistant",
-   "company": "Maxitech Global Investment Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-19",
-   "deadline": "2027-01-18",
-   "requirements": "About the Role Maxitech Global Investment Limited is seeking a reliable, proactive and organised Sales Operations Assistant to support its sales and order fulfilment activities. The successful…",
-   "link": "https://www.myjobmag.com/job/sales-operations-assistant-maxitech-global-investment-limited",
-   "course": "Digital Marketing"
-  },
-  {
    "sector": "Oil, Gas & Energy",
    "role": "Mechanical Engineer - Grade 1 (Expat)",
    "company": "BGI Energy Services Limited",
@@ -1825,18 +1921,6 @@
    "requirements": "Work Schedule: Monday–Friday Salary: Negotiable We are seeking a Nigerian who is fluent in Mandarin Chinese and English and has knowledge of construction or engineering to facilitate…",
    "link": "https://www.myjobmag.com/job/chinese-mandarin-translator-interpreter-power-ark-infrastructure-ltd",
    "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Graphic Design Intern",
-   "company": "Elonatech Nigeria Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-18",
-   "deadline": "2026-12-24",
-   "requirements": "About the role Elonatech Nigeria Limited is looking for a creative, detail-oriented Graphic Design Intern to help bring the company’s brand, campaigns and ideas to life through engaging…",
-   "link": "https://www.myjobmag.com/job/graphic-design-intern-elonatech-nigeria-limited",
-   "course": "Digital Marketing"
   },
   {
    "sector": "Oil, Gas & Energy",
@@ -1945,78 +2029,6 @@
    "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
    "link": "https://www.myjobmag.com/job/derrickman-blue-phoenix-deepwater-limited-2",
    "course": null
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Senior Subsea Engineer",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/senior-subsea-engineer-blue-phoenix-deepwater-limited-2",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Subsea Engineer",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/subsea-engineer-blue-phoenix-deepwater-limited-2",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Subsea Engineer II",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/subsea-engineer-ii-blue-phoenix-deepwater-limited",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Assistant Subsea Engineer",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/assistant-subsea-engineer-blue-phoenix-deepwater-limited-2",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Subsea MUX Engineer",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Location: Offshore…",
-   "link": "https://www.myjobmag.com/job/subsea-mux-engineer-blue-phoenix-deepwater-limited-2",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Assistant Subsea Engineer II",
-   "company": "Blue Phoenix Deepwater Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-17",
-   "deadline": "2026-12-30",
-   "requirements": "Blue Phoenix Deepwater Limited, in partnership with Stena Drilling, is recruiting qualified professionals for a long-term deepwater offshore drilling project in Nigeria. Position: Location…",
-   "link": "https://www.myjobmag.com/job/assistant-subsea-engineer-ii-blue-phoenix-deepwater-limited",
-   "course": "HSE Fundamentals"
   },
   {
    "sector": "Oil, Gas & Energy",
@@ -2557,18 +2569,6 @@
    "requirements": "Job Summary The Team Lead, Lighting Systems, UPS & Battery Bank Maintenance is responsible for leading the maintenance and reliable operation of lighting systems, UPS units, and battery…",
    "link": "https://www.myjobmag.com/job/team-lead-lighting-system-ups-and-battery-bank-maintenance-egbin-power-plc",
    "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Team Lead - Protection, Control & Metering",
-   "company": "Egbin Power Plc",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-01",
-   "deadline": "2026-12-31",
-   "requirements": "Job Summary The Team Lead (Protection, Control & Metering) is responsible for ensuring the reliability, availability, and optimal performance of the plant's protection, control, and…",
-   "link": "https://www.myjobmag.com/job/team-lead-protection-control-and-metering-egbin-power-plc",
-   "course": null
   }
  ]
 }
