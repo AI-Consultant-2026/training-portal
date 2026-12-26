@@ -1,4 +1,4 @@
-import { runDueScheduledCampaigns } from "../services/emailCampaign.service";
+import { resumeInterruptedCampaigns, runDueScheduledCampaigns } from "../services/emailCampaign.service";
 import { logger } from "../utils/logger";
 
 // Starts scheduled email campaigns when their time comes (2026-11-11). Runs in-process, like
@@ -11,7 +11,8 @@ export function startEmailCampaignScheduleJob(): void {
   setInterval(() => {
     if (running) return;
     running = true;
-    runDueScheduledCampaigns()
+    resumeInterruptedCampaigns()
+      .then(() => runDueScheduledCampaigns())
       .then(({ started, failed }) => {
         if (started + failed > 0) logger.info(`Campaign scheduler: ${started} started, ${failed} failed`);
       })

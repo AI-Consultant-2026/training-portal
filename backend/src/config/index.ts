@@ -33,6 +33,9 @@ export const config = {
     smtpUser: process.env.SMTP_USER ?? "",
     smtpPass: process.env.SMTP_PASS ?? "",
     fromAddress: process.env.EMAIL_FROM_ADDRESS ?? "no-reply@trainingportal.local",
+    // Gap between campaign emails, across all campaigns: 45 seconds = at most 80 an hour.
+    campaignIntervalMs:
+      process.env.NODE_ENV === "test" ? 0 : (Number(process.env.SEND_INTERVAL_SECONDS) || 45) * 1000,
   },
   leadsNotifyEmail: process.env.LEADS_NOTIFY_EMAIL ?? "hello@paleontraining.com",
   // Where corporate training enquiries (the AI Workflow Productivity pages) are sent.

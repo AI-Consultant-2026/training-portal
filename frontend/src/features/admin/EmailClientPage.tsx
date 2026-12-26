@@ -1229,7 +1229,8 @@ function SendStep({
             />
           </div>
           <p className="mt-2 text-xs text-gray-500">
-            This keeps running even if you refresh the page or navigate away — come back to this campaign from
+            Emails go out one at a time, about 45 seconds apart (80 an hour), so the mail server doesn&apos;t block
+            us. This keeps running even if you refresh the page or navigate away — come back to this campaign from
             Campaign history to check on it.
           </p>
         </div>

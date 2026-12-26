@@ -4,7 +4,7 @@ import { config } from "./config";
 import { startEmailCampaignScheduleJob } from "./jobs/emailCampaignSchedule.job";
 import { startLeadNurtureJobs } from "./jobs/leadNurture.job";
 import { sequelize } from "./models";
-import { resumeInterruptedCampaigns } from "./services/emailCampaign.service";
+import { resumeInterruptedCampaigns, stopSending } from "./services/emailCampaign.service";
 import { logger } from "./utils/logger";
 
 const app = createApp();
@@ -30,6 +30,7 @@ async function start() {
 
   function shutdown(signal: string) {
     logger.info(`Received ${signal}, shutting down gracefully`);
+    stopSending();
     server.close(() => {
       process.exit(0);
     });

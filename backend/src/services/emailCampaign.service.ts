@@ -3,10 +3,12 @@ import { Op } from "sequelize";
 import { escapeHtml } from "../emails/htmlWrapper";
 import { CampaignFromAddress } from "../models/emailCampaign.model";
 import { RecipientStatus } from "../models/emailCampaignRecipient.model";
-import { EmailCampaign, EmailCampaignAttachment, EmailCampaignRecipient, User } from "../models";
+import { config } from "../config";
+import { EmailCampaign, EmailCampaignAttachment, EmailCampaignRecipient, sequelize, User } from "../models";
 import { ApiError } from "../utils/ApiError";
 import { emailAdapter, EmailMessage } from "../utils/email";
 import { logger } from "../utils/logger";
+import { createPacer } from "../utils/sendPacer";
 import { emailUnsubscribeUrl, findSuppressedEmails } from "./emailUnsubscribe.service";
 import { htmlToPlainText, inlineEmailStyles, looksLikeHtml, sanitizeCampaignHtml } from "../utils/email/campaignBodyHtml";
 
@@ -23,7 +25,7 @@ const MAX_ROWS = 2000;
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const SEND_CONCURRENCY = 4;
+const waitForSendSlot = createPacer(config.email.campaignIntervalMs);
 
 // Attachments (2026-10-18). Kept well under the ~25MB message limit of most mail servers once
 // base64-encoded (which adds a third), so a campaign with several files still gets delivered.
@@ -585,25 +587,28 @@ export async function confirmSend(campaignId: string): Promise<void> {
   // Atomic guard against double-clicking "Confirm & Send" or a duplicate submission from
   // a page refresh: only the request that actually flips draft -> sending wins; any
   // other concurrent/duplicate request sees affectedCount 0 and is rejected outright.
-  const [affectedCount] = await EmailCampaign.update(
-    { status: "sending", scheduledAt: null },
-    { where: { id: campaignId, status: "draft" } },
-  );
-  if (affectedCount === 0) {
-    throw ApiError.conflict("This campaign has already been sent or is currently sending.");
-  }
-
-  // Selected duplicate rows are being sent because the admin explicitly opted in
-  // (see setRecipientSelected) -- promote them to "queued" alongside ordinary valid rows.
-  await EmailCampaignRecipient.update(
-    { status: "queued" },
-    { where: { campaignId, isSelected: true, status: { [Op.in]: ["pending", "duplicate"] } } },
-  );
-  // Valid rows the admin explicitly deselected are "skipped", not silently left "pending".
-  await EmailCampaignRecipient.update(
-    { status: "skipped" },
-    { where: { campaignId, isSelected: false, status: "pending" } },
-  );
+  // One transaction, so the scheduler can never see a "sending" campaign with nothing
+  // queued yet and mark it completed.
+  await sequelize.transaction(async (transaction) => {
+    const [affectedCount] = await EmailCampaign.update(
+      { status: "sending", scheduledAt: null },
+      { where: { id: campaignId, status: "draft" }, transaction },
+    );
+    if (affectedCount === 0) {
+      throw ApiError.conflict("This campaign has already been sent or is currently sending.");
+    }
+    // Selected duplicate rows are being sent because the admin explicitly opted in
+    // (see setRecipientSelected) -- promote them to "queued" alongside ordinary valid rows.
+    await EmailCampaignRecipient.update(
+      { status: "queued" },
+      { where: { campaignId, isSelected: true, status: { [Op.in]: ["pending", "duplicate"] } }, transaction },
+    );
+    // Valid rows the admin explicitly deselected are "skipped", not silently left "pending".
+    await EmailCampaignRecipient.update(
+      { status: "skipped" },
+      { where: { campaignId, isSelected: false, status: "pending" }, transaction },
+    );
+  });
 
   processCampaignSend(campaignId).catch((err) => {
     logger.error(`Campaign ${campaignId} processing crashed`, err);
@@ -645,6 +650,7 @@ export async function unscheduleCampaign(campaignId: string) {
 }
 
 export async function runDueScheduledCampaigns(now: Date = new Date()): Promise<{ started: number; failed: number }> {
+  if (stopping) return { started: 0, failed: 0 };
   const due = await EmailCampaign.findAll({
     where: { status: "draft", scheduledAt: { [Op.lte]: now } },
     order: [["scheduledAt", "ASC"]],
@@ -670,72 +676,110 @@ export async function runDueScheduledCampaigns(now: Date = new Date()): Promise<
   return { started, failed };
 }
 
+// Campaigns this process is currently working through.
+const activeCampaigns = new Set<string>();
+let stopping = false;
+
+// On shutdown, finish the email in hand but start no more; the replacement process
+// carries on with whatever is still queued.
+export function stopSending(): void {
+  stopping = true;
+}
+
+// An email still marked "sending" after this long belongs to a process that died mid-send.
+const ABANDONED_SEND_MS = 5 * 60 * 1000;
+
 // Deliberately not awaited by its callers (confirmSend / resumeInterruptedCampaigns) --
 // the HTTP request that triggers a send returns immediately with status "sending", and
 // the frontend polls GET /admin/email-campaigns/:id for progress. There's no separate
-// job queue in this app (no Redis/Bull); this in-process worker pool is the pragmatic
-// equivalent for a few thousand recipients at most. See resumeInterruptedCampaigns for
-// the mitigation against a server restart stranding a campaign mid-send.
-export async function processCampaignSend(campaignId: string): Promise<void> {
+// job queue in this app (no Redis/Bull); this in-process loop is the pragmatic equivalent.
+//
+// Emails go out one at a time, spaced by the shared pacer. A batch of 80 takes about an
+// hour, so a deploy can easily land in the middle and leave two processes briefly
+// running: each recipient is therefore claimed atomically, so only one process sends it.
+export async function processCampaignSend(
+  campaignId: string,
+  waitForTurn: () => Promise<void> = waitForSendSlot,
+): Promise<void> {
+  if (activeCampaigns.has(campaignId)) return;
+  activeCampaigns.add(campaignId);
+  try {
+    await sendQueuedRecipients(campaignId, waitForTurn);
+  } finally {
+    activeCampaigns.delete(campaignId);
+  }
+}
+
+async function sendQueuedRecipients(campaignId: string, waitForTurn: () => Promise<void>): Promise<void> {
   const campaign = await EmailCampaign.findByPk(campaignId);
   if (!campaign || !campaign.fromEmail || !campaign.bodyTemplate) return;
-  const fromEmail = campaign.fromEmail;
-  const bodyTemplate = campaign.bodyTemplate;
-  const ccEmails = campaign.ccEmails;
+  const { fromEmail, bodyTemplate, ccEmails } = campaign;
   // Loaded once and reused for every recipient.
   const attachments = await loadAttachments(campaignId);
 
+  await EmailCampaignRecipient.update(
+    { status: "queued" },
+    { where: { campaignId, status: "sending", updatedAt: { [Op.lt]: new Date(Date.now() - ABANDONED_SEND_MS) } } },
+  );
   const recipients = await EmailCampaignRecipient.findAll({
-    where: { campaignId, status: { [Op.in]: ["queued", "sending"] } },
+    where: { campaignId, status: "queued" },
     order: [["rowNumber", "ASC"]],
   });
 
-  // Re-checked at send time: someone may have unsubscribed after the spreadsheet was uploaded.
-  const suppressed = await findSuppressedEmails(recipients.map((r) => r.email));
-
-  let cursor = 0;
-  async function worker() {
-    for (;;) {
-      const recipient = recipients[cursor++];
-      if (!recipient) return;
-      if (suppressed.has(recipient.email.toLowerCase())) {
-        recipient.status = "unsubscribed";
-        recipient.errorMessage = "Not sent: this address has unsubscribed from Paleon Training emails.";
-        await recipient.save();
-        continue;
-      }
-      recipient.status = "sending";
-      await recipient.save();
-      try {
-        const message = buildEmailForRecipient({ fromEmail, bodyTemplate, ccEmails }, recipient);
-        await emailAdapter.send(attachments.length > 0 ? { ...message, attachments } : message);
-        recipient.status = "sent";
-        recipient.sentAt = new Date();
-        recipient.errorMessage = null;
-        await recipient.save();
-        await EmailCampaign.increment("sentCount", { where: { id: campaignId } });
-      } catch (err) {
-        // One recipient failing must never stop the rest of the campaign (section 25).
-        recipient.status = "failed";
-        recipient.errorMessage = err instanceof Error ? err.message : "Failed to send this email.";
-        await recipient.save();
-        await EmailCampaign.increment("failedCount", { where: { id: campaignId } });
-        logger.error(`Failed to send campaign ${campaignId} email to ${recipient.email}`, err);
-      }
+  for (const recipient of recipients) {
+    await waitForTurn();
+    if (stopping) return;
+    // Checked per email: someone may unsubscribe while the batch is still going out.
+    if ((await findSuppressedEmails([recipient.email])).has(recipient.email.toLowerCase())) {
+      await EmailCampaignRecipient.update(
+        {
+          status: "unsubscribed",
+          errorMessage: "Not sent: this address has unsubscribed from Paleon Training emails.",
+        },
+        { where: { id: recipient.id, status: "queued" } },
+      );
+      continue;
+    }
+    const [claimed] = await EmailCampaignRecipient.update(
+      { status: "sending" },
+      { where: { id: recipient.id, status: "queued" } },
+    );
+    if (claimed === 0) continue;
+    try {
+      const message = buildEmailForRecipient({ fromEmail, bodyTemplate, ccEmails }, recipient);
+      await emailAdapter.send(attachments.length > 0 ? { ...message, attachments } : message);
+      await EmailCampaignRecipient.update(
+        { status: "sent", sentAt: new Date(), errorMessage: null },
+        { where: { id: recipient.id } },
+      );
+      await EmailCampaign.increment("sentCount", { where: { id: campaignId } });
+    } catch (err) {
+      // One recipient failing must never stop the rest of the campaign (section 25).
+      await EmailCampaignRecipient.update(
+        { status: "failed", errorMessage: err instanceof Error ? err.message : "Failed to send this email." },
+        { where: { id: recipient.id } },
+      );
+      await EmailCampaign.increment("failedCount", { where: { id: campaignId } });
+      logger.error(`Failed to send campaign ${campaignId} email to ${recipient.email}`, err);
     }
   }
 
-  await Promise.all(Array.from({ length: SEND_CONCURRENCY }, worker));
-
+  // Another process may still have an email in hand; the scheduler finishes up later.
+  const unfinished = await EmailCampaignRecipient.count({
+    where: { campaignId, status: { [Op.in]: ["queued", "sending"] } },
+  });
+  if (unfinished > 0) return;
   await EmailCampaign.update({ status: "completed" }, { where: { id: campaignId } });
 }
 
-// Called once at server boot (see server.ts). A send that was in progress when the
-// process last stopped otherwise leaves its campaign stuck on "sending" forever with
-// recipients stranded in "queued"/"sending" -- this re-picks up exactly those rows.
+// Called at server boot and on every scheduler pass. A send that was in progress when a
+// process stopped otherwise leaves its campaign stuck on "sending" forever with
+// recipients stranded -- this picks those up. Campaigns already running here are skipped.
 export async function resumeInterruptedCampaigns(): Promise<void> {
-  const stuck = await EmailCampaign.findAll({ where: { status: "sending" } });
-  for (const campaign of stuck) {
+  if (stopping) return;
+  const unfinished = await EmailCampaign.findAll({ where: { status: "sending" } });
+  for (const campaign of unfinished) {
+    if (activeCampaigns.has(campaign.id)) continue;
     logger.info(`Resuming interrupted email campaign ${campaign.id}`);
     processCampaignSend(campaign.id).catch((err) => {
       logger.error(`Failed to resume campaign ${campaign.id}`, err);
