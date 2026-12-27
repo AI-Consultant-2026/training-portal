@@ -27,7 +27,7 @@ export async function startCardPayment(
 // balance (unlocks the rest of the course). The server confirms it from Paystack's webhook.
 export async function startInstalmentPayment(
   courseId: string,
-  kind: "deposit" | "balance",
+  kind: "deposit" | "part" | "balance",
 ): Promise<{ paymentLink: string; payment: Payment; enrollment: Enrollment }> {
   const res = await axiosClient.post<{ paymentLink: string; payment: Payment; enrollment: Enrollment }>(
     "/payments/instalment",
@@ -42,7 +42,7 @@ export interface VerifiedCharge {
   outcome: string;
   // Set when Paystack says the charge succeeded and it's been applied.
   // valueNgn is in `currency` (cedis, shillings or rand for a Flutterwave charge).
-  purchase?: { valueNgn: number; currency: string; plan: "deposit" | "balance" | "full"; courseSlug: string | null };
+  purchase?: { valueNgn: number; currency: string; plan: "deposit" | "part" | "balance" | "full"; courseSlug: string | null };
 }
 
 export async function verifyInstalmentPayment(reference: string): Promise<VerifiedCharge> {

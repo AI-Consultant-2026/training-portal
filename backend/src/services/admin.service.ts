@@ -23,8 +23,8 @@ import * as enrollmentService from "./enrollment.service";
 import * as referralService from "./referral.service";
 import { ApiError } from "../utils/ApiError";
 import { logger } from "../utils/logger";
-import { DEPOSIT_UNLOCKED_DAYS } from "../constants/coursePricing";
-import { balanceIn, checkoutCountryFor, depositIn, isCheckoutCountry, moneyIn } from "./paystackAccounts";
+import { DEPOSIT_UNLOCKED_DAYS, PART_PLANS, unlockedDaysAfter } from "../constants/coursePricing";
+import { balanceIn, checkoutCountryFor, depositIn, isCheckoutCountry, moneyIn, partPlanIn, remainingBalanceIn } from "./paystackAccounts";
 import { getRefundStatus } from "./refund.service";
 
 // A candidate counts as "online" if their last heartbeat was within this window. The
@@ -275,6 +275,9 @@ async function serializeCandidate(user: User) {
       paymentConfirmed: e.paymentConfirmed,
       paymentConfirmedAt: e.paymentConfirmedAt,
       depositPaidAt: e.depositPaidAt,
+      instalmentPartsPaid: e.instalmentPartsPaid,
+      totalParts: PART_PLANS[(e as unknown as { course?: Course }).course?.slug ?? ""]?.totalParts ?? null,
+      unlockedDays: unlockedDaysAfter((e as unknown as { course?: Course }).course?.slug, e.instalmentPartsPaid),
       latestPayment: serializeLatestPayment(
         (e as unknown as { payments?: Payment[] }).payments ?? [],
       ),
@@ -492,6 +495,7 @@ async function sendDepositConfirmedEmailIfPossible(enrollment: Enrollment): Prom
       paid && isCheckoutCountry(paid.billingCountry) ? paid.billingCountry : checkoutCountryFor(student.country);
     const deposit = depositIn(country);
     const balance = balanceIn(country, course.slug);
+    const part = partPlanIn(country, course.slug);
     if (deposit !== null && balance !== null) {
       await emails.sendDepositConfirmedEmail({
         student,
@@ -500,10 +504,53 @@ async function sendDepositConfirmedEmailIfPossible(enrollment: Enrollment): Prom
         deposit: moneyIn(country, deposit),
         balance: moneyIn(country, balance),
         unlockedDays: DEPOSIT_UNLOCKED_DAYS,
+        part: part && moneyIn(country, part.partNgn),
       });
     }
   } catch (err) {
     logger.error("Failed to send deposit confirmed email", err);
+  }
+}
+
+// Balance in parts (2026-12-27): sets how many parts have been paid, for a part that didn't
+// come through the checkout (e.g. a direct bank transfer). Every part paid is the whole
+// price, so that's recorded as paid in full with the "Paid" tick instead.
+export async function setPartsPaid(enrollmentId: string, partsPaid: number) {
+  const enrollment = await Enrollment.findByPk(enrollmentId, { include: [{ model: Course, as: "course" }] });
+  if (!enrollment) throw ApiError.notFound("Enrollment not found");
+  const plan = PART_PLANS[(enrollment as Enrollment & { course?: Course }).course?.slug ?? ""];
+  if (!plan) throw ApiError.badRequest("The balance for this course can't be paid in parts");
+  if (enrollment.paymentConfirmed) throw ApiError.conflict("This course is already paid in full");
+  if (!enrollment.depositPaidAt) throw ApiError.badRequest("Tick the deposit first");
+  if (partsPaid >= plan.totalParts) throw ApiError.badRequest('That\'s the full price: tick "Paid" instead');
+  const before = enrollment.instalmentPartsPaid;
+  enrollment.instalmentPartsPaid = partsPaid;
+  await enrollment.save();
+  if (partsPaid > before) await sendPartConfirmedEmailIfPossible(enrollment.id);
+  return enrollment;
+}
+
+export async function sendPartConfirmedEmailIfPossible(enrollmentId: string): Promise<void> {
+  try {
+    const enrollment = await Enrollment.findByPk(enrollmentId);
+    if (!enrollment) return;
+    const [student, course] = await Promise.all([
+      User.findByPk(enrollment.studentId),
+      Course.findByPk(enrollment.courseId),
+    ]);
+    const plan = course && partPlanIn("NG", course.slug);
+    if (!student || !course || !plan) return;
+    const parts = enrollment.instalmentPartsPaid;
+    await emails.sendPartConfirmedEmail({
+      student,
+      courseTitle: course.title,
+      courseSlug: course.slug,
+      part: moneyIn("NG", plan.partNgn),
+      balance: moneyIn("NG", remainingBalanceIn("NG", course.slug, parts) ?? 0),
+      unlockedDays: unlockedDaysAfter(course.slug, parts),
+    });
+  } catch (err) {
+    logger.error("Failed to send part confirmed email", err);
   }
 }
 

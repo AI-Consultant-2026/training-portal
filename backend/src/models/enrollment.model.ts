@@ -3,6 +3,8 @@ import { DataTypes, Model, Optional, Sequelize } from "sequelize";
 export type EnrollmentStatus = "active" | "completed" | "dropped" | "suspended";
 
 export interface EnrollmentAttributes {
+  /** Parts of the balance paid after the deposit (see PART_PLANS). */
+  instalmentPartsPaid: number;
   id: string;
   courseId: string;
   studentId: string;
@@ -30,6 +32,7 @@ export type EnrollmentCreationAttributes = Optional<
   | "paymentConfirmed"
   | "paymentConfirmedAt"
   | "depositPaidAt"
+  | "instalmentPartsPaid"
   | "refundedAt"
   | "refundNote"
   | "corporateClientId"
@@ -50,6 +53,7 @@ export class Enrollment
   declare paymentConfirmed: boolean;
   declare paymentConfirmedAt: Date | null;
   declare depositPaidAt: Date | null;
+  declare instalmentPartsPaid: number;
   declare refundedAt: Date | null;
   declare refundNote: string | null;
   declare corporateClientId: string | null;
@@ -110,6 +114,13 @@ export function initEnrollmentModel(sequelize: Sequelize) {
         type: DataTypes.DATE,
         allowNull: true,
         field: "deposit_paid_at",
+      },
+      // Balance in parts: how many have been paid after the deposit.
+      instalmentPartsPaid: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0,
+        field: "instalment_parts_paid",
       },
       // Cooling-off refund recorded by an admin (see refund.service.ts).
       refundedAt: { type: DataTypes.DATE, allowNull: true, field: "refunded_at" },

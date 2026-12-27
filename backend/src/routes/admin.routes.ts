@@ -48,6 +48,7 @@ import {
   listCoursePaymentsSchema,
   setCapstoneEnabledSchema,
   setPaymentConfirmedSchema,
+  setPartsPaidSchema,
   setDepositPaidSchema,
   recordRefundSchema,
   setQuizEnabledSchema,
@@ -161,6 +162,8 @@ adminRouter.patch(
   validate(setDepositPaidSchema),
   adminController.setDepositPaid,
 );
+// Balance in parts: set how many have been paid by hand (e.g. a direct bank transfer).
+adminRouter.patch("/enrollments/:id/parts", validate(setPartsPaidSchema), adminController.setPartsPaid);
 // Cooling-off refunds: records a refund paid back in Paystack and locks the course.
 adminRouter.post("/enrollments/:id/refund", validate(recordRefundSchema), adminController.recordRefund);
 adminRouter.post("/enrollments/:id/send-completion-email", adminController.sendCompletionEmail);

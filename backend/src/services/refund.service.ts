@@ -171,6 +171,7 @@ export async function recordRefund(
   enrollment.paymentConfirmed = false;
   enrollment.paymentConfirmedAt = null;
   enrollment.depositPaidAt = null;
+  enrollment.instalmentPartsPaid = 0;
   await enrollment.save();
 
   let referralVoided = false;

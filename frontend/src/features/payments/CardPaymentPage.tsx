@@ -34,7 +34,7 @@ export function CardPaymentPage() {
 
   const [quote, setQuote] = useState<PaymentQuote | null>(null);
   const [quoteError, setQuoteError] = useState(false);
-  const [starting, setStartingKind] = useState<"full" | "deposit" | "balance" | null>(null);
+  const [starting, setStartingKind] = useState<"full" | "deposit" | "part" | "balance" | null>(null);
   const [error, setError] = useState<string | null>(null);
   // Discount code (2026-11-18): lowers the pay-in-full price only. A link can carry it as
   // ?code=FULLPAY15 so it's applied as soon as the page loads.
@@ -89,7 +89,7 @@ export function CardPaymentPage() {
     setQuote(await fetchPaymentQuote(course.id).catch(() => quote));
   }
 
-  async function handlePay(kind: "full" | "deposit" | "balance") {
+  async function handlePay(kind: "full" | "deposit" | "part" | "balance") {
     if (!course) return;
     setStartingKind(kind);
     setError(null);
@@ -103,7 +103,9 @@ export function CardPaymentPage() {
           ? (quote?.discount?.amount ?? quote?.card.amount)
           : kind === "deposit"
             ? quote?.instalment?.depositNgn
-            : quote?.instalment?.balanceNgn;
+            : kind === "part"
+              ? quote?.instalment?.parts?.partNgn
+              : quote?.instalment?.balanceNgn;
       track("card_payment_started", { currency: quote?.card.currency ?? "NGN", value, course_slug: course.slug, plan: kind });
       window.location.assign(paymentLink);
     } catch (err) {
@@ -147,6 +149,8 @@ export function CardPaymentPage() {
   // A student from a country that isn't live yet still pays the Naira price on Paystack.
   const payingFromAbroad = !!user?.country && user.country !== "NG" && (quote?.checkout?.country ?? "NG") === "NG";
   const instalment = quote?.instalment?.enabled ? quote.instalment : null;
+  const parts = instalment?.parts ?? null;
+  const partsLeft = parts ? parts.totalParts - parts.paidParts : 0;
 
   return (
     <div className="mx-auto mt-10 max-w-md px-6 pb-16">
@@ -159,12 +163,57 @@ export function CardPaymentPage() {
         <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
           {quoteError ? <Alert message="Couldn't load pricing for this course. Please try again." /> : <Spinner />}
         </div>
+      ) : depositPaid && instalment && parts && partsLeft > 1 ? (
+        <div className="mt-4 space-y-3">
+          <p className="text-sm text-gray-600">
+            Days 1&ndash;{instalment.unlockedDays} are open. You have {money(instalment.balanceNgn)} left to pay.
+          </p>
+          <div className="rounded-lg border-2 border-blue-600 bg-white p-4 text-sm">
+            <p className="text-base font-semibold text-gray-900">Pay the next {money(parts.partNgn)}</p>
+            <p className="mt-1 text-gray-600">
+              {parts.nextUnlockedDays === instalment.unlockedDays + 1
+                ? <>Opens Day {parts.nextUnlockedDays}.</>
+                : <>Opens Days {instalment.unlockedDays + 1}&ndash;{parts.nextUnlockedDays}.</>}{" "}
+              {partsLeft} payments of {money(parts.partNgn)} left. Same total price, no extra fees.
+            </p>
+            <Button
+              className="mt-3 w-full"
+              onClick={() => handlePay("part")}
+              isLoading={starting === "part"}
+              disabled={starting !== null}
+            >
+              Pay {money(parts.partNgn)} with {gateway}
+            </Button>
+          </div>
+          <div className="rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
+            <p className="text-base font-semibold text-gray-900">Or pay everything left: {money(instalment.balanceNgn)}</p>
+            <p className="mt-1 text-gray-600">Opens every remaining day and the final assessment straight away.</p>
+            <Button
+              variant="secondary"
+              className="mt-3 w-full"
+              onClick={() => handlePay("balance")}
+              isLoading={starting === "balance"}
+              disabled={starting !== null}
+            >
+              Pay {money(instalment.balanceNgn)} with {gateway}
+            </Button>
+          </div>
+        </div>
       ) : depositPaid && instalment ? (
         <div className="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
           <p className="text-base font-semibold text-gray-900">Balance: {money(instalment.balanceNgn)}</p>
           <p className="mt-1 text-gray-600">
-            Your {money(instalment.depositNgn)} deposit is paid and Days 1&ndash;{instalment.unlockedDays} are open.
-            Paying the balance unlocks every remaining day, the capstone project and your certificate.
+            {parts ? (
+              <>
+                Days 1&ndash;{instalment.unlockedDays} are open. This last payment opens the rest of the course and the
+                final assessment, which you pass to get your certificate.
+              </>
+            ) : (
+              <>
+                Your {money(instalment.depositNgn)} deposit is paid and Days 1&ndash;{instalment.unlockedDays} are open.
+                Paying the balance unlocks every remaining day, the capstone project and your certificate.
+              </>
+            )}
           </p>
           <Button
             className="mt-4 w-full"
@@ -183,9 +232,20 @@ export function CardPaymentPage() {
                 Start with {money(instalment.depositNgn)}
               </p>
               <p className="mt-1 text-gray-600">
-                Pay {money(instalment.depositNgn)} today to unlock Days 1&ndash;{instalment.unlockedDays}. Pay the
-                balance of {money(instalment.balanceNgn)} whenever you&rsquo;re ready to carry on. It unlocks the rest
-                of the course, the capstone project and your certificate. Same total price, no extra fees.
+                {parts ? (
+                  <>
+                    Pay {money(instalment.depositNgn)} today to unlock Days 1&ndash;{instalment.unlockedDays}. Then pay{" "}
+                    {money(parts.partNgn)} at a time, whenever you&rsquo;re ready, to open the next days:{" "}
+                    {parts.totalParts} more payments. Or pay the balance of {money(instalment.balanceNgn)} in one go.
+                    Same total price, no extra fees.
+                  </>
+                ) : (
+                  <>
+                    Pay {money(instalment.depositNgn)} today to unlock Days 1&ndash;{instalment.unlockedDays}. Pay the
+                    balance of {money(instalment.balanceNgn)} whenever you&rsquo;re ready to carry on. It unlocks the
+                    rest of the course, the capstone project and your certificate. Same total price, no extra fees.
+                  </>
+                )}
               </p>
               <Button
                 className="mt-3 w-full"

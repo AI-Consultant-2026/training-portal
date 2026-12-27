@@ -296,6 +296,8 @@ export interface Enrollment {
   paymentConfirmed: boolean;
   paymentConfirmedAt: string | null;
   /** Instalments: set once the deposit is paid (unlocks the first days only). */
+  /** Part-paid: how many days are open so far. */
+  unlockedDays?: number | null;
   depositPaidAt?: string | null;
   course?: Course;
   nextLessonId: string | null;
@@ -345,6 +347,8 @@ export interface PaymentQuote {
     balanceNgn: number;
     unlockedDays: number;
     enabled: boolean;
+    /** The balance can be paid a part at a time; nextUnlockedDays is null for the last part. */
+    parts?: { partNgn: number; totalParts: number; paidParts: number; nextUnlockedDays: number | null };
   } | null;
   /** Set when a valid discount code was applied: it lowers the pay-in-full price only. */
   discount?: {
@@ -598,6 +602,10 @@ export interface CandidateEnrollment {
   progressPercent: number;
   paymentConfirmed: boolean;
   paymentConfirmedAt: string | null;
+  instalmentPartsPaid?: number;
+  /** Parts the balance can be paid in, or null when it can't be. */
+  totalParts?: number | null;
+  unlockedDays?: number;
   depositPaidAt?: string | null;
   refund?: RefundStatus;
   latestPayment: {

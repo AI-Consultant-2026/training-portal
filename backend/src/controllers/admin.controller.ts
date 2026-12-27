@@ -68,6 +68,11 @@ export const setDepositPaid = asyncHandler(async (req: Request, res: Response) =
   res.json({ enrollment });
 });
 
+export const setPartsPaid = asyncHandler(async (req: Request, res: Response) => {
+  const enrollment = await adminService.setPartsPaid(req.params.id, req.body.partsPaid);
+  res.json({ enrollment });
+});
+
 // Records a cooling-off refund (paid back in Paystack) and locks the course.
 export const recordRefund = asyncHandler(async (req: Request, res: Response) => {
   const { enrollment, referralVoided, referralWarning } = await refundService.recordRefund(req.params.id, {

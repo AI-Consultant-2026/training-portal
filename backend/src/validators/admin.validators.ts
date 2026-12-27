@@ -23,6 +23,10 @@ export const setDepositPaidSchema = z.object({
   }),
 });
 
+export const setPartsPaidSchema = z.object({
+  body: z.object({ partsPaid: z.number().int().min(0).max(20) }),
+});
+
 export const recordRefundSchema = z.object({
   params: z.object({ id: z.string().uuid() }),
   body: z.object({

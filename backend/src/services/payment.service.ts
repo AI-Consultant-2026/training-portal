@@ -2,7 +2,7 @@ import { Course, Enrollment, Payment } from "../models";
 import { ApiError } from "../utils/ApiError";
 import crypto from "crypto";
 import { config } from "../config";
-import { COURSE_PRICES_NGN, DEPOSIT_UNLOCKED_DAYS, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../constants/coursePricing";
+import { COURSE_PRICES_NGN, DEPOSIT_UNLOCKED_DAYS, INSTALMENT_DEPOSIT_NGN, getBalanceNgn, unlockedDaysAfter } from "../constants/coursePricing";
 import { getPaystackPaymentLink } from "../constants/paystackPaymentLinks";
 import * as courseService from "./course.service";
 import { enrollStudent, getEnrollmentForCourseAndStudent } from "./enrollment.service";
@@ -16,9 +16,11 @@ import {
   checkoutInfo,
   coursePriceIn,
   depositIn,
+  partPlanIn,
   paymentsEnabledIn,
   paystackCurrency,
   paystackSecretKey,
+  remainingBalanceIn,
 } from "./paystackAccounts";
 import { initializeFlutterwaveCharge, verifyFlutterwaveCharge } from "./flutterwave.service";
 import { CountryCode, isCountryCode } from "../constants/countries";
@@ -72,6 +74,15 @@ export interface Quote {
     unlockedDays: number;
     /** False when Paystack's API key isn't set (instalments need the API checkout). */
     enabled: boolean;
+    /** The balance can also be paid a part at a time (PART_PLANS); balanceNgn and
+     * unlockedDays then reflect the parts this student has already paid. */
+    parts?: {
+      partNgn: number;
+      totalParts: number;
+      paidParts: number;
+      /** Days open after the next part; null when the next part completes the course. */
+      nextUnlockedDays: number | null;
+    };
   } | null;
   /** Set when the student applied a valid discount code: it only lowers the full payment. */
   discount?: {
@@ -85,7 +96,7 @@ export interface Quote {
 }
 
 export async function getQuote(courseIdOrSlug: string, studentId: string, discountCode?: string): Promise<Quote> {
-  const quote = await getBaseQuote(courseIdOrSlug, studentId);
+  const quote = await withPartPlan(await getBaseQuote(courseIdOrSlug, studentId), courseIdOrSlug, studentId);
   if (!discountCode) return quote;
   const discount = await requireValidCode(discountCode);
   return {
@@ -95,6 +106,32 @@ export async function getQuote(courseIdOrSlug: string, studentId: string, discou
       percentOff: discount.percentOff,
       originalAmount: quote.card.amount,
       amount: discountedAmount(quote.card.amount, discount.percentOff),
+    },
+  };
+}
+
+// Adds the pay-the-balance-in-parts option, where the course has one, and brings the
+// balance and open days up to date with the parts this student has paid.
+async function withPartPlan(quote: Quote, courseIdOrSlug: string, studentId: string): Promise<Quote> {
+  if (!quote.instalment) return quote;
+  const course = await courseService.getCourseByIdOrSlug(courseIdOrSlug);
+  const { country } = quote.checkout;
+  const plan = partPlanIn(country, course.slug);
+  if (!plan) return quote;
+  const enrollment = await getEnrollmentForCourseAndStudent(course.id, studentId);
+  const paidParts = enrollment?.instalmentPartsPaid ?? 0;
+  return {
+    ...quote,
+    instalment: {
+      ...quote.instalment,
+      balanceNgn: remainingBalanceIn(country, course.slug, paidParts) ?? quote.instalment.balanceNgn,
+      unlockedDays: unlockedDaysAfter(course.slug, paidParts),
+      parts: {
+        partNgn: plan.partNgn,
+        totalParts: plan.totalParts,
+        paidParts,
+        nextUnlockedDays: paidParts + 1 < plan.totalParts ? unlockedDaysAfter(course.slug, paidParts + 1) : null,
+      },
     },
   };
 }
@@ -242,7 +279,8 @@ async function startLocalFullPayment(
 // id back to the webhook in its metadata (see paystackWebhook.service.ts). Card details
 // still only ever go to Paystack's own checkout page.
 
-export type InstalmentKind = "deposit" | "balance";
+// A "part" (2026-12-27) is one slice of the balance, on courses with a part plan.
+export type InstalmentKind = "deposit" | "part" | "balance";
 // A sponsor (2026-10-12) can also pay the whole price in one API charge, since they can't
 // use the student's fixed-price Payment Page link with the student's email.
 export type ApiChargeKind = InstalmentKind | "full";
@@ -252,6 +290,7 @@ export type ApiChargeKind = InstalmentKind | "full";
 export const PAYSTACK_INIT_REFERENCE_PREFIX = "paystack-init:";
 export const INSTALMENT_NOTES: Record<ApiChargeKind, string> = {
   deposit: "Instalment deposit",
+  part: "Instalment part of balance",
   balance: "Instalment balance",
   full: "Full payment",
 };
@@ -292,7 +331,14 @@ export async function startInstalmentPayment(input: {
     enrollment = existing;
   }
 
-  const amount = input.kind === "deposit" ? deposit : balance;
+  let amount = deposit;
+  if (input.kind === "balance") {
+    amount = remainingBalanceIn(country, course.slug, enrollment.instalmentPartsPaid) ?? balance;
+  } else if (input.kind === "part") {
+    const plan = partPlanIn(country, course.slug);
+    if (!plan) throw ApiError.badRequest("The balance for this course can't be paid in parts");
+    amount = plan.partNgn;
+  }
   const origin = config.corsOrigin.replace(/\/$/, "");
   return openCheckout({
     enrollment,

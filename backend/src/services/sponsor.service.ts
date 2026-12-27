@@ -1,10 +1,10 @@
 import crypto from "crypto";
 import { config } from "../config";
-import { COURSE_PRICES_NGN, DEPOSIT_UNLOCKED_DAYS, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../constants/coursePricing";
+import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, unlockedDaysAfter } from "../constants/coursePricing";
 import { Course, Enrollment, Payment, User } from "../models";
 import { ApiError } from "../utils/ApiError";
 import * as courseService from "./course.service";
-import { balanceIn, CheckoutInfo, checkoutCountryFor, checkoutInfo, coursePriceIn, depositIn, paymentsEnabledIn } from "./paystackAccounts";
+import { CheckoutInfo, checkoutCountryFor, checkoutInfo, coursePriceIn, depositIn, paymentsEnabledIn, remainingBalanceIn } from "./paystackAccounts";
 import { verifyFlutterwaveCharge } from "./flutterwave.service";
 import {
   ApiChargeKind,
@@ -90,7 +90,7 @@ export async function getSponsorPage(token: string): Promise<SponsorPageInfo> {
   const country = checkoutCountryFor(student.country);
   const priceNgn = country === "NG" ? COURSE_PRICES_NGN[course.slug] : coursePriceIn(country, course.slug);
   if (priceNgn === undefined) throw ApiError.notFound("This payment link isn't valid");
-  const balanceNgn = country === "NG" ? getBalanceNgn(course.slug) : balanceIn(country, course.slug);
+  const balanceNgn = remainingBalanceIn(country, course.slug, enrollment.instalmentPartsPaid);
   const deposit = country === "NG" ? INSTALMENT_DEPOSIT_NGN : depositIn(country);
   return {
     checkout: checkoutInfo(country),
@@ -101,14 +101,14 @@ export async function getSponsorPage(token: string): Promise<SponsorPageInfo> {
     priceNgn,
     depositNgn: balanceNgn === null ? null : deposit,
     balanceNgn,
-    unlockedDays: DEPOSIT_UNLOCKED_DAYS,
+    unlockedDays: unlockedDaysAfter(course.slug, enrollment.instalmentPartsPaid),
     paymentsEnabled: paymentsEnabledIn(country),
   };
 }
 
 export async function startSponsorPayment(
   token: string,
-  kind: ApiChargeKind,
+  kind: Exclude<ApiChargeKind, "part">,
 ): Promise<{ paymentLink: string; payment: Payment; enrollment: Enrollment }> {
   const { enrollment, course, student } = await loadSponsoredEnrollment(token);
   // The sponsor pays through the student's checkout account (see paystackAccounts.ts).
@@ -119,7 +119,7 @@ export async function startSponsorPayment(
   if (enrollment.paymentConfirmed) throw ApiError.conflict("This course has already been paid for");
 
   const price = coursePriceIn(country, course.slug);
-  const balance = balanceIn(country, course.slug);
+  const balance = remainingBalanceIn(country, course.slug, enrollment.instalmentPartsPaid);
   const deposit = depositIn(country);
   let amount: number;
   if (kind === "full") {

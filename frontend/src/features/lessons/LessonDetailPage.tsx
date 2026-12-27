@@ -269,7 +269,7 @@ export function LessonDetailPage() {
           <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-lg">
             <p className="text-sm text-gray-700">
               {hasDepositOnly
-                ? "You've finished the days your deposit covers. Pay the balance to carry on with every remaining day, the capstone and your certificate."
+                ? "You've finished the days you've paid for so far. Make your next payment to carry on with the course."
                 : `The next lesson unlocks once you pay. Start for ${DEPOSIT_LABEL} to unlock Days 1\u20132 straight away, and pay the balance later for the rest of the course and your certificate.`}
             </p>
             <div className="mt-4 flex flex-wrap justify-end gap-2">
@@ -280,7 +280,7 @@ export function LessonDetailPage() {
                 to={payHref}
                 className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
               >
-                {hasDepositOnly ? "Pay the balance" : `Start for ${DEPOSIT_LABEL}`}
+                {hasDepositOnly ? "See payment options" : `Start for ${DEPOSIT_LABEL}`}
               </Link>
             </div>
           </div>

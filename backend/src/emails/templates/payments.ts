@@ -62,17 +62,46 @@ export function buildDepositConfirmedEmail(input: {
   deposit: string;
   balance: string;
   unlockedDays: number;
+  /** Set when the balance can be paid in parts: one part, formatted. */
+  part?: string | null;
 }): EmailMessage {
   const lines = [
     `Hi ${input.student.firstName},`,
     `Your ${input.deposit} deposit for ${input.courseTitle} is confirmed. Days 1–${input.unlockedDays} are now unlocked, so you can start learning today.`,
     `Start learning: ${config.corsOrigin}/courses/${input.courseSlug}`,
-    `When you're ready to carry on, pay the balance of ${input.balance} from the course page. It unlocks every remaining day, the capstone project and your certificate.`,
+    input.part
+      ? `When you're ready to carry on, pay ${input.part} from the course page to open the next days, or pay the whole balance of ${input.balance} to open everything. Your certificate unlocks once the full fee is paid and you pass the final assessment.`
+      : `When you're ready to carry on, pay the balance of ${input.balance} from the course page. It unlocks every remaining day, the capstone project and your certificate.`,
     "Welcome to Paleon Training!",
   ];
   return {
     to: input.student.email,
     subject: `Deposit received: ${input.courseTitle} Days 1–${input.unlockedDays} are unlocked`,
+    text: lines.join("\n\n"),
+    html: wrapHtml(lines),
+  };
+}
+
+// Balance in parts (2026-12-27): another part is in and more days are open.
+export function buildPartConfirmedEmail(input: {
+  student: Student;
+  courseTitle: string;
+  courseSlug: string;
+  part: string;
+  /** What's still owed, formatted. */
+  balance: string;
+  unlockedDays: number;
+}): EmailMessage {
+  const lines = [
+    `Hi ${input.student.firstName},`,
+    `Your ${input.part} payment for ${input.courseTitle} is confirmed. Days 1–${input.unlockedDays} are now open.`,
+    `Carry on learning: ${config.corsOrigin}/courses/${input.courseSlug}`,
+    `You have ${input.balance} left to pay. Pay it ${input.part} at a time or all at once, whenever you're ready, from the course page.`,
+    "Paleon Training",
+  ];
+  return {
+    to: input.student.email,
+    subject: `Payment received: ${input.courseTitle} Days 1–${input.unlockedDays} are open`,
     text: lines.join("\n\n"),
     html: wrapHtml(lines),
   };

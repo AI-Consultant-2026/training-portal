@@ -1,6 +1,6 @@
 import { Op, Transaction } from "sequelize";
 import * as emails from "../emails";
-import { DEPOSIT_UNLOCKED_DAYS } from "../constants/coursePricing";
+import { unlockedDaysAfter } from "../constants/coursePricing";
 import { Course, CourseModule, Enrollment, Payment, User } from "../models";
 import { ApiError } from "../utils/ApiError";
 import { logger } from "../utils/logger";
@@ -58,10 +58,10 @@ export async function getEnrollmentById(
   return enrollment;
 }
 
-// Instalments (2026-10-11): the days (modules) a deposit unlocks -- the first
-// DEPOSIT_UNLOCKED_DAYS in course order (week, then module order, the same order the
+// Instalments (2026-10-11): the days (modules) a deposit, plus any parts of the balance
+// paid since (2026-12-27), unlock -- the first `days` in course order (week, then module order, the same order the
 // course page and lesson navigation use).
-export async function getDepositUnlockedModuleIds(courseId: string): Promise<Set<string>> {
+export async function getDepositUnlockedModuleIds(courseId: string, days: number): Promise<Set<string>> {
   const modules = await CourseModule.findAll({
     where: { courseId },
     order: [
@@ -70,11 +70,18 @@ export async function getDepositUnlockedModuleIds(courseId: string): Promise<Set
     ],
     attributes: ["id"],
   });
-  return new Set(modules.slice(0, DEPOSIT_UNLOCKED_DAYS).map((m) => m.id));
+  return new Set(modules.slice(0, days).map((m) => m.id));
+}
+
+// How many days a part-paid enrolment has open.
+export async function getUnlockedDays(enrollment: Enrollment): Promise<number> {
+  if (enrollment.instalmentPartsPaid <= 0) return unlockedDaysAfter(undefined, 0);
+  const course = await Course.findByPk(enrollment.courseId, { attributes: ["slug"] });
+  return unlockedDaysAfter(course?.slug, enrollment.instalmentPartsPaid);
 }
 
 // Whether a student's payment covers a given day: paid in full covers every day; a deposit
-// covers only the first DEPOSIT_UNLOCKED_DAYS.
+// covers the first days only, and each part of the balance opens more.
 export async function hasPaidAccessToModule(
   enrollment: Enrollment | null,
   courseId: string,
@@ -83,7 +90,8 @@ export async function hasPaidAccessToModule(
   if (!enrollment) return false;
   if (enrollment.paymentConfirmed) return true;
   if (!enrollment.depositPaidAt) return false;
-  return (await getDepositUnlockedModuleIds(courseId)).has(moduleId);
+  const days = await getUnlockedDays(enrollment);
+  return (await getDepositUnlockedModuleIds(courseId, days)).has(moduleId);
 }
 
 export async function getEnrollmentForCourseAndStudent(

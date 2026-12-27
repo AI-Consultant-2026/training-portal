@@ -88,8 +88,8 @@ export function EnrollmentCard({ enrollment }: EnrollmentCardProps) {
         </div>
         {!enrollment.paymentConfirmed && enrollment.depositPaidAt && (
           <p className="rounded-md bg-blue-50 px-3 py-2 text-sm text-blue-900">
-            <strong>Deposit paid.</strong> Days 1&ndash;2 are open. Pay the balance to unlock the rest of the course,
-            the capstone and your certificate.{" "}
+            <strong>Deposit paid.</strong> Days 1&ndash;{enrollment.unlockedDays ?? 2} are open. Pay the balance to
+            unlock the rest of the course and your certificate.{" "}
             {course && (
               <Link to={`/courses/${course.slug}/pay/card`} className="font-medium text-blue-700 underline">
                 Pay balance

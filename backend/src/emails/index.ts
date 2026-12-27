@@ -19,6 +19,7 @@ import { buildEnrollmentConfirmationEmail } from "./templates/enrollmentConfirma
 import { buildLeadNotificationEmail } from "./templates/leadNotification";
 import {
   buildDepositConfirmedEmail,
+  buildPartConfirmedEmail,
   buildPaymentConfirmedEmail,
   buildPaystackUnmatchedEmail,
 } from "./templates/payments";
@@ -178,6 +179,10 @@ export async function sendCourseCompletedEmail(
   await emailAdapter.send(buildCourseCompletedEmail(user, course, dashboardUrl));
 }
 
+
+export async function sendPartConfirmedEmail(input: Parameters<typeof buildPartConfirmedEmail>[0]): Promise<void> {
+  await sendEmail(buildPartConfirmedEmail(input));
+}
 
 export async function sendDepositConfirmedEmail(input: Parameters<typeof buildDepositConfirmedEmail>[0]): Promise<void> {
   await sendEmail(buildDepositConfirmedEmail(input));

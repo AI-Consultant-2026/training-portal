@@ -13,7 +13,7 @@ export const cardPaymentStartSchema = z.object({
 });
 
 export const instalmentPaymentStartSchema = z.object({
-  body: z.object({ courseId: z.string().min(1).max(255), kind: z.enum(["deposit", "balance"]) }),
+  body: z.object({ courseId: z.string().min(1).max(255), kind: z.enum(["deposit", "part", "balance"]) }),
 });
 
 // Paystack's reference, or Flutterwave's numeric transaction id (2026-10-30).

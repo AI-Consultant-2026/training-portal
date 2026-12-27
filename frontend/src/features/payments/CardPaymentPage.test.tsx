@@ -45,10 +45,12 @@ function quote(cardEnabled: boolean): PaymentQuote {
   };
 }
 
-function renderPage(q: PaymentQuote) {
+type Enrollments = Awaited<ReturnType<typeof enrollmentsApi.fetchMyEnrollments>>;
+
+function renderPage(q: PaymentQuote, enrollments: Enrollments = []) {
   vi.mocked(coursesApi.fetchCourseBySlug).mockResolvedValue(COURSE);
   vi.mocked(paymentsApi.fetchPaymentQuote).mockResolvedValue(q);
-  vi.mocked(enrollmentsApi.fetchMyEnrollments).mockResolvedValue([]);
+  vi.mocked(enrollmentsApi.fetchMyEnrollments).mockResolvedValue(enrollments);
   return renderWithProviders(
     <Routes>
       <Route path="/courses/:slug/pay/card" element={<CardPaymentPage />} />
@@ -127,6 +129,33 @@ describe("CardPaymentPage", () => {
 
     await waitFor(() => expect(paymentsApi.startInstalmentPayment).toHaveBeenCalledWith("course-1", "deposit"));
     await waitFor(() => expect(assign).toHaveBeenCalledWith("https://checkout.paystack.com/xyz"));
+  });
+
+  it("lets a student who has paid the deposit pay the next part, or everything left", async () => {
+    const assign = vi.fn();
+    Object.defineProperty(window, "location", { value: { ...window.location, assign }, writable: true });
+    vi.mocked(paymentsApi.startInstalmentPayment).mockResolvedValue({
+      paymentLink: "https://checkout.flutterwave.com/part",
+    } as Awaited<ReturnType<typeof paymentsApi.startInstalmentPayment>>);
+    renderPage({
+      ...quote(true),
+      instalment: {
+        depositNgn: 20000,
+        balanceNgn: 60000,
+        unlockedDays: 4,
+        enabled: true,
+        parts: { partNgn: 20000, totalParts: 4, paidParts: 1, nextUnlockedDays: 6 },
+      },
+    }, [
+      { id: "e1", courseId: "course-1", paymentConfirmed: false, depositPaidAt: "2026-12-27T00:00:00Z", status: "active" },
+    ] as unknown as Enrollments);
+
+    expect(await screen.findByText(/Opens Days 5\u20136/)).toBeInTheDocument();
+    expect(screen.getByText(/3 payments of \u20A620,000 left/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /pay \u20A660,000/i })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /pay \u20A620,000 with/i }));
+    await waitFor(() => expect(paymentsApi.startInstalmentPayment).toHaveBeenCalledWith("course-1", "part"));
+    await waitFor(() => expect(assign).toHaveBeenCalledWith("https://checkout.flutterwave.com/part"));
   });
 
   it("applies a discount code to the full payment and sends it with the checkout", async () => {

@@ -389,7 +389,9 @@ export function CourseDetailPage() {
             {isEnrolled && !isPaidInFull && paymentQuote && (
               <Button variant={hasDepositOnly ? "secondary" : "primary"} onClick={goToPayment}>
                 {hasDepositOnly && paymentQuote.instalment
-                  ? <>Pay balance &ndash; {money(paymentQuote.instalment.balanceNgn)}</>
+                  ? paymentQuote.instalment.parts
+                    ? <>Pay next {money(paymentQuote.instalment.parts.partNgn)}</>
+                    : <>Pay balance &ndash; {money(paymentQuote.instalment.balanceNgn)}</>
                   : depositOffer
                     ? <>Start for {money(depositOffer.depositNgn)}</>
                     : <>Pay for course &ndash; {money(paymentQuote.baseAmountNgn)}</>}
@@ -432,8 +434,10 @@ export function CourseDetailPage() {
           {!isPaidInFull && paymentQuote?.instalment?.enabled && (
             <p className="mt-2 text-sm text-gray-600">
               {hasDepositOnly
-                ? <>Days 1&ndash;{paymentQuote.instalment.unlockedDays} are open. Pay the balance to unlock the rest of the course, the capstone and your certificate.</>
-                : <>Start with {money(paymentQuote.instalment.depositNgn)} to unlock Days 1&ndash;{paymentQuote.instalment.unlockedDays} straight away and pay the balance later, or pay {money(paymentQuote.baseAmountNgn)} in full. Same total price, no extra fees.</>}
+                ? paymentQuote.instalment.parts
+                  ? <>Days 1&ndash;{paymentQuote.instalment.unlockedDays} are open. Pay {money(paymentQuote.instalment.parts.partNgn)} at a time to open the next days, or the remaining {money(paymentQuote.instalment.balanceNgn)} in one go.</>
+                  : <>Days 1&ndash;{paymentQuote.instalment.unlockedDays} are open. Pay the balance to unlock the rest of the course, the capstone and your certificate.</>
+                : <>Start with {money(paymentQuote.instalment.depositNgn)} to unlock Days 1&ndash;{paymentQuote.instalment.unlockedDays} straight away and pay the balance later{paymentQuote.instalment.parts ? <>, {money(paymentQuote.instalment.parts.partNgn)} at a time if you like</> : null}, or pay {money(paymentQuote.baseAmountNgn)} in full. Same total price, no extra fees.</>}
             </p>
           )}
           {!isPaidInFull && paymentQuote && <PaymentTrustStrip courseSlug={course.slug} checkout={paymentQuote.checkout} className="mt-4" />}
@@ -519,7 +523,7 @@ export function CourseDetailPage() {
                     className="text-sm font-medium text-gray-400 hover:text-gray-600"
                     title={
                       hasDepositOnly
-                        ? "Pay the balance to unlock this day"
+                        ? "Make your next payment to unlock this day"
                         : "This lesson unlocks once your payment has been confirmed"
                     }
                   >

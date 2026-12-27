@@ -64,6 +64,10 @@ export async function deleteInactiveCandidates(): Promise<DeleteInactiveCandidat
 }
 
 // Instalments: tick the ₦20,000 deposit by hand (unlocks Days 1-2).
+export async function setPartsPaid(enrollmentId: string, partsPaid: number): Promise<void> {
+  await axiosClient.patch(`/admin/enrollments/${enrollmentId}/parts`, { partsPaid });
+}
+
 export async function setDepositPaid(enrollmentId: string, depositPaid: boolean): Promise<void> {
   await axiosClient.patch(`/admin/enrollments/${enrollmentId}/deposit`, { depositPaid });
 }

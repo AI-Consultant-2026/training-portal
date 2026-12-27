@@ -9,7 +9,7 @@ import {
   isCountryCode,
   isLive,
 } from "../constants/countries";
-import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, getBalanceNgn } from "../constants/coursePricing";
+import { COURSE_PRICES_NGN, INSTALMENT_DEPOSIT_NGN, PART_PLANS, PartPlan, getBalanceNgn } from "../constants/coursePricing";
 import { INTL_COURSE_PRICES_USD, INTL_DEPOSIT_USD, worldCountry } from "../constants/worldCountries";
 
 // Students worldwide (2026-12-15): a student from one of the register-only countries in
@@ -78,6 +78,19 @@ export function balanceIn(country: CheckoutCountry, courseSlug: string): number 
   const deposit = depositIn(country);
   if (price === undefined || deposit === null || price <= deposit) return null;
   return price - deposit;
+}
+
+/** The course's plan for paying the balance in parts; Nigeria only. */
+export function partPlanIn(country: CheckoutCountry, courseSlug: string): PartPlan | null {
+  return country === "NG" ? (PART_PLANS[courseSlug] ?? null) : null;
+}
+
+/** What's still owed after the deposit and `partsPaid` parts of the balance. */
+export function remainingBalanceIn(country: CheckoutCountry, courseSlug: string, partsPaid: number): number | null {
+  const balance = balanceIn(country, courseSlug);
+  const plan = partPlanIn(country, courseSlug);
+  if (balance === null || !plan) return balance;
+  return Math.max(balance - partsPaid * plan.partNgn, 0);
 }
 
 export function moneyIn(country: CheckoutCountry, amount: number): string {

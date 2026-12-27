@@ -27,3 +27,25 @@ export function getBalanceNgn(courseSlug: string): number | null {
   if (price === undefined || price <= INSTALMENT_DEPOSIT_NGN) return null;
   return price - INSTALMENT_DEPOSIT_NGN;
 }
+
+// Balance in parts (2026-12-27): on these courses a Nigerian student who has paid the
+// deposit can pay the balance ₦20,000 at a time instead of all at once. Each part opens
+// more days; the last part completes the price, exactly like paying the whole balance.
+// `unlockedDays[n]` is how many days are open after n + 1 parts, for every part but the last.
+// HSE: deposit = Days 1-2, then Days 3-4, Days 5-6, Day 7, and Day 8 with the final assessment.
+export interface PartPlan {
+  partNgn: number;
+  totalParts: number;
+  unlockedDays: number[];
+}
+
+export const PART_PLANS: Record<string, PartPlan> = {
+  "hse-fundamentals": { partNgn: 20_000, totalParts: 4, unlockedDays: [4, 6, 7] },
+};
+
+/** How many days a deposit plus `partsPaid` parts opens (every day is open once paid in full). */
+export function unlockedDaysAfter(courseSlug: string | undefined, partsPaid: number): number {
+  const plan = courseSlug ? PART_PLANS[courseSlug] : undefined;
+  if (!plan || partsPaid <= 0) return DEPOSIT_UNLOCKED_DAYS;
+  return plan.unlockedDays[Math.min(partsPaid, plan.unlockedDays.length) - 1];
+}

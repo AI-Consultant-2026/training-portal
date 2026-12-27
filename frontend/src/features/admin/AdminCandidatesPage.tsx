@@ -2,7 +2,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { COURSE_INTERESTS, LOCATIONS } from "../auth/RegisterPage";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { openPaymentReceipt, sendCompletionEmail } from "../../api/admin.api";
+import { openPaymentReceipt, sendCompletionEmail, setPartsPaid } from "../../api/admin.api";
 import { fetchCourses } from "../../api/courses.api";
 import { downloadAttendanceRecord } from "../../api/enrollments.api";
 import { Alert } from "../../components/ui/Alert";
@@ -161,6 +161,14 @@ export function AdminCandidatesPage() {
       dispatch(fetchAdminStats());
     } else {
       setDeleteInactiveMessage({ text: "Could not delete inactive candidates.", variant: "error" });
+    }
+  }
+
+  async function handleSetParts(enrollmentId: string, partsPaid: number) {
+    try {
+      await setPartsPaid(enrollmentId, partsPaid);
+    } finally {
+      dispatch(fetchCandidates());
     }
   }
 
@@ -376,7 +384,7 @@ export function AdminCandidatesPage() {
                                 {e.paymentConfirmed
                                   ? "Paid"
                                   : e.depositPaidAt
-                                    ? "Deposit paid (Days 1–2)"
+                                    ? `Deposit${e.instalmentPartsPaid ? ` + ${e.instalmentPartsPaid} part${e.instalmentPartsPaid === 1 ? "" : "s"}` : ""} paid (Days 1–${e.unlockedDays ?? 2})`
                                     : e.refund?.state === "refunded"
                                       ? "Refunded"
                                       : "Payment pending"}
@@ -389,6 +397,25 @@ export function AdminCandidatesPage() {
                                     onChange={(ev) => handleToggleDeposit(e.id, ev.target.checked)}
                                   />
                                   Deposit
+                                </label>
+                              )}
+                              {!e.paymentConfirmed && !!e.depositPaidAt && !!e.totalParts && (
+                                <label
+                                  className="flex items-center gap-1 text-xs text-gray-500"
+                                  title="Parts of the balance paid after the deposit. Use only for a payment that didn't come through the website; the student is emailed."
+                                >
+                                  Parts paid
+                                  <select
+                                    value={e.instalmentPartsPaid ?? 0}
+                                    onChange={(ev) => void handleSetParts(e.id, Number(ev.target.value))}
+                                    className="rounded border border-gray-300 px-1 py-0.5 text-xs"
+                                  >
+                                    {Array.from({ length: e.totalParts }, (_, n) => (
+                                      <option key={n} value={n}>
+                                        {n}
+                                      </option>
+                                    ))}
+                                  </select>
                                 </label>
                               )}
                             </div>

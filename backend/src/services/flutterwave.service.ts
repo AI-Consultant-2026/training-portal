@@ -39,7 +39,7 @@ export function authHeaders(): Record<string, string> {
 
 // tx_refs look like PLN-deposit-<hex>, so the kind of charge is known from the reference.
 function kindOf(txRef: string): ApiChargeKind | null {
-  const match = /^PLN-(deposit|balance|full)-[0-9a-f]+$/.exec(txRef);
+  const match = /^PLN-(deposit|part|balance|full)-[0-9a-f]+$/.exec(txRef);
   return match ? (match[1] as ApiChargeKind) : null;
 }
 

@@ -35,6 +35,10 @@ export const listMyEnrollments = asyncHandler(async (req: Request, res: Response
       nextLessonId: enrollment.paymentConfirmed || enrollment.depositPaidAt
         ? await lessonService.getNextLessonId(enrollment.courseId, req.user!.id)
         : null,
+      // Part-paid: how many days are open so far, for the dashboard's message.
+      unlockedDays: !enrollment.paymentConfirmed && enrollment.depositPaidAt
+        ? await enrollmentService.getUnlockedDays(enrollment)
+        : null,
       // When the student last started a payment that's still awaiting confirmation --
       // drives the dashboard's "payment started" status.
       paymentSubmittedAt: enrollment.paymentConfirmed
