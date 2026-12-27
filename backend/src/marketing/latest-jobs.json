@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
   {
@@ -285,7 +285,7 @@
    "location": "Nigeria (various)",
    "state": "Various",
    "posted": "2026-12-25",
-   "deadline": "2027-01-24",
+   "deadline": null,
    "requirements": "We are looking for a highly skilled, proactive, and resourceful Cloud Infrastructure Engineer Assistant with a strong background in Linux systems administration, networking, Kubernetes, cloud…",
    "link": "https://www.myjobmag.com/job/cloud-infrastructure-engineer-technical-support-engineer-assistant-focusplate-studios",
    "course": "Cyber Security Fundamentals"
