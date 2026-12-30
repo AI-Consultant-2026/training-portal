@@ -1,7 +1,115 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "source": "Jobberman Ghana (jobberman.com.gh) and JobWeb Ghana (jobwebghana.com)",
  "jobs": [
+  {
+   "sector": "Banking & Finance",
+   "role": "Web Frontend Engineer",
+   "company": "First National Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-31",
+   "requirements": "Welcome to First National Bank Ghana, home of the #Changeables, where curious minds, bold thinking and diverse perspectives come together to create meaningful change. We are…",
+   "link": "https://jobwebghana.com/jobs/web-frontend-engineer-first-national-bank/",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Teller",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/teller-women-development-bank/",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Customer Service Officer",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/customer-service-officer-women-development-bank/",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Digital Channels and Agency Operations Officer",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/digital-channels-agency-operations-officer-women-development-bank/",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Branch Operations Officer",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/branch-operations-officer-women-development-bank/",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Executive Secretary",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/executive-secretary-women-development-bank/",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Personal Assistant To the Managing Director",
+   "company": "Women Development Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-30",
+   "requirements": "A reputable microfinance institution that is dedicated to supporting the growth of women-owned businesses in Ghana, with its Head Office in Accra and planned branch operations…",
+   "link": "https://jobwebghana.com/jobs/personal-assistant-managing-director-women-development-bank/",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "IT Business Analyst",
+   "company": "First National Bank",
+   "location": "Ghana",
+   "region": "Various",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-31",
+   "requirements": "Welcome to First National Bank Ghana, home of the #Changeables, where curious minds, bold thinking and diverse perspectives come together to create meaningful change. We are…",
+   "link": "https://jobwebghana.com/jobs/business-analyst-first-national-bank/",
+   "course": "Cyber Security Fundamentals"
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "iOS Developer",
+   "company": "Women Development Bank",
+   "location": "Accra",
+   "region": "Greater Accra",
+   "posted": "2026-12-30",
+   "deadline": "2026-12-31",
+   "requirements": "We are seeking an experienced iOS Developer to develop, maintain and enhance native iOS banking applications built on the Backbase Engagement Banking Platform, delivering secure…",
+   "link": "https://jobwebghana.com/jobs/ios-developer-women-development-bank/",
+   "course": "Cyber Security Fundamentals"
+  },
   {
    "sector": "Banking & Finance",
    "role": "Relationship Manager, Asset Management",
@@ -36,18 +144,6 @@
    "deadline": "2026-12-31",
    "requirements": "JOB SUMMARY •Responsible for managing and growing a portfolio of Energy sector clients by delivering tailored banking solutions across Oil, Gas, and Power while ensuring strong…",
    "link": "https://jobwebghana.com/jobs/relationship-manager-energy-oil-gas-power-access-bank/",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Relationship Manager, Fintech",
-   "company": "Access Bank",
-   "location": "Accra",
-   "region": "Greater Accra",
-   "posted": "2026-12-16",
-   "deadline": "2026-12-31",
-   "requirements": "JOB SUMMARY •The Relationship Manager, Fintech will be responsible for originating, developing, and managing strategic relationships with fintech companies and digital…",
-   "link": "https://jobwebghana.com/jobs/relationship-manager-fintech-access-bank/",
    "course": null
   },
   {
