@@ -1,7 +1,91 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "source": "MyJobMag Kenya (myjobmag.co.ke)",
  "jobs": [
+  {
+   "sector": "Banking & Finance",
+   "role": "Accountant",
+   "company": "Caritas MFB",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-19",
+   "requirements": "Job Summary The accountant will play a crucial role in maintaining accurate financial records, ensuring regulatory compliance, and providing insightful financial analysis to support informed…",
+   "link": "https://www.myjobmag.co.ke/job/accountant-caritas-mfb",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "ICT Officer",
+   "company": "Caritas MFB",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-19",
+   "requirements": "JOB PURPOSE The ICT officer will be handle ICT functions within Caritas Nairobi, ensuring the smooth operation, maintenance, and support of the organization's information systems and…",
+   "link": "https://www.myjobmag.co.ke/job/ict-officer-caritas-mfb-1",
+   "course": "Cyber Security Fundamentals"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Senior Operations Officer",
+   "company": "Caritas MFB",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-19",
+   "requirements": "Job Profile The Senior Operations Officer assists the Operations Manager in running the Operations Department and the Shared Service Centre, and supervises all operations and Shared Service staff…",
+   "link": "https://www.myjobmag.co.ke/job/senior-operations-officer-caritas-mfb",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Risk and Compliance Officer",
+   "company": "Caritas MFB",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-19",
+   "requirements": "Job Profile The Risk and Compliance Coordinator in the Self Help Programme has a duty to guarantee that operations in the coordinating office and in the self-help groups follow all relevant legal…",
+   "link": "https://www.myjobmag.co.ke/job/risk-and-compliance-officer-caritas-mfb-1",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Fundraising and Partnerships Senior Officer",
+   "company": "Caritas MFB",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-19",
+   "requirements": "Job Profile The Fundraising and Partnerships Senior Officer is responsible for supporting the development, coordination and implementation of fundraising and resource mobilization initiatives…",
+   "link": "https://www.myjobmag.co.ke/job/fundraising-and-partnerships-senior-officer-caritas-mfb",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Sales Development Representative",
+   "company": "Solvo Global",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-31",
+   "requirements": "Requirements Advanced or fluent English proficiency (spoken and written). Minimum of 2 years of sales experience, preferably in SDR/BDR roles, call center sales, appointment setting, cold…",
+   "link": "https://www.myjobmag.co.ke/job/sales-development-representative-solvo-global-11",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Senior HR Manager – Global People & Culture",
+   "company": "Salix Data",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-31",
+   "requirements": "Global People Strategy & HR Leadership Develop and lead SALIX's People & Culture strategy in alignment with business objectives and growth plans. Provide strategic HR leadership…",
+   "link": "https://www.myjobmag.co.ke/job/senior-hr-manager-global-people-and-culture-salix-data",
+   "course": null
+  },
   {
    "sector": "Banking & Finance",
    "role": "Financial Accountant",
@@ -270,10 +354,10 @@
    "sector": "Banking & Finance",
    "role": "Client Services Call Center Internship (Readvertising)",
    "company": "Cytonn Investments",
-   "location": "Nairobi",
-   "county": "Nairobi",
+   "location": "Kenya (various)",
+   "county": "Various",
    "posted": "2026-12-30",
-   "deadline": "2026-12-31",
+   "deadline": null,
    "requirements": "Responsibilities Effectively handle clients calls, queries and emails. Identify and communicate ways of enhancing customers experience. Build on the skills to handle clients complaints and…",
    "link": "https://www.myjobmag.co.ke/job/client-services-call-center-internship-readvertising-cytonn-investments-1",
    "course": null
@@ -420,66 +504,6 @@
    "deadline": "2027-01-29",
    "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
    "link": "https://www.myjobmag.co.ke/job/collection-officers-githurai-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Ruai",
-   "company": "Brisk Credit LTD",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-ruai-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Machakos",
-   "company": "Brisk Credit LTD",
-   "location": "Machakos",
-   "county": "Machakos",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-machakos-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Kajiado",
-   "company": "Brisk Credit LTD",
-   "location": "Kajiado",
-   "county": "Kajiado",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-kajiado-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers- Ngong",
-   "company": "Brisk Credit LTD",
-   "location": "Kajiado",
-   "county": "Kajiado",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-ngong-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Nairobi CBD",
-   "company": "Brisk Credit LTD",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-nairobi-cbd-brisk-credit-ltd",
    "course": null
   },
   {
@@ -678,10 +702,10 @@
    "sector": "ICT & Telecoms",
    "role": "Digital Sales Agents",
    "company": "Mawingu",
-   "location": "Nairobi",
-   "county": "Nairobi",
+   "location": "Kenya (various)",
+   "county": "Various",
    "posted": "2026-12-24",
-   "deadline": "2026-12-31",
+   "deadline": null,
    "requirements": "Are you passionate about digital sales, customer engagement, and turning online enquiries into real business opportunities? Mawingu is looking for Digital Sales Agents to join our team in Nairobi!",
    "link": "https://www.myjobmag.co.ke/job/digital-sales-agents-mawingu",
    "course": "Digital Marketing"
@@ -841,30 +865,6 @@
    "requirements": "Job Description We are looking for a highly motivated and results-driven Sales Development Representative (SDR) to join our growing sales team. The ideal candidate will have strong…",
    "link": "https://www.myjobmag.co.ke/job/sales-development-representative-distro",
    "course": "Digital Marketing"
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Accountant",
-   "company": "Cloud Productivity Solutions",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-23",
-   "deadline": "2027-01-31",
-   "requirements": "Role Summary Cloud Productivity Solutions is seeking a detail-oriented and experienced Accountant to manage key financial operations, strengthen internal controls, and ensure accurate and…",
-   "link": "https://www.myjobmag.co.ke/job/accountant-cloud-productivity-solutions",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Integrated Management Systems Manager",
-   "company": "Cloud Productivity Solutions",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-23",
-   "deadline": "2027-01-31",
-   "requirements": "Role Summary Cloud Productivity Solutions is seeking an experienced and results-driven Integrated Management Systems Manager to lead the development, implementation, and continuous improvement…",
-   "link": "https://www.myjobmag.co.ke/job/integrated-management-systems-manager-cloud-productivity-solutions",
-   "course": null
   },
   {
    "sector": "Energy, Oil & Gas",
@@ -1033,18 +1033,6 @@
    "requirements": "As an Intern, you will be responsible for: Completing internal projects to deliver business outcomes and identify process improvement opportunities. Learning internal software and tools to…",
    "link": "https://www.myjobmag.co.ke/job/intern-field-engineering-2027-baker-hughes-1",
    "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Energy, Oil & Gas",
-   "role": "Facility Administrator (HR Background) for Vegetable Oil Extraction Plant) – Bonje, Kenya",
-   "company": "WTS Energy",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-01",
-   "deadline": "2026-12-31",
-   "requirements": "We are seeking a proactive and detail-oriented Facility Administrator (HR Background) to support day-to-day people operations, employee welfare, compliance, and administrative coordination at our…",
-   "link": "https://www.myjobmag.co.ke/job/facility-administrator-hr-background-for-vegetable-oil-extraction-plant-bonje-kenya-wts-energy",
-   "course": null
   }
  ]
 }
