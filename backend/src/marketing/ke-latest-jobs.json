@@ -1,7 +1,67 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "MyJobMag Kenya (myjobmag.co.ke)",
  "jobs": [
+  {
+   "sector": "Banking & Finance",
+   "role": "Senior Officer – Cyber Security Assurance",
+   "company": "Sidian Bank",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-05",
+   "requirements": "JOB PURPOSE The role holder gives the bank independent assurance that its cyber security controls work as intended. The role holder tests and reviews security controls, coordinates…",
+   "link": "https://www.myjobmag.co.ke/job/senior-officer-cyber-security-assurance-sidian-bank",
+   "course": "Cyber Security Fundamentals"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Senior Officer – Network Security",
+   "company": "Sidian Bank",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-05",
+   "requirements": "JOB PURPOSE The role holder protects the bank’s networks by managing network security controls, including firewalls, intrusion prevention, secure remote access, web and email gateways…",
+   "link": "https://www.myjobmag.co.ke/job/senior-officer-network-security-sidian-bank",
+   "course": "Cyber Security Fundamentals"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Senior Officer – Threat Hunting",
+   "company": "Sidian Bank",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-05",
+   "requirements": "JOB PURPOSE The role holder proactively searches the bank’s networks, endpoints, cloud and applications for threats that have evaded existing security controls. The role holder uses…",
+   "link": "https://www.myjobmag.co.ke/job/senior-officer-threat-hunting-sidian-bank",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Analyst – Service Desk",
+   "company": "Sidian Bank",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-05",
+   "requirements": "JOB PURPOSE IT Service Desk function acts as a single point of contact between IT department and the business units for all incidents, service requests, change notifications and any other…",
+   "link": "https://www.myjobmag.co.ke/job/analyst-service-desk-sidian-bank",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "AML & KYC Analyst",
+   "company": "Sidian Bank",
+   "location": "Nairobi",
+   "county": "Nairobi",
+   "posted": "2027-01-02",
+   "deadline": "2027-01-05",
+   "requirements": "JOB PURPOSE The purpose of the role is to perform AML/CFT compliance functions and reviewing KYC. Such functions include implementing the Bank’s AML/CFT compliance program, conducting…",
+   "link": "https://www.myjobmag.co.ke/job/aml-and-kyc-analyst-sidian-bank",
+   "course": "Cyber Security Fundamentals"
+  },
   {
    "sector": "Banking & Finance",
    "role": "Accountant",
@@ -444,66 +504,6 @@
    "deadline": "2027-01-29",
    "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
    "link": "https://www.myjobmag.co.ke/job/collection-officers-kiserian-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Kawangware",
-   "company": "Brisk Credit LTD",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-kawangware-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers- Kiambu",
-   "company": "Brisk Credit LTD",
-   "location": "Kiambu",
-   "county": "Kiambu",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-kiambu-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Kasarani",
-   "company": "Brisk Credit LTD",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-kasarani-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers-Juja",
-   "company": "Brisk Credit LTD",
-   "location": "Kiambu",
-   "county": "Kiambu",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-juja-brisk-credit-ltd",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Collection Officers- Githurai",
-   "company": "Brisk Credit LTD",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-30",
-   "deadline": "2027-01-29",
-   "requirements": "Key Requirements: Diploma or Degree in Business, Finance, Credit Management, or a related field. Proven experience in field collections, debt recovery, or credit monitoring. Excellent…",
-   "link": "https://www.myjobmag.co.ke/job/collection-officers-githurai-brisk-credit-ltd",
    "course": null
   },
   {
@@ -1020,18 +1020,6 @@
    "deadline": "2027-01-02",
    "requirements": "We are seeking a proactive and detail-oriented Facility/ Factory Administrator to oversee day-to-day office administration and facilities management at Bonje Agrihub. The role will ensure efficient…",
    "link": "https://www.myjobmag.co.ke/job/facility-factory-administrator-vegetable-oil-extraction-plant-wts-energy",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "Energy, Oil & Gas",
-   "role": "Intern – Field Engineering – 2027",
-   "company": "Baker Hughes",
-   "location": "Nairobi",
-   "county": "Nairobi",
-   "posted": "2026-12-02",
-   "deadline": "2027-01-01",
-   "requirements": "As an Intern, you will be responsible for: Completing internal projects to deliver business outcomes and identify process improvement opportunities. Learning internal software and tools to…",
-   "link": "https://www.myjobmag.co.ke/job/intern-field-engineering-2027-baker-hughes-1",
    "course": "HSE Fundamentals"
   }
  ]

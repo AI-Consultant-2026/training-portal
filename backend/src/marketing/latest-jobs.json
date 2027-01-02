@@ -1,7 +1,151 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "MyJobMag (myjobmag.com)",
  "jobs": [
+  {
+   "sector": "Banking & Finance",
+   "role": "Tax Officer",
+   "company": "Secom Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Secom Limited is seeking a competent, detail-oriented and analytical Tax Officer to join its team on a full-time basis. The successful candidate will be responsible for managing tax-related…",
+   "link": "https://www.myjobmag.com/job/tax-officer-secom-limited-2",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Senior Audit Officer",
+   "company": "Secom Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Secom Limited is seeking an experienced, analytical and results-driven Senior Audit Officer to join its team on a full-time basis. The successful candidate will be responsible for planning and…",
+   "link": "https://www.myjobmag.com/job/senior-audit-officer-secom-limited-1",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Audit Superviosr",
+   "company": "Secom Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Secom Limited is seeking an experienced, analytical and results-driven Audit Supervisor to join its team. The successful candidate will be responsible for supervising audit assignments, coordinating…",
+   "link": "https://www.myjobmag.com/job/audit-superviosr-secom-limited",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Accountant",
+   "company": "Secom Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Our client is seeking a competent, detail-oriented and experienced Accountant to manage its financial records, oversee accounting operations and ensure effective financial management and control…",
+   "link": "https://www.myjobmag.com/job/accountant-secom-limited-11",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Audit Officer",
+   "company": "Secom Limited",
+   "location": "Yaba",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Secom Limited is seeking a detail-oriented, analytical and proactive Audit Officer to join its team on a full-time basis. The successful candidate will be responsible for conducting internal…",
+   "link": "https://www.myjobmag.com/job/audit-officer-secom-limited-3",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Retail Sales Executive",
+   "company": "TeamAce Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Job Summary The Sales Executive will be responsible for delivering an exceptional shopping experience by providing excellent customer service, promoting premium products, and driving showroom…",
+   "link": "https://www.myjobmag.com/job/retail-sales-executive-teamace-limited",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Sales Associate",
+   "company": "TeamAce Limited",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Job Summary The Sales Associate will be responsible for delivering an exceptional luxury shopping experience through excellent customer service, product knowledge, and effective sales…",
+   "link": "https://www.myjobmag.com/job/sales-associate-teamace-limited-4",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Business Development Lead",
+   "company": "Inspirive Technologies",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Role Summary Win new business and grow existing accounts across ITECH's managed IT, AI, SaaS, and industrial IoT offerings, owning each sale from first contact to signature and handover.",
+   "link": "https://www.myjobmag.com/job/business-development-lead-inspirive-technologies",
+   "course": "Digital Marketing"
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Technical Assistant",
+   "company": "Inspirive Technologies",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Role Summary Support the Chief Technical Officer (CTO) by coordinating meetings and schedules, preparing reports and technical briefs, tracking action items, and providing first-line IT…",
+   "link": "https://www.myjobmag.com/job/technical-assistant-inspirive-technologies",
+   "course": null
+  },
+  {
+   "sector": "ICT & Telecoms",
+   "role": "Website Developer",
+   "company": "Inspirive Technologies",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-02",
+   "deadline": "2027-02-01",
+   "requirements": "Role Summary Work with the ITECH team to build, update and maintain the company’s websites and internal web tools. Develop responsive, accessible pages, test changes before release and…",
+   "link": "https://www.myjobmag.com/job/website-developer-inspirive-technologies",
+   "course": "Cyber Security Fundamentals"
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Client Centre Service Manager",
+   "company": "Tatum Bank",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-05",
+   "requirements": "Job Summary We are seeking a highly organized and experienced professional to manage our Client Centre operations in Lagos. The successful candidate will oversee daily client interactions…",
+   "link": "https://www.myjobmag.com/job/client-centre-service-manager-tatum-bank",
+   "course": null
+  },
+  {
+   "sector": "Banking & Finance",
+   "role": "Customer Service Officer",
+   "company": "Tatum Bank",
+   "location": "Lagos",
+   "state": "Lagos",
+   "posted": "2027-01-01",
+   "deadline": "2027-01-05",
+   "requirements": "Job Summary We are seeking an experienced and customer-focused professional to deliver exceptional service and manage customer interactions within the Bank. The successful candidate will be…",
+   "link": "https://www.myjobmag.com/job/customer-service-officer-tatum-bank",
+   "course": null
+  },
   {
    "sector": "Oil, Gas & Energy",
    "role": "Area Business Manager (Ilorin)",
@@ -1503,54 +1647,6 @@
    "course": null
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Business Head",
-   "company": "Hallmark Finance Company Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-26",
-   "deadline": null,
-   "requirements": "Requirements Bachelor's Degree in Business Administration, Finance, Economics, Marketing, or a related discipline. Minimum of 7 years' experience in banking business development…",
-   "link": "https://www.myjobmag.com/job/business-head-hallmark-finance-company-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Finance Officer",
-   "company": "Hallmark Finance Company Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-26",
-   "deadline": null,
-   "requirements": "Requirements Bachelor's Degree or HND in Accounting, Finance, Economics, or a related discipline. Professional qualification or progress toward a professional qualification will be an…",
-   "link": "https://www.myjobmag.com/job/finance-officer-hallmark-finance-company-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "HR Executive",
-   "company": "Hallmark Finance Company Limited",
-   "location": "Nigeria (various)",
-   "state": "Various",
-   "posted": "2026-12-26",
-   "deadline": null,
-   "requirements": "Requirements Bachelor's Degree in Human Resources, Business Administration, Psychology, or a related discipline. Minimum of 2-4 years' experience in Human Resources. Knowledge of…",
-   "link": "https://www.myjobmag.com/job/hr-executive-hallmark-finance-company-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Broker Sales Executive (Investment)",
-   "company": "Rosabon Financial Services",
-   "location": "Anambra, Delta",
-   "state": "Anambra",
-   "posted": "2026-12-26",
-   "deadline": "2027-01-25",
-   "requirements": "Key Responsibilities Independently identify and acquire new clients for wealth management services through prospecting, networking, and relationship-building. Conduct financial needs…",
-   "link": "https://www.myjobmag.com/job/broker-sales-executive-investment-rosabon-financial-services",
-   "course": "Digital Marketing"
-  },
-  {
    "sector": "Oil, Gas & Energy",
    "role": "Corporate Finance Digitalization Analyst",
    "company": "Tetra Maritime",
@@ -1707,54 +1803,6 @@
    "course": "Digital Marketing"
   },
   {
-   "sector": "Banking & Finance",
-   "role": "Collection Officer",
-   "company": "TENN Microfinance Bank Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-24",
-   "deadline": "2027-01-30",
-   "requirements": "Conduct collection activities via phone calls (desk collection) to customers Handle accounts based on the assigned bucket Achieve the assigned collection targets Monitor, record, and report…",
-   "link": "https://www.myjobmag.com/job/collection-officer-tenn-microfinance-bank-limited-1",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Credit Risk Manager",
-   "company": "La Fayette Microfinance Bank Limited, Advans Nigeria",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-24",
-   "deadline": "2027-01-23",
-   "requirements": "Responsibilities Employee shall support the identification and monitoring of credit risks presented in the various portfolio segments, to improve the quality of the loan portfolio and/or…",
-   "link": "https://www.myjobmag.com/job/credit-risk-manager-la-fayette-microfinance-bank-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Customer Service Support (Hausa)",
-   "company": "TENN Microfinance Bank Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-24",
-   "deadline": "2027-01-23",
-   "requirements": "Work Mode: Work from Office (WFO) Key Responsibilities Handle customer enquiries and complaints through live chat, email, and phone calls, ensuring timely and professional support. Assist…",
-   "link": "https://www.myjobmag.com/job/customer-service-support-hausa-tenn-microfinance-bank-limited",
-   "course": null
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Risk Analyst",
-   "company": "Lotus Capital Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-24",
-   "deadline": "2027-01-23",
-   "requirements": "Job Purpose To support the implementation of the Company's risk management framework through risk assessments, monitoring, data analysis, reporting and follow-up on risk mitigation actions…",
-   "link": "https://www.myjobmag.com/job/risk-analyst-lotus-capital-limited-2",
-   "course": null
-  },
-  {
    "sector": "ICT & Telecoms",
    "role": "Housekeeper",
    "company": "Uleval Technology",
@@ -1836,18 +1884,6 @@
    "deadline": "2027-01-23",
    "requirements": "What You'll Do At M-KOPA, you'll build and operate distributed C# and .NET microservices on Azure, working within an event-driven architecture at significant scale. This is an…",
    "link": "https://www.myjobmag.com/job/senior-backend-engineer-ii-net-m-kopa-2",
-   "course": "HSE Fundamentals"
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Senior Backend Engineer III (.NET)",
-   "company": "M-KOPA",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-24",
-   "deadline": "2027-01-23",
-   "requirements": "What You Need We're looking for a senior engineer who's curious, autonomous, and highly trusted. You're comfortable owning the entire software stack — including supporting…",
-   "link": "https://www.myjobmag.com/job/senior-backend-engineer-iii-net-m-kopa-2",
    "course": "HSE Fundamentals"
   },
   {
@@ -1944,42 +1980,6 @@
    "deadline": "2027-01-22",
    "requirements": "Job Description The successful candidate will be expected to leverage existing industry knowledge, market connections and sales expertise to identify new business opportunities, acquire…",
    "link": "https://www.myjobmag.com/job/business-development-manager-absen-renewable-energy",
-   "course": "Digital Marketing"
-  },
-  {
-   "sector": "Banking & Finance",
-   "role": "Senior Information Technology Auditor",
-   "company": "CapitalSage Technology Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-23",
-   "deadline": "2027-01-22",
-   "requirements": "About the job The Senior IT Auditor is responsible for leading and executing risk-based information technology, cybersecurity, data privacy, and governance, risk, and compliance (GRC) audits…",
-   "link": "https://www.myjobmag.com/job/senior-information-technology-auditor-capitalsage-technology-limited-1",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Commercial Analyst – Unit Economics & Pricing",
-   "company": "M-KOPA",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-23",
-   "deadline": "2027-01-22",
-   "requirements": "What You'll Do At M-KOPA, you'll be the person who explains why our commercial performance looks the way it does, and helps leaders act on it. Our Underwriting Platform team owns the full…",
-   "link": "https://www.myjobmag.com/job/commercial-analyst-unit-economics-and-pricing-m-kopa",
-   "course": null
-  },
-  {
-   "sector": "ICT & Telecoms",
-   "role": "Lead, Digital & Wholesale Banking (Temenos Transact)",
-   "company": "Interswitch",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-23",
-   "deadline": "2027-01-22",
-   "requirements": "Job Purpose To deliver hands-on technical engineering of the Temenos T24/Transact core banking platform — building, customising, integrating and tuning the system so that digital and…",
-   "link": "https://www.myjobmag.com/job/lead-digital-and-wholesale-banking-temenos-transact-interswitch",
    "course": "Digital Marketing"
   },
   {
@@ -2580,18 +2580,6 @@
    "deadline": "2027-01-02",
    "requirements": "Job Summary We are seeking a highly driven and result-oriented Solar Sales Manager to drive sales growth and expand the company's market presence in Kano. The ideal candidate must have proven…",
    "link": "https://www.myjobmag.com/job/sales-manager-powerchina-jepcc",
-   "course": "Digital Marketing"
-  },
-  {
-   "sector": "Oil, Gas & Energy",
-   "role": "Sales Representative / Marketer",
-   "company": "One Inverter Nigeria Limited",
-   "location": "Lagos",
-   "state": "Lagos",
-   "posted": "2026-12-02",
-   "deadline": "2027-01-01",
-   "requirements": "Market our products/services and look for new customers Convert prospects into paying customers and close deals. Develop sales strategies to drive revenue growth. Build and maintain strong…",
-   "link": "https://www.myjobmag.com/job/sales-representative-marketer-one-inverter-nigeria-limited-1",
    "course": "Digital Marketing"
   }
  ]
